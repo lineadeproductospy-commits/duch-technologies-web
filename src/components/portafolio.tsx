@@ -161,7 +161,7 @@ export function Portafolio() {
             />
           </div>
           <p className="max-w-[40ch] text-texto-2 lg:pb-3">
-            Una invitación publicada y cinco diseños para rubros muy distintos. Cada uno tiene su propio
+            Una invitación publicada y seis diseños para rubros muy distintos. Cada uno tiene su propio
             estilo, porque cada negocio es diferente.
           </p>
         </div>

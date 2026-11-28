@@ -138,6 +138,18 @@ export const PROYECTOS: Proyecto[] = [
     escena: { fondo: "#2b1020", luz: "#c9a46a", tinta: "clara" },
   },
   {
+    nombre: "Salón Lapacho Premium",
+    rubro: "Peluquería · Premium",
+    descripcion:
+      "Diseño premium con animaciones, fotos de estudio y reserva online paso a paso: el cliente elige servicio, profesional, día y hora en un calendario semanal, y el turno llega listo por WhatsApp.",
+    estado: "concepto",
+    demo: "/proyectos/salon-lapacho-premium/index.html",
+    imagen: "/images/portafolio/pelu-premium.webp",
+    imagenMovil: "/images/portafolio/pelu-premium-movil.webp",
+    alt: "Página premium del Salón Lapacho con el título Tu estilo, nuestra pasión y una clienta con ondas color caramelo",
+    escena: { fondo: "#1e0b17", luz: "#e2588f", tinta: "clara" },
+  },
+  {
     nombre: "Mueblería Lapacho",
     rubro: "Mueblería",
     descripcion:
