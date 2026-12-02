@@ -29,6 +29,10 @@ const csp = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+const cspMaqueta3d = csp
+  .replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:")
+  .concat("; worker-src 'self' blob:");
+
 const cabeceras = [
   { key: "Content-Security-Policy", value: csp },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
@@ -47,7 +51,14 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: cabeceras }];
+    return [
+      { source: "/:path*", headers: cabeceras },
+      // La maqueta 3D de Residencias 128 decodifica sus modelos con WebAssembly (Draco y
+      // KTX2) en workers creados desde blob:, y el transcodificador KTX2 (Emscripten/embind)
+      // necesita 'unsafe-eval'. Esta regla va después de la general y solo reemplaza la CSP
+      // dentro de esa carpeta: el resto del sitio mantiene su CSP estricta.
+      { source: "/proyectos/residencias-128/:path*", headers: [{ key: "Content-Security-Policy", value: cspMaqueta3d }] },
+    ];
   },
   turbopack: {
     rules: {

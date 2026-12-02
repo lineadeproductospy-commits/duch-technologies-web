@@ -185,6 +185,18 @@ export const PROYECTOS: Proyecto[] = [
     alt: "Página de la clínica Mburucuyá Dental con la recepción y el título Una sonrisa sana",
     escena: { fondo: "#e9efe9", luz: "#2f514b", tinta: "oscura" },
   },
+  {
+    nombre: "Residencias 128",
+    rubro: "Inmobiliaria · Maqueta 3D",
+    descripcion:
+      "Maqueta 3D interactiva de un edificio: se gira, se separan los pisos, se ve qué departamentos están disponibles, se recorre cada interior amueblado y se pide la cotización por WhatsApp.",
+    estado: "concepto",
+    demo: "/proyectos/residencias-128/index.html",
+    imagen: "/images/portafolio/residencias-128.webp",
+    imagenMovil: "/images/portafolio/residencias-128-movil.webp",
+    alt: "Maqueta 3D del edificio Residencias 128 con su calle, árboles y el selector de pisos",
+    escena: { fondo: "#efece6", luz: "#b9804a", tinta: "oscura" },
+  },
 ];
 
 export const PASOS = [
