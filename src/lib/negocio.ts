@@ -114,7 +114,7 @@ export const PROYECTOS: Proyecto[] = [
     escena: { fondo: "#fbe9f0", luz: "#ff5fa8", tinta: "oscura" },
   },
   {
-    nombre: "Brasa & Pan",
+    nombre: "DUCH Burger",
     rubro: "Hamburguesería",
     descripcion:
       "Menú con fotos que abren el apetito y pedido directo por WhatsApp. Pensada para que el cliente pida en menos de un minuto desde el celular.",
@@ -122,11 +122,11 @@ export const PROYECTOS: Proyecto[] = [
     demo: "/proyectos/brasa-y-pan/index.html",
     imagen: "/images/portafolio/brasa.webp",
     imagenMovil: "/images/portafolio/brasa-movil.webp",
-    alt: "Página de la hamburguesería Brasa & Pan con una hamburguesa a la leña",
+    alt: "Página de la hamburguesería DUCH Burger con una hamburguesa a la leña",
     escena: { fondo: "#0d1411", luz: "#f0b429", tinta: "clara" },
   },
   {
-    nombre: "Salón Lapacho",
+    nombre: "DUCH Salón",
     rubro: "Peluquería",
     descripcion:
       "Lista de precios clara, horarios que muestran si está abierto ahora y reservas de turnos por WhatsApp.",
@@ -134,11 +134,11 @@ export const PROYECTOS: Proyecto[] = [
     demo: "/proyectos/salon-lapacho/index.html",
     imagen: "/images/portafolio/pelu.webp",
     imagenMovil: "/images/portafolio/pelu-movil.webp",
-    alt: "Página de la peluquería Salón Lapacho en tonos vino y dorado",
+    alt: "Página de la peluquería DUCH Salón en tonos vino y dorado",
     escena: { fondo: "#2b1020", luz: "#c9a46a", tinta: "clara" },
   },
   {
-    nombre: "Salón Lapacho Premium",
+    nombre: "DUCH Salón Premium",
     rubro: "Peluquería · Premium",
     descripcion:
       "Diseño premium con animaciones, fotos de estudio y reserva online paso a paso: el cliente elige servicio, profesional, día y hora en un calendario semanal, y el turno llega listo por WhatsApp.",
@@ -146,11 +146,11 @@ export const PROYECTOS: Proyecto[] = [
     demo: "/proyectos/salon-lapacho-premium/index.html",
     imagen: "/images/portafolio/pelu-premium.webp",
     imagenMovil: "/images/portafolio/pelu-premium-movil.webp",
-    alt: "Página premium del Salón Lapacho con el título Tu estilo, nuestra pasión y una clienta con ondas color caramelo",
+    alt: "Página premium de DUCH Salón con el título Tu estilo, nuestra pasión y una clienta con ondas color caramelo",
     escena: { fondo: "#1e0b17", luz: "#e2588f", tinta: "clara" },
   },
   {
-    nombre: "Mueblería Lapacho",
+    nombre: "DUCH Muebles",
     rubro: "Mueblería",
     descripcion:
       "Catálogo de muebles de madera con categorías, galería de ambientes y un pedido que se confirma por WhatsApp con el costo de envío.",
@@ -158,11 +158,11 @@ export const PROYECTOS: Proyecto[] = [
     demo: "/proyectos/muebleria-lapacho/index.html",
     imagen: "/images/portafolio/muebleria.webp",
     imagenMovil: "/images/portafolio/muebleria-movil.webp",
-    alt: "Página de la Mueblería Lapacho con un living de madera y el título Muebles de madera hechos para durar",
+    alt: "Página de DUCH Muebles con un living de madera y el título Muebles de madera hechos para durar",
     escena: { fondo: "#efe7db", luz: "#9a6a40", tinta: "oscura" },
   },
   {
-    nombre: "Propiedades Tajy",
+    nombre: "DUCH Propiedades",
     rubro: "Inmobiliaria",
     descripcion:
       "Buscador de casas, departamentos y terrenos por zona y presupuesto, con la ficha de cada propiedad y consulta por WhatsApp con su código.",
@@ -170,11 +170,11 @@ export const PROYECTOS: Proyecto[] = [
     demo: "/proyectos/propiedades-tajy/index.html",
     imagen: "/images/portafolio/inmobiliaria.webp",
     imagenMovil: "/images/portafolio/inmobiliaria-movil.webp",
-    alt: "Página de la inmobiliaria Propiedades Tajy con Asunción al atardecer",
+    alt: "Página de la inmobiliaria DUCH Propiedades con Asunción al atardecer",
     escena: { fondo: "#14271e", luz: "#b08d57", tinta: "clara" },
   },
   {
-    nombre: "Mburucuyá Dental",
+    nombre: "DUCH Dental",
     rubro: "Clínica odontológica",
     descripcion:
       "Tratamientos con precios claros, el equipo de profesionales y turnos que se piden por WhatsApp con el mensaje ya armado.",
@@ -182,11 +182,11 @@ export const PROYECTOS: Proyecto[] = [
     demo: "/proyectos/clinica-mburucuya/index.html",
     imagen: "/images/portafolio/clinica.webp",
     imagenMovil: "/images/portafolio/clinica-movil.webp",
-    alt: "Página de la clínica Mburucuyá Dental con la recepción y el título Una sonrisa sana",
+    alt: "Página de la clínica DUCH Dental con la recepción y el título Una sonrisa sana",
     escena: { fondo: "#e9efe9", luz: "#2f514b", tinta: "oscura" },
   },
   {
-    nombre: "Residencias 128",
+    nombre: "DUCH Residencias",
     rubro: "Inmobiliaria · Maqueta 3D",
     descripcion:
       "Maqueta 3D interactiva de un edificio: se gira, se separan los pisos, se ve qué departamentos están disponibles, se recorre cada interior amueblado y se pide la cotización por WhatsApp.",
@@ -194,7 +194,7 @@ export const PROYECTOS: Proyecto[] = [
     demo: "/proyectos/residencias-128/index.html",
     imagen: "/images/portafolio/residencias-128.webp",
     imagenMovil: "/images/portafolio/residencias-128-movil.webp",
-    alt: "Maqueta 3D del edificio Residencias 128 con su calle, árboles y el selector de pisos",
+    alt: "Maqueta 3D del edificio DUCH Residencias con su calle, árboles y el selector de pisos",
     escena: { fondo: "#efece6", luz: "#b9804a", tinta: "oscura" },
   },
 ];
