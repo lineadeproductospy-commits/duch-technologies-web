@@ -14,5 +14,5 @@ e:I[7150,[],""]
 a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f4f2ee"}]]
 6:null
 f:I[622,[],"IconMark"]
-8:{"metadata":[["$","title","0",{"children":"Residencias 128 · Maqueta interactiva 3D"}],["$","meta","1",{"name":"description","content":"Explorá el edificio 128 en 3D: pisos, distribución y departamentos."}],["$","link","2",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon","sizes":"16x16"}],["$","$Lf","3",{}]],"error":null,"digest":"$undefined"}
+8:{"metadata":[["$","title","0",{"children":"DUCH Residencias · Maqueta interactiva 3D"}],["$","meta","1",{"name":"description","content":"Explorá el edificio 128 en 3D: pisos, distribución y departamentos."}],["$","link","2",{"rel":"icon","href":"/favicon.ico","type":"image/x-icon","sizes":"16x16"}],["$","$Lf","3",{}]],"error":null,"digest":"$undefined"}
 d:"$8:metadata"
