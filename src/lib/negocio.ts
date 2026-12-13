@@ -354,11 +354,11 @@ export const TIPOS_PROYECTO = [
 /* ---------- Producto digital: El empleado de WhatsApp ----------
    Cambia el precio aquí y se actualiza su página. */
 export const KIT_WHATSAPP = {
-  precio: 39000,
-  precioNormal: 59000,
+  /** En dólares (USD) */
+  precio: 8,
   mensaje: 'Hola DUCH! Quiero "El empleado de WhatsApp". ¿Cómo hago el pago?',
 };
 
-export function guaranies(n: number) {
-  return `Gs. ${n.toLocaleString("es-PY")}`;
+export function dolares(n: number) {
+  return `${n} ${MONEDA}`;
 }

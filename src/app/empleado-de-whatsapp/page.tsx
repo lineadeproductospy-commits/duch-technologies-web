@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { BotonLuz } from "@/components/boton-luz";
-import { KIT_WHATSAPP, WHATSAPP_LEGIBLE, guaranies, linkWhatsApp } from "@/lib/negocio";
+import { KIT_WHATSAPP, WHATSAPP_LEGIBLE, dolares, linkWhatsApp } from "@/lib/negocio";
 
 export const metadata: Metadata = {
   title: "El empleado de WhatsApp | Automatizá tu WhatsApp Business | DUCH Technologies",
@@ -102,11 +102,8 @@ export default function EmpleadoDeWhatsApp() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="font-display text-5xl font-medium tracking-tight">{guaranies(KIT_WHATSAPP.precio)}</span>
-              <span className="text-texto-3 line-through">{guaranies(KIT_WHATSAPP.precioNormal)}</span>
-              <span className="rounded-full border border-[#25d366]/40 bg-[#25d366]/10 px-3 py-1 text-xs font-semibold text-[#5be38f]">
-                Precio de lanzamiento
-              </span>
+              <span className="font-display text-5xl font-medium tracking-tight">{dolares(KIT_WHATSAPP.precio)}</span>
+              <span className="text-texto-3">pago único</span>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -238,7 +235,7 @@ export default function EmpleadoDeWhatsApp() {
             Dejá de contestar lo mismo cuarenta veces por día.
           </h2>
           <p className="mx-auto mt-5 max-w-[48ch] text-texto-2">
-            {guaranies(KIT_WHATSAPP.precio)} por única vez. Te escribimos por WhatsApp y en minutos tenés el kit.
+            {dolares(KIT_WHATSAPP.precio)} por única vez. Te escribimos por WhatsApp y en minutos tenés el kit.
           </p>
           <div className="mt-8 flex justify-center">
             <BotonLuz href={comprar} externo>
