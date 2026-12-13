@@ -34,7 +34,7 @@ function Escena({ p, proporcion }: { p: Proyecto; proporcion: string }) {
   const tCel = useTransform(celY, (v) => `translateY(${v}px)`);
 
   const destino = p.url ?? p.demo ?? "#";
-  const etiquetaCursor = p.url ? "Ver en vivo" : "Ver diseño";
+  const etiquetaCursor = p.url ? (p.boton ?? "Ver en vivo") : "Ver diseño";
 
   return (
     <motion.a
@@ -65,8 +65,8 @@ function Escena({ p, proporcion }: { p: Proyecto; proporcion: string }) {
               <Image
                 src={p.imagenVertical}
                 alt={p.alt}
-                width={1080}
-                height={1333}
+                width={p.imagenVerticalTam?.[0] ?? 1080}
+                height={p.imagenVerticalTam?.[1] ?? 1333}
                 sizes="(min-width: 1024px) 520px, 80vw"
                 className="h-full w-auto"
               />
@@ -133,7 +133,7 @@ function Ficha({ p, indice, className = "" }: { p: Proyecto; indice: number; cla
       <div className="mt-7 flex flex-wrap items-center gap-4">
         {p.url && (
           <BotonLuz href={p.url} externo variante="secundario" flecha="diagonal" tamano="chico">
-            Ver invitación en vivo
+            {p.boton ?? "Ver invitación en vivo"}
           </BotonLuz>
         )}
         {p.demo && (
@@ -161,8 +161,8 @@ export function Portafolio() {
             />
           </div>
           <p className="max-w-[40ch] text-texto-2 lg:pb-3">
-            Una invitación publicada y siete diseños para rubros muy distintos. Cada uno tiene su propio
-            estilo, porque cada negocio es diferente.
+            Un producto propio, una invitación publicada y siete diseños para rubros muy distintos. Cada
+            uno tiene su propio estilo, porque cada negocio es diferente.
           </p>
         </div>
         <Linea className="mt-14" />

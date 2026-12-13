@@ -96,12 +96,29 @@ export type Proyecto = {
   imagenMovil?: string;
   /** Captura vertical (de celular) */
   imagenVertical?: string;
+  /** Ancho y alto reales de imagenVertical, si no es 1080 x 1333 */
+  imagenVerticalTam?: [number, number];
+  /** Texto del botón cuando hay url (por defecto: Ver invitación en vivo) */
+  boton?: string;
   alt: string;
   /** Colores de la escena del caso de estudio */
   escena: { fondo: string; luz: string; tinta: "clara" | "oscura" };
 };
 
 export const PROYECTOS: Proyecto[] = [
+  {
+    nombre: "El empleado de WhatsApp",
+    rubro: "Producto digital",
+    descripcion:
+      "Nuestro kit para que WhatsApp Business atienda solo: responde 5 preguntas y la IA te arma la bienvenida, el mensaje de ausencia, las respuestas rápidas y las etiquetas de tu negocio.",
+    estado: "en-vivo",
+    url: "/empleado-de-whatsapp",
+    boton: "Ver el kit",
+    imagenVertical: "/images/productos/empleado-whatsapp.webp",
+    imagenVerticalTam: [1080, 1080],
+    alt: "Portada del kit El empleado de WhatsApp: un celular con respuestas automáticas de una lomitería",
+    escena: { fondo: "#0b1410", luz: "#25d366", tinta: "clara" },
+  },
   {
     nombre: "Magali Torres",
     rubro: "Invitación digital",
@@ -333,3 +350,15 @@ export const TIPOS_PROYECTO = [
   "Invitación digital",
   "Otro",
 ];
+
+/* ---------- Producto digital: El empleado de WhatsApp ----------
+   Cambia el precio aquí y se actualiza su página. */
+export const KIT_WHATSAPP = {
+  precio: 39000,
+  precioNormal: 59000,
+  mensaje: 'Hola DUCH! Quiero "El empleado de WhatsApp". ¿Cómo hago el pago?',
+};
+
+export function guaranies(n: number) {
+  return `Gs. ${n.toLocaleString("es-PY")}`;
+}
