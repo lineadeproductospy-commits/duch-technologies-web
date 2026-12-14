@@ -17,8 +17,8 @@
   --linea-fuerte: #aeb8c6;
   --ladrillo: #0057d9;
   --ladrillo-oscuro: #0045ad;
-  --grafito: #3f4a5a;
-  --grafito-oscuro: #2a3340;
+  --grafito: #0b1424;
+  --grafito-oscuro: #24324a;
   --plata: #d3d9e2;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -148,7 +148,7 @@ body {
   .boton:active {
     transform: translateY(1px);
   }
-  /* Botón principal en gris grafito (pedido de Edwin): combina con el fondo plata. */
+  /* Botón principal en azul noche del logo (elegido por Edwin). */
   .boton--primario {
     background: var(--grafito);
     color: #fff;
