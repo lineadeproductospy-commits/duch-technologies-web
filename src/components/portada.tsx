@@ -1,113 +1,92 @@
-"use client";
+import Image from "next/image";
+import { linkWhatsApp, WHATSAPP_LEGIBLE } from "@/lib/negocio";
+import { Boton } from "./boton";
+import { IconoWhatsApp } from "./iconos";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { BotonLuz } from "./boton-luz";
-import { Ciudad } from "./ciudad";
-import { EASE_CINE, TituloRevelado } from "./movimiento";
-import { Particulas } from "./particulas";
-import { RobotDuch } from "./robot-duch";
-import { linkWhatsApp } from "@/lib/negocio";
+/*
+ * Portada como una lámina de arquitectura: el trabajo ocupa el dibujo y el "cajetín"
+ * (el recuadro de datos que tiene todo plano) dice qué hacemos, para quién y cómo pedirlo.
+ */
+const DATOS = [
+  ["Hacemos", "Landings, sitios corporativos, agenda de turnos y maquetas 3D"],
+  ["Para", "Comercios, salones, empresas e inmobiliarias"],
+  ["Contacto", `WhatsApp ${WHATSAPP_LEGIBLE}`],
+] as const;
 
 export function Portada() {
-  const ref = useRef<HTMLElement>(null);
-  const reducir = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-
-  // Profundidad: texto, robot y ciudad se mueven a distinta velocidad
-  const textoY = useTransform(scrollYProgress, [0, 1], [0, reducir ? 0 : -120]);
-  const textoOpacidad = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
-  const textoTransform = useTransform(textoY, (v) => `translateY(${v}px)`);
-  const robotY = useTransform(scrollYProgress, [0, 1], [0, reducir ? 0 : -50]);
-  const robotTransform = useTransform(robotY, (v) => `translateY(${v}px)`);
-  const ciudadY = useTransform(scrollYProgress, [0, 1], [0, reducir ? 0 : 70]);
-  const ciudadTransform = useTransform(ciudadY, (v) => `translateY(${v}px)`);
-
-  const entrar = (retraso: number) =>
-    reducir
-      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.4 } }
-      : {
-          initial: { opacity: 0, transform: "translateY(16px)" },
-          animate: { opacity: 1, transform: "translateY(0px)" },
-          transition: { duration: 0.9, ease: EASE_CINE, delay: retraso },
-        };
-
   return (
-    <section
-      ref={ref}
-      id="inicio"
-      aria-label="Presentación"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden"
-    >
-      {/* Fondo: cielo, luces, ciudad y partículas */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_30%,#0a2a5e_0%,#06142e_45%,#050914_80%)]" />
-        <div className="grilla-fondo absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_70%_55%_at_70%_40%,#000_10%,transparent_75%)]" />
-        <div className="luz top-[-12%] right-[2%] h-[55vh] w-[55vw] bg-azul/30 motion-safe:animate-[deriva-a_18s_ease-in-out_infinite]" />
-        <div className="luz bottom-[10%] left-[-10%] h-[40vh] w-[45vw] bg-cian/10 motion-safe:animate-[deriva-b_22s_ease-in-out_infinite]" />
-        <div className="absolute inset-0 opacity-50">
-          <Particulas />
-        </div>
-        <motion.div className="absolute inset-x-0 bottom-0" style={{ transform: ciudadTransform }}>
-          <Ciudad className="block h-auto min-h-[200px] w-full opacity-90" />
-        </motion.div>
-        <div className="holo-escaneo opacity-60" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-negro" />
-      </div>
-
-      <div className="contenedor relative grid flex-1 items-center gap-6 pt-28 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-24">
-        <motion.div style={{ transform: textoTransform, opacity: textoOpacidad }} className="order-2 lg:order-1">
-          <motion.p className="etiqueta" {...entrar(0.25)}>
-            Innovación digital · Paraguay
-          </motion.p>
-          <TituloRevelado
-            como="h1"
-            alMontar
-            retraso={0.35}
-            paso={0.07}
-            texto="Construimos hoy la *tecnología del mañana.*"
-            className="mt-7 font-display text-portada leading-[0.97] font-medium tracking-[-0.045em] text-balance"
-          />
-          <motion.p
-            className="mt-7 max-w-[50ch] text-lead leading-relaxed text-texto-2 text-pretty"
-            {...entrar(0.95)}
-          >
-            Desarrollamos soluciones digitales innovadoras para impulsar negocios, conectar ideas y transformar el
-            futuro.
-          </motion.p>
-          <motion.div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" {...entrar(1.1)}>
-            <BotonLuz href="#servicios">Explorar servicios</BotonLuz>
-            <BotonLuz href={linkWhatsApp("Hola DUCH Technologies, quiero trabajar con ustedes.")} externo variante="secundario" flecha="diagonal">
-              Trabajemos juntos
-            </BotonLuz>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="order-1 lg:order-2"
-          style={{ transform: robotTransform }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.4, ease: "easeOut", delay: 0.3 }}
-        >
-          <div className="mx-auto w-[68%] max-w-[300px] sm:w-[52%] lg:w-full lg:max-w-[560px]">
-            <RobotDuch />
+    <section id="inicio" className="relative pt-6 pb-20 md:pt-10 md:pb-28">
+      <div className="contenedor">
+        <div className="grid border border-tinta lg:grid-cols-12">
+          {/* Cajetín */}
+          <div className="order-1 flex flex-col border-tinta lg:order-2 lg:col-span-5 lg:border-l xl:col-span-4">
+            <div className="flex items-baseline justify-between border-b border-tinta px-5 py-3 sm:px-6">
+              <span className="etiqueta">Estudio web · Paraguay</span>
+              <span className="dato hidden text-piedra sm:inline">
+                Lámina 00
+              </span>
+            </div>
+            <div className="px-5 pt-7 pb-8 sm:px-6">
+              <h1 className="titulo text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)]">
+                Páginas web que hacen que tus clientes te escriban.
+              </h1>
+              <p className="mt-5 text-piedra">
+                Diseñamos y programamos sitios a medida. Sin plantillas: cada
+                página se arma para lo que vendés y para quien te compra.
+              </p>
+              <Boton
+                href={linkWhatsApp()}
+                externo
+                ancho
+                icono={<IconoWhatsApp className="size-5" />}
+                className="mt-7"
+              >
+                Pedir presupuesto por WhatsApp
+              </Boton>
+            </div>
+            <dl className="mt-auto border-t border-tinta">
+              {DATOS.map(([rotulo, valor]) => (
+                <div
+                  key={rotulo}
+                  className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-linea px-5 py-3 last:border-b-0 sm:px-6"
+                >
+                  <dt className="dato pt-0.5 text-piedra uppercase">
+                    {rotulo}
+                  </dt>
+                  <dd className="text-[0.9375rem]">{valor}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </motion.div>
-      </div>
 
-      <motion.div
-        className="contenedor relative hidden items-end justify-between pb-8 text-xs tracking-[0.22em] text-texto-3 uppercase md:flex"
-        {...entrar(1.35)}
-      >
-        <p>Tu visión, nuestra tecnología</p>
-        <a href="#servicios" className="group flex items-center gap-4 transition-colors duration-200 hover:text-blanco">
-          Desliza
-          <span className="relative block h-10 w-px overflow-hidden bg-linea">
-            <span className="absolute inset-0 bg-cian motion-safe:animate-[linea-scroll_2.4s_var(--ease-in-out)_infinite]" />
-          </span>
-        </a>
-      </motion.div>
+          {/* Dibujo: un trabajo real */}
+          <figure className="lamina-grupo relative order-2 border-t border-tinta lg:order-1 lg:col-span-7 lg:border-t-0 xl:col-span-8">
+            <a
+              href="#caso-01"
+              className="block h-full overflow-hidden"
+              aria-label="Ver el caso Residencias 128"
+            >
+              <Image
+                src="/images/trabajos/residencias-pisos-separados.webp"
+                alt="Maqueta 3D de Residencias 128 con los cuatro pisos separados en el aire, árboles, la calle y el selector de pisos"
+                width={1440}
+                height={900}
+                priority
+                sizes="(min-width: 1280px) 850px, (min-width: 1024px) 58vw, 100vw"
+                className="h-full w-full aspect-[4/3] object-cover object-[0%_20%] lg:aspect-auto lg:min-h-[34rem]"
+              />
+            </a>
+            <figcaption className="absolute bottom-0 left-0 border-t border-r border-tinta bg-papel px-4 py-2">
+              <span className="dato">Caso 01 · Residencias 128 · Concepto</span>
+            </figcaption>
+          </figure>
+        </div>
+        <p className="mt-4 text-right">
+          <a href="#trabajos" className="enlace text-[0.9375rem]">
+            Ver los trabajos ↓
+          </a>
+        </p>
+      </div>
     </section>
   );
 }

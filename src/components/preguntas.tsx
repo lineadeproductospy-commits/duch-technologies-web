@@ -1,6 +1,5 @@
 import { Plus } from "lucide-react";
-import { Aparecer, TituloRevelado } from "./movimiento";
-import { PREGUNTAS } from "@/lib/negocio";
+import { linkWhatsApp, PREGUNTAS } from "@/lib/negocio";
 
 export function Preguntas() {
   const jsonLd = {
@@ -14,33 +13,55 @@ export function Preguntas() {
   };
 
   return (
-    <section id="preguntas" className="relative border-y border-linea bg-grafito py-28 md:py-40">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="contenedor grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <p className="etiqueta">Preguntas frecuentes</p>
-          <TituloRevelado
-            texto="Lo que todos *nos preguntan.*"
-            className="mt-6 max-w-[12ch] font-display text-titulo leading-[1] font-medium tracking-[-0.035em]"
-          />
-          <p className="mt-8 max-w-[34ch] text-texto-2">
-            ¿No encuentras tu respuesta? Escríbenos por WhatsApp y te contestamos.
+    <section id="preguntas" className="py-20 md:py-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="contenedor">
+        <div className="cota pt-3">
+          <p className="etiqueta">
+            <span className="text-tinta">05</span> Preguntas frecuentes
           </p>
         </div>
-
-        <Aparecer className="border-t border-linea-2">
-          {PREGUNTAS.map((p) => (
-            <details key={p.pregunta} className="group border-b border-linea-2">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl font-medium tracking-tight transition-colors duration-200 hover:text-cian sm:text-2xl [&::-webkit-details-marker]:hidden">
-                {p.pregunta}
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-linea-2 transition-transform duration-300 ease-[var(--ease-out)] group-open:rotate-45">
-                  <Plus className="size-4" aria-hidden="true" />
-                </span>
-              </summary>
-              <p className="max-w-[60ch] pb-7 text-lead text-texto-2">{p.respuesta}</p>
-            </details>
-          ))}
-        </Aparecer>
+        <div className="mt-8 grid gap-10 md:grid-cols-12 md:gap-8">
+          <div className="md:sticky md:top-28 md:col-span-5 md:self-start">
+            <h2 className="titulo text-titulo">
+              Lo que todos preguntan antes de empezar.
+            </h2>
+            <p className="mt-6 max-w-[34ch] text-piedra">
+              ¿Tu pregunta no está?{" "}
+              <a
+                href={linkWhatsApp(
+                  "Hola DUCH, tengo una consulta sobre una página web.",
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="enlace"
+              >
+                Escribinos por WhatsApp
+              </a>
+              .
+            </p>
+          </div>
+          <div className="border-t border-linea-fuerte md:col-span-7">
+            {PREGUNTAS.map((p) => (
+              <details
+                key={p.pregunta}
+                className="group border-b border-linea-fuerte"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold transition-colors duration-150 hover:text-ladrillo sm:text-xl [&::-webkit-details-marker]:hidden">
+                  {p.pregunta}
+                  <Plus
+                    className="size-5 shrink-0 transition-transform duration-200 group-open:rotate-45"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="max-w-[60ch] pb-6 text-piedra">{p.respuesta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

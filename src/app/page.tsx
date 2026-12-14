@@ -1,49 +1,52 @@
 import { Contacto } from "@/components/contacto";
-import { Cotizacion } from "@/components/cotizacion";
-import { Cursor } from "@/components/cursor";
 import { Encabezado } from "@/components/encabezado";
-import { ProgresoScroll } from "@/components/movimiento";
-import { Nosotros } from "@/components/nosotros";
+import { Estudio } from "@/components/estudio";
 import { Pie } from "@/components/pie";
 import { Portada } from "@/components/portada";
-import { Portafolio } from "@/components/portafolio";
 import { Preguntas } from "@/components/preguntas";
 import { Proceso } from "@/components/proceso";
 import { Servicios } from "@/components/servicios";
-import { Tecnologia } from "@/components/tecnologia";
-import { EMAIL, TIKTOK_URL, WHATSAPP } from "@/lib/negocio";
+import { Trabajos } from "@/components/trabajos";
+import { EMAIL, INSTAGRAM_URL, PAQUETES, TIKTOK_URL, URL_SITIO, WHATSAPP } from "@/lib/negocio";
 
 export default function Home() {
+  // Datos estructurados de negocio local (sin dirección pública: atiende en todo Paraguay)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${URL_SITIO}/#negocio`,
     name: "DUCH Technologies",
-    description: "Desarrollo web, inteligencia artificial, automatización digital y marketing digital para empresas y emprendedores.",
-    url: "https://duch-technologies-web.vercel.app",
-    image: "https://duch-technologies-web.vercel.app/images/logo-duch.webp",
+    description:
+      "Estudio de diseño y desarrollo web en Paraguay: landings, sitios corporativos, agenda de turnos online y experiencias 3D para inmobiliarias.",
+    url: URL_SITIO,
+    logo: `${URL_SITIO}/icon.svg`,
+    image: `${URL_SITIO}/images/og-duch.jpg`,
     telephone: `+${WHATSAPP}`,
     email: EMAIL,
-    areaServed: "PY",
-    priceRange: "Desde 85 USD",
+    areaServed: { "@type": "Country", name: "Paraguay" },
     address: { "@type": "PostalAddress", addressCountry: "PY" },
-    sameAs: [TIKTOK_URL],
+    knowsLanguage: "es",
+    sameAs: [INSTAGRAM_URL, TIKTOK_URL],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Servicios",
+      itemListElement: PAQUETES.map((p) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: p.nombre, description: p.para },
+      })),
+    },
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ProgresoScroll />
-      <Cursor />
       <Encabezado />
       <main id="contenido">
         <Portada />
-
+        <Trabajos />
         <Servicios />
-        <Tecnologia />
-        <Portafolio />
-        <Nosotros />
         <Proceso />
-        <Cotizacion />
+        <Estudio />
         <Preguntas />
         <Contacto />
       </main>

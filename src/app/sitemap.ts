@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const URL_SITIO = "https://duch-technologies-web.vercel.app";
+import { URL_SITIO } from "@/lib/negocio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

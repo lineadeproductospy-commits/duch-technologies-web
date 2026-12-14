@@ -1,65 +1,74 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Instrument_Serif, Outfit } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import Script from "next/script";
+import { URL_SITIO } from "@/lib/negocio";
 import "./globals.css";
 
-const display = Outfit({
-  variable: "--font-outfit",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  axes: ["opsz", "SOFT"],
   display: "swap",
 });
 
-const cuerpo = DM_Sans({
-  variable: "--font-dmsans",
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const serif = Instrument_Serif({
-  variable: "--font-instrument",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
-const URL_SITIO = "https://duch-technologies-web.vercel.app";
+const TITULO = "DUCH Technologies | Páginas web a medida para negocios en Paraguay";
+const DESCRIPCION =
+  "Diseñamos y programamos páginas web para comercios, salones, empresas e inmobiliarias de Paraguay: landings, sitios corporativos, agenda de turnos online y maquetas 3D. Pedí tu presupuesto por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITIO),
-  title: "DUCH Technologies | Tecnología, desarrollo web e innovación digital",
-  description:
-    "Construimos hoy la tecnología del mañana: desarrollo web, inteligencia artificial, automatización y marketing digital para empresas y emprendedores en Paraguay.",
+  title: TITULO,
+  description: DESCRIPCION,
   keywords: [
     "páginas web Paraguay",
-    "diseño web",
-    "desarrollo web",
+    "diseño web Paraguay",
     "página web para negocio",
-    "agencia web",
+    "agenda de turnos online",
+    "maqueta 3D inmobiliaria",
     "DUCH Technologies",
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "DUCH Technologies | Construimos hoy la tecnología del mañana",
+    title: "Páginas web que hacen que tus clientes te escriban | DUCH Technologies",
     description:
-      "Soluciones digitales innovadoras para impulsar negocios. Cotiza por WhatsApp.",
+      "Landings, sitios corporativos, agenda de turnos y maquetas 3D para negocios de Paraguay. Presupuesto por WhatsApp.",
     url: URL_SITIO,
     siteName: "DUCH Technologies",
     type: "website",
     locale: "es_PY",
-    images: [{ url: "/images/logo-duch.webp", width: 1254, height: 1254, alt: "Logo de DUCH Technologies" }],
+    images: [
+      {
+        url: "/images/og-duch.jpg",
+        width: 1200,
+        height: 630,
+        alt: "DUCH Technologies: páginas web a medida. Maqueta 3D de Residencias 128 con los pisos separados.",
+      },
+    ],
   },
-  icons: { icon: "/images/logo-d.webp", apple: "/images/logo-d.webp" },
+  twitter: { card: "summary_large_image" },
+  icons: { icon: "/icon.svg" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050914",
+  themeColor: "#f4f1ea",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${display.variable} ${cuerpo.variable} ${serif.variable} antialiased`}>
+    <html lang="es-PY" className={`${fraunces.variable} ${instrumentSans.variable} ${plexMono.variable} antialiased`}>
       <body>
         {children}
         {/* Contador de visitas de Vercel Web Analytics. El script se sirve desde el propio dominio, por eso la CSP no cambia. */}
