@@ -60,22 +60,6 @@ export const CASOS: Caso[] = [
   },
   {
     numero: "02",
-    nombre: "Microstudio",
-    rubro: "Salón de belleza",
-    tipo: "cliente",
-    problema:
-      "Tres profesionales con horarios distintos y todos los turnos por mensaje: las mismas preguntas todo el día, idas y vueltas, y huecos libres que nadie ve.",
-    hicimos:
-      "Un sitio con la lista de servicios y una agenda por profesional. La clienta elige servicio, quién la atiende, día y hora, solo dentro del horario real de cada una.",
-    resultado:
-      "El turno llega a WhatsApp ya armado, con servicio, profesional, día y hora. El salón confirma con un mensaje en vez de diez.",
-    imagen: "/images/trabajos/microstudio.webp",
-    imagenTam: [2880, 1800],
-    alt: "Página de Microstudio con el título Amamos cuidar tu belleza y la foto de su dueña en el salón",
-    ficha: ["Agenda por profesional", "Reserva por WhatsApp", "Celular primero"],
-  },
-  {
-    numero: "03",
     nombre: "Magali Torres",
     rubro: "Invitación digital",
     tipo: "cliente",
@@ -152,7 +136,7 @@ export const CONCEPTOS: Concepto[] = [
 ];
 
 /* ---------- Servicios ----------
-   precioDesde en guaraníes: null muestra "A cotizar".
+   precioDesde en dólares (USD): null muestra "A cotizar".
    plazo: texto corto como "7 a 10 días"; null muestra "Se confirma en la propuesta". */
 export type Paquete = {
   id: string;
@@ -227,9 +211,6 @@ export const PAQUETES: Paquete[] = [
   },
 ];
 
-export function guaranies(n: number) {
-  return `Gs. ${n.toLocaleString("es-PY")}`;
-}
 
 export const PASOS = [
   {
@@ -294,5 +275,6 @@ export const KIT_WHATSAPP = {
 };
 
 export function dolares(n: number) {
+  // Ej.: dolares(350) → "350 USD"
   return `${n} ${MONEDA}`;
 }
