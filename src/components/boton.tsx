@@ -35,9 +35,10 @@ export function Boton({
     >
       {icono}
       <span>{children}</span>
-      {flecha !== "ninguna" && <Flecha className="size-[1.05em] shrink-0" aria-hidden="true" />}
+      {flecha !== "ninguna" && (
+        <Flecha className="size-[1.05em] shrink-0" aria-hidden="true" />
+      )}
       {externo && <span className="sr-only">(se abre en otra pestaña)</span>}
     </a>
   );
 }
-

@@ -1,35 +1,68 @@
 import Link from "next/link";
 import { dolares, linkWhatsApp, PAQUETES } from "@/lib/negocio";
-import { EncabezadoSeccion } from "./encabezado-seccion";
 
+/*
+ * Servicios como una planilla de obra: una fila por paquete, con lo que incluye a la vista.
+ * Se lee de corrido y se compara sin abrir nada; nada de tarjetas iguales en grilla.
+ */
 export function Servicios() {
   return (
     <section
       id="servicios"
       className="border-y border-linea bg-blanco-puro py-20 md:py-32"
     >
-      <div className="contenedor">
-        <EncabezadoSeccion
-          numero="02"
-          nombre="Servicios"
-          titulo="Cuatro formas de empezar."
-        >
-          Elegí el que se parece a lo que necesitás. Si no encaja ninguno, lo
-          armamos a medida.
-        </EncabezadoSeccion>
+      <div className="contenedor grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+          <div className="cota pt-3">
+            <p className="etiqueta">
+              <span className="text-tinta">02</span> Servicios
+            </p>
+          </div>
+          <h2 className="titulo mt-8 text-titulo">Cuatro formas de empezar.</h2>
+          <p className="mt-6 max-w-[34ch] text-piedra">
+            Elegí la que se parece a lo que necesitás. Si no encaja ninguna, la
+            armamos a medida.
+          </p>
+          {PAQUETES.every((p) => !p.precioDesde) && (
+            <p className="dato mt-6 max-w-[34ch] text-piedra">
+              El precio de cada paquete te lo pasamos por escrito en la
+              propuesta, antes de empezar.
+            </p>
+          )}
+        </div>
 
-        <ul className="mt-14 grid border-t border-l border-linea md:mt-20 md:grid-cols-2">
+        <ol className="border-t border-tinta lg:col-span-8">
           {PAQUETES.map((p, i) => (
             <li
               key={p.id}
-              className="aparecer flex flex-col border-r border-b border-linea p-6 sm:p-8 lg:p-10"
+              className="aparecer grid gap-5 border-b border-linea-fuerte py-8 md:grid-cols-[3rem_1fr_1fr] md:gap-6"
             >
               <span className="dato text-piedra">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="titulo mt-3 text-subtitulo">{p.nombre}</h3>
-              <p className="mt-3 text-piedra">{p.para}</p>
-              <ul className="mt-6 space-y-2 text-[1rem]">
+              <div>
+                <h3 className="titulo text-subtitulo">{p.nombre}</h3>
+                <p className="mt-3 text-piedra">{p.para}</p>
+                {p.precioDesde && (
+                  <p className="dato mt-4">Desde {dolares(p.precioDesde)}</p>
+                )}
+                <a
+                  href={linkWhatsApp(p.mensaje)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="enlace mt-5 inline-block font-medium"
+                >
+                  Pedir presupuesto →
+                  <span className="sr-only">
+                    {" "}
+                    de {p.nombre} (abre WhatsApp)
+                  </span>
+                </a>
+              </div>
+              <ul
+                className="space-y-2 text-[0.9375rem] md:border-l md:border-linea md:pl-6"
+                aria-label={`Qué incluye ${p.nombre}`}
+              >
                 {p.incluye.map((x) => (
                   <li key={x} className="grid grid-cols-[1.25rem_1fr]">
                     <span aria-hidden="true" className="text-piedra">
@@ -39,32 +72,12 @@ export function Servicios() {
                   </li>
                 ))}
               </ul>
-              {p.precioDesde && (
-                <p className="dato mt-8 border-t border-linea pt-4">
-                  <span className="text-piedra uppercase">Precio </span>Desde{" "}
-                  {dolares(p.precioDesde)}
-                </p>
-              )}
-              <a
-                href={linkWhatsApp(p.mensaje)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="enlace mt-auto inline-block self-start pt-8 font-medium"
-              >
-                Pedir presupuesto de este paquete →
-                <span className="sr-only"> (abre WhatsApp)</span>
-              </a>
             </li>
           ))}
-        </ul>
-
-        {PAQUETES.every((p) => !p.precioDesde) && (
-          <p className="dato mt-6 text-piedra">
-            El precio de cada paquete te lo pasamos por escrito en la
-            propuesta, antes de empezar.
-          </p>
-        )}
-        <p className="mt-10 text-piedra">
+        </ol>
+      </div>
+      <div className="contenedor">
+        <p className="mt-12 text-piedra lg:ml-[calc(100%*4/12+2rem)]">
           ¿Solo querés que tu WhatsApp Business responda solo? Mirá{" "}
           <Link href="/empleado-de-whatsapp" className="enlace">
             El empleado de WhatsApp

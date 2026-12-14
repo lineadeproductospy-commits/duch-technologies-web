@@ -19,7 +19,7 @@ export function Preguntas() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="contenedor">
-        <div className="border-t border-tinta pt-3">
+        <div className="cota pt-3">
           <p className="etiqueta">
             <span className="text-tinta">05</span> Preguntas frecuentes
           </p>

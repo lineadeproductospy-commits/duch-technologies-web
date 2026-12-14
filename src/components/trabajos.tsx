@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CASOS, CONCEPTOS, type Caso } from "@/lib/negocio";
+import { CASOS, CONCEPTOS, linkWhatsApp, type Caso } from "@/lib/negocio";
 import { EncabezadoSeccion } from "./encabezado-seccion";
 
 function Sello({ tipo }: { tipo: Caso["tipo"] }) {
@@ -136,7 +136,7 @@ export function Trabajos() {
         </div>
 
         <div className="mt-28 md:mt-36">
-          <div className="aparecer flex flex-wrap items-baseline justify-between gap-4 border-t border-tinta pt-3">
+          <div className="aparecer cota flex flex-wrap items-baseline justify-between gap-4 pt-3">
             <h3 className="titulo text-subtitulo">Conceptos por rubro</h3>
             <p className="max-w-[44ch] text-piedra">
               Diseños propios, no clientes: muestran cómo resolvemos cada rubro.
@@ -148,53 +148,61 @@ export function Trabajos() {
             {CONCEPTOS.map((c, i) => (
               <li
                 key={c.nombre}
-                className="aparecer border-b border-linea-fuerte"
+                className="aparecer lamina-grupo group grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-b border-linea-fuerte py-4 sm:grid-cols-[2.5rem_9rem_minmax(0,1fr)_auto] sm:gap-x-6 lg:grid-cols-[2.5rem_11rem_14rem_minmax(0,1fr)_auto]"
               >
+                <span className="dato hidden text-piedra sm:block">
+                  C{String(i + 1).padStart(2, "0")}
+                </span>
                 <Link
                   href={c.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="lamina-grupo group grid grid-cols-[5.5rem_1fr] items-center gap-4 py-4 sm:grid-cols-[2.5rem_9rem_minmax(0,1fr)_auto] sm:gap-6 md:grid-cols-[2.5rem_9rem_12rem_minmax(0,1fr)_auto] lg:grid-cols-[2.5rem_11rem_14rem_minmax(0,1fr)_auto]"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="lamina block aspect-[16/10]"
                 >
-                  <span className="dato hidden text-piedra sm:block">
-                    C{String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="lamina block aspect-[16/10]">
-                    <Image
-                      src={c.imagen}
-                      alt=""
-                      width={2880}
-                      height={1800}
-                      sizes="176px"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </span>
-                  <span className="min-w-0 md:contents">
-                    <span className="block md:self-center">
-                      <span className="block font-semibold transition-colors duration-150 group-hover:text-ladrillo">
-                        {c.nombre}
-                      </span>
-                      <span className="dato block text-piedra">{c.rubro}</span>
-                    </span>
-                    <span className="mt-1 block text-[0.9375rem] text-piedra md:mt-0 md:self-center">
-                      {c.idea}
-                    </span>
-                  </span>
-                  <span className="dato hidden items-center gap-3 sm:flex">
-                    <span className="border border-linea-fuerte px-2 py-0.5 text-piedra uppercase">
-                      Concepto
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-1"
-                    >
-                      ↗
-                    </span>
-                  </span>
-                  <span className="sr-only">
-                    Abrir el diseño, se abre en otra pestaña
-                  </span>
+                  <Image
+                    src={c.imagen}
+                    alt=""
+                    width={2880}
+                    height={1800}
+                    sizes="176px"
+                    className="h-full w-full object-cover object-top"
+                  />
                 </Link>
+                <div className="min-w-0 lg:contents">
+                  <div className="lg:self-center">
+                    <Link
+                      href={c.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold transition-colors duration-150 hover:text-ladrillo"
+                    >
+                      {c.nombre} ↗
+                      <span className="sr-only">
+                        {" "}
+                        (abre el diseño en otra pestaña)
+                      </span>
+                    </Link>
+                    <span className="dato block text-piedra">
+                      {c.rubro} · <span className="uppercase">Concepto</span>
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[0.9375rem] text-piedra lg:mt-0 lg:self-center">
+                    {c.idea}
+                  </p>
+                </div>
+                <a
+                  href={linkWhatsApp(
+                    `Hola DUCH, quiero una página como ${c.nombre} para mi negocio (${c.rubro.toLowerCase()}).`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dato col-span-2 justify-self-start border border-tinta px-3 py-2 uppercase transition-colors duration-150 hover:bg-tinta hover:text-papel sm:col-span-1 sm:justify-self-end"
+                >
+                  Quiero una así →
+                  <span className="sr-only"> (abre WhatsApp)</span>
+                </a>
               </li>
             ))}
           </ol>

@@ -1,6 +1,7 @@
-import { linkWhatsApp, SECCIONES } from "@/lib/negocio";
+import { linkWhatsApp } from "@/lib/negocio";
 import { Boton } from "./boton";
 import { Marca } from "./marca";
+import { MenuMovil, NavSecciones } from "./nav-secciones";
 
 export function Encabezado() {
   return (
@@ -11,25 +12,18 @@ export function Encabezado() {
       >
         Saltar al contenido
       </a>
-      <div className="contenedor flex h-[72px] items-center justify-between gap-6">
+      <div className="contenedor flex h-[72px] items-center justify-between gap-4">
         <a href="#inicio">
           <Marca />
         </a>
-        <nav aria-label="Secciones" className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-[0.9375rem]">
-            {SECCIONES.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="text-piedra transition-colors duration-150 hover:text-tinta">
-                  {s.texto}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <Boton href={linkWhatsApp()} externo tamano="chico" flecha="ninguna">
-          <span className="sm:hidden">Presupuesto</span>
-          <span className="hidden sm:inline">Pedir presupuesto</span>
-        </Boton>
+        <NavSecciones />
+        <div className="flex items-center gap-2">
+          <MenuMovil />
+          <Boton href={linkWhatsApp()} externo tamano="chico" flecha="ninguna">
+            <span className="sm:hidden">Presupuesto</span>
+            <span className="hidden sm:inline">Pedir presupuesto</span>
+          </Boton>
+        </div>
       </div>
     </header>
   );
