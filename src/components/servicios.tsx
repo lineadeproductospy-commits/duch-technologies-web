@@ -60,7 +60,7 @@ export function Servicios() {
 
         {PAQUETES.every((p) => !p.precioDesde) && (
           <p className="dato mt-6 text-piedra">
-            Precio y plazo de cada paquete: te los pasamos por escrito en la
+            El precio de cada paquete te lo pasamos por escrito en la
             propuesta, antes de empezar.
           </p>
         )}
