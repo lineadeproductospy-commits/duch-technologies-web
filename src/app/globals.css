@@ -17,6 +17,9 @@
   --linea-fuerte: #aeb8c6;
   --ladrillo: #0057d9;
   --ladrillo-oscuro: #0045ad;
+  --grafito: #3f4a5a;
+  --grafito-oscuro: #2a3340;
+  --plata: #d3d9e2;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -145,12 +148,21 @@ body {
   .boton:active {
     transform: translateY(1px);
   }
+  /* Botón principal en gris grafito (pedido de Edwin): combina con el fondo plata. */
   .boton--primario {
-    background: var(--ladrillo);
+    background: var(--grafito);
     color: #fff;
   }
   .boton--primario:hover {
-    background: var(--ladrillo-oscuro);
+    background: var(--grafito-oscuro);
+  }
+  /* Sobre la sección oscura, el botón pasa a plata con texto azul noche. */
+  .bg-tinta .boton--primario {
+    background: var(--plata);
+    color: var(--tinta);
+  }
+  .bg-tinta .boton--primario:hover {
+    background: #fff;
   }
   .boton--secundario {
     border: 1px solid var(--tinta);
