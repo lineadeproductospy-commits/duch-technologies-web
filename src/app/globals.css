@@ -2,20 +2,24 @@
 
 /* =========================================================
    DUCH Technologies — sistema visual "plano de obra"
-   Papel (fondo) · Tinta (texto) · Piedra (texto secundario)
-   Línea (grilla y bordes) · Ladrillo (único acento: lo que se toca)
+   Colores tomados del logo DUCH: azul noche, azul eléctrico y plata.
+   Papel (fondo plata claro) · Tinta (azul noche) · Piedra (texto secundario)
+   Línea (grilla plata) · Ladrillo = azul eléctrico (único acento: lo que se toca)
    ========================================================= */
 
 :root {
-  --papel: #f4f1ea;
-  --papel-2: #ebe7de;
-  --blanco-puro: #fffdf8;
-  --tinta: #1a1a17;
-  --piedra: #5f5b53;
-  --linea: #d9d3c7;
-  --linea-fuerte: #bdb5a6;
-  --ladrillo: #a8452a;
-  --ladrillo-oscuro: #8a3720;
+  --papel: #f3f5f8;
+  --papel-2: #e7ebf0;
+  --blanco-puro: #ffffff;
+  --tinta: #0b1424;
+  --piedra: #4a5568;
+  --linea: #d3d9e2;
+  --linea-fuerte: #aeb8c6;
+  --ladrillo: #0057d9;
+  --ladrillo-oscuro: #0045ad;
+  --grafito: #0b1424;
+  --grafito-oscuro: #24324a;
+  --plata: #d3d9e2;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -144,12 +148,21 @@ body {
   .boton:active {
     transform: translateY(1px);
   }
+  /* Botón principal en azul noche del logo (elegido por Edwin). */
   .boton--primario {
-    background: var(--ladrillo);
+    background: var(--grafito);
     color: #fff;
   }
   .boton--primario:hover {
-    background: var(--ladrillo-oscuro);
+    background: var(--grafito-oscuro);
+  }
+  /* Sobre la sección oscura, el botón pasa a plata con texto azul noche. */
+  .bg-tinta .boton--primario {
+    background: var(--plata);
+    color: var(--tinta);
+  }
+  .bg-tinta .boton--primario:hover {
+    background: #fff;
   }
   .boton--secundario {
     border: 1px solid var(--tinta);
