@@ -136,14 +136,12 @@ export const CONCEPTOS: Concepto[] = [
 ];
 
 /* ---------- Servicios ----------
-   precioDesde en dólares (USD): null muestra "A cotizar".
-   plazo: texto corto como "7 a 10 días"; null muestra "Se confirma en la propuesta". */
+   precioDesde en dólares (USD): con null no se muestra precio. */
 export type Paquete = {
   id: string;
   nombre: string;
   para: string;
   incluye: string[];
-  plazo: string | null;
   precioDesde: number | null;
   mensaje: string;
 };
@@ -160,7 +158,6 @@ export const PAQUETES: Paquete[] = [
       "Ubicación, horarios y redes",
       "Datos para aparecer en Google",
     ],
-    plazo: null,
     precioDesde: null,
     mensaje: "Hola DUCH, quiero presupuesto para una Landing para mi negocio.",
   },
@@ -175,7 +172,6 @@ export const PAQUETES: Paquete[] = [
       "SEO por página y vista previa para compartir",
       "Dominio propio y certificado de seguridad",
     ],
-    plazo: null,
     precioDesde: null,
     mensaje: "Hola DUCH, quiero presupuesto para un Sitio corporativo.",
   },
@@ -190,7 +186,6 @@ export const PAQUETES: Paquete[] = [
       "Aviso de abierto o cerrado según el día y la hora",
       "Pensada primero para el celular",
     ],
-    plazo: null,
     precioDesde: null,
     mensaje: "Hola DUCH, quiero presupuesto para una Agenda de turnos online.",
   },
@@ -205,7 +200,6 @@ export const PAQUETES: Paquete[] = [
       "Panel para cambiar precios y estado",
       "Cotización por WhatsApp con la unidad elegida",
     ],
-    plazo: null,
     precioDesde: null,
     mensaje: "Hola DUCH, quiero presupuesto para una Experiencia 3D inmobiliaria.",
   },

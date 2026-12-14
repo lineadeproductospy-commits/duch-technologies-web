@@ -39,21 +39,11 @@ export function Servicios() {
                   </li>
                 ))}
               </ul>
-              {(p.plazo || p.precioDesde) && (
-                <dl className="dato mt-8 grid grid-cols-2 gap-4 border-t border-linea pt-4">
-                  <div>
-                    <dt className="text-piedra uppercase">Plazo</dt>
-                    <dd className="mt-1">{p.plazo ?? "Según el proyecto"}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-piedra uppercase">Precio</dt>
-                    <dd className="mt-1">
-                      {p.precioDesde
-                        ? `Desde ${dolares(p.precioDesde)}`
-                        : "A cotizar"}
-                    </dd>
-                  </div>
-                </dl>
+              {p.precioDesde && (
+                <p className="dato mt-8 border-t border-linea pt-4">
+                  <span className="text-piedra uppercase">Precio </span>Desde{" "}
+                  {dolares(p.precioDesde)}
+                </p>
               )}
               <a
                 href={linkWhatsApp(p.mensaje)}
@@ -68,7 +58,7 @@ export function Servicios() {
           ))}
         </ul>
 
-        {PAQUETES.every((p) => !p.plazo && !p.precioDesde) && (
+        {PAQUETES.every((p) => !p.precioDesde) && (
           <p className="dato mt-6 text-piedra">
             Precio y plazo de cada paquete: te los pasamos por escrito en la
             propuesta, antes de empezar.
