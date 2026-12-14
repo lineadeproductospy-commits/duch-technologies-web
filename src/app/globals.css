@@ -2,20 +2,21 @@
 
 /* =========================================================
    DUCH Technologies — sistema visual "plano de obra"
-   Papel (fondo) · Tinta (texto) · Piedra (texto secundario)
-   Línea (grilla y bordes) · Ladrillo (único acento: lo que se toca)
+   Colores tomados del logo DUCH: azul noche, azul eléctrico y plata.
+   Papel (fondo plata claro) · Tinta (azul noche) · Piedra (texto secundario)
+   Línea (grilla plata) · Ladrillo = azul eléctrico (único acento: lo que se toca)
    ========================================================= */
 
 :root {
-  --papel: #f4f1ea;
-  --papel-2: #ebe7de;
-  --blanco-puro: #fffdf8;
-  --tinta: #1a1a17;
-  --piedra: #5f5b53;
-  --linea: #d9d3c7;
-  --linea-fuerte: #bdb5a6;
-  --ladrillo: #a8452a;
-  --ladrillo-oscuro: #8a3720;
+  --papel: #f3f5f8;
+  --papel-2: #e7ebf0;
+  --blanco-puro: #ffffff;
+  --tinta: #0b1424;
+  --piedra: #4a5568;
+  --linea: #d3d9e2;
+  --linea-fuerte: #aeb8c6;
+  --ladrillo: #0057d9;
+  --ladrillo-oscuro: #0045ad;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
