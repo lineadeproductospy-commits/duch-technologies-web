@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { BotonLuz } from "@/components/boton-luz";
+import { Boton as BotonLuz } from "@/components/boton";
 import { KIT_WHATSAPP, WHATSAPP_LEGIBLE, dolares, linkWhatsApp } from "@/lib/negocio";
 
 export const metadata: Metadata = {
@@ -94,7 +94,7 @@ export default function EmpleadoDeWhatsApp() {
           <div className="lg:col-span-6">
             <p className="etiqueta">Producto digital</p>
             <h1 className="mt-6 font-display text-titulo leading-[1] font-medium tracking-[-0.035em]">
-              El empleado de <span className="font-serif text-[#25d366] italic">WhatsApp</span>
+              El empleado de <span className="font-serif text-[#1a7f45] italic">WhatsApp</span>
             </h1>
             <p className="mt-6 max-w-[44ch] text-lead text-texto-2">
               Que tu WhatsApp atienda mientras dormís o cuando no hay nadie en el negocio. Respondés 5
@@ -164,7 +164,7 @@ export default function EmpleadoDeWhatsApp() {
         <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {PASOS.map((paso, i) => (
             <li key={paso.titulo} className="rounded-3xl border border-linea bg-gris/60 p-7">
-              <span className="font-display text-4xl font-medium text-[#25d366] tabular-nums">{i + 1}</span>
+              <span className="font-display text-4xl font-medium text-[#1a7f45] tabular-nums">{i + 1}</span>
               <h3 className="mt-4 font-display text-xl font-medium">{paso.titulo}</h3>
               <p className="mt-3 text-texto-2">{paso.texto}</p>
             </li>

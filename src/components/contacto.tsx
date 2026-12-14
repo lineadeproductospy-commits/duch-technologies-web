@@ -1,99 +1,66 @@
-"use client";
-
-import { ArrowUpRight, Mail } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef, type PointerEvent, type ReactNode } from "react";
-import { BotonLuz } from "./boton-luz";
-import { FormularioCotizacion } from "./formulario";
-import { IconoTikTok, IconoWhatsApp } from "./iconos";
-import { Aparecer, TituloRevelado } from "./movimiento";
-import { EMAIL, TIKTOK_URL, TIKTOK_USUARIO, WHATSAPP_LEGIBLE, linkWhatsApp } from "@/lib/negocio";
-
-function alMoverFoco(e: PointerEvent<HTMLElement>) {
-  if (e.pointerType !== "mouse") return;
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty("--fx", `${e.clientX - r.left}px`);
-  el.style.setProperty("--fy", `${e.clientY - r.top}px`);
-  el.style.setProperty("--fo", "1");
-}
-
-function Canal({
-  href,
-  icono,
-  titulo,
-  valor,
-  externo = true,
-}: {
-  href: string;
-  icono: ReactNode;
-  titulo: string;
-  valor: string;
-  externo?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      onPointerMove={alMoverFoco}
-      onPointerLeave={(e) => e.currentTarget.style.setProperty("--fo", "0")}
-      className="tarjeta-foco group flex items-center gap-5 !rounded-2xl p-5 transition-transform duration-150 active:scale-[0.98]"
-    >
-      <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-linea-2 bg-white/[0.03] text-blanco transition-colors duration-300 group-hover:text-cian">
-        {icono}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm text-texto-3">{titulo}</span>
-        <span className="block font-medium break-all">{valor}</span>
-      </span>
-      <ArrowUpRight
-        className="size-5 shrink-0 text-texto-3 transition-[transform,color] duration-300 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blanco"
-        aria-hidden="true"
-      />
-      {externo && <span className="sr-only">(se abre en otra pestaña)</span>}
-    </a>
-  );
-}
+import {
+  EMAIL,
+  INSTAGRAM_URL,
+  INSTAGRAM_USUARIO,
+  linkWhatsApp,
+  TIKTOK_URL,
+  TIKTOK_USUARIO,
+  WHATSAPP_LEGIBLE,
+} from "@/lib/negocio";
+import { Boton } from "./boton";
+import { IconoWhatsApp } from "./iconos";
 
 export function Contacto() {
-  const ref = useRef<HTMLElement>(null);
-  const reducir = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const logoY = useTransform(scrollYProgress, [0, 1], [reducir ? 0 : 40, reducir ? 0 : -40]);
-  const logoT = useTransform(logoY, (v) => `translateY(${v}px)`);
+  const canales = [
+    { rotulo: "WhatsApp", valor: WHATSAPP_LEGIBLE, href: linkWhatsApp(), externo: true },
+    { rotulo: "Instagram", valor: `@${INSTAGRAM_USUARIO}`, href: INSTAGRAM_URL, externo: true },
+    { rotulo: "TikTok", valor: `@${TIKTOK_USUARIO}`, href: TIKTOK_URL, externo: true },
+    { rotulo: "Correo", valor: EMAIL, href: `mailto:${EMAIL}`, externo: false },
+  ];
 
   return (
-    <section ref={ref} id="contacto" className="relative overflow-hidden py-28 md:py-40">
-      <div aria-hidden="true" className="luz top-1/3 right-[-10%] h-[50vh] w-[50vw] bg-azul/20" />
-      <div className="contenedor relative grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        <div>
-          <p className="etiqueta">Contacto</p>
-          <TituloRevelado
-            texto="Tu próximo proyecto digital *comienza aquí.*"
-            className="mt-6 max-w-[14ch] font-display text-titulo leading-[1] font-medium tracking-[-0.035em]"
-          />
-          <Aparecer>
-            <p className="mt-8 max-w-[44ch] text-lead text-texto-2">
-              Cuéntanos tu idea. Nosotros nos encargamos de convertirla en una experiencia digital
-              profesional.
+    <section id="contacto" className="bg-tinta py-20 text-papel md:py-32">
+      <div className="contenedor">
+        <div className="border-t border-papel/40 pt-3">
+          <p className="etiqueta text-papel/70">
+            <span className="text-papel">06</span> Contacto
+          </p>
+        </div>
+        <div className="mt-8 grid gap-12 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-7">
+            <h2 className="titulo text-titulo">Contanos qué vendés y te decimos qué página te sirve.</h2>
+            <p className="mt-6 max-w-[40ch] text-lead text-papel/75">
+              Escribinos por WhatsApp con el nombre de tu negocio y qué querés lograr. Te respondemos con una propuesta
+              concreta.
             </p>
             <div className="mt-10">
-              <BotonLuz href={linkWhatsApp()} externo icono={<IconoWhatsApp className="size-5" />}>
-                Escribir por WhatsApp
-              </BotonLuz>
+              <Boton href={linkWhatsApp()} externo icono={<IconoWhatsApp className="size-5" />}>
+                Pedir presupuesto por WhatsApp
+              </Boton>
             </div>
-          </Aparecer>
-          <Aparecer retraso={0.1} className="mt-12 grid max-w-[560px] gap-3">
-            <Canal href={linkWhatsApp()} icono={<IconoWhatsApp className="size-5" />} titulo="WhatsApp" valor={WHATSAPP_LEGIBLE} />
-            <Canal href={`mailto:${EMAIL}`} externo={false} icono={<Mail className="size-5" strokeWidth={1.6} />} titulo="Correo" valor={EMAIL} />
-            <Canal href={TIKTOK_URL} icono={<IconoTikTok className="size-5" />} titulo="TikTok" valor={`@${TIKTOK_USUARIO}`} />
-          </Aparecer>
+          </div>
+          <dl className="self-end md:col-span-5">
+            {canales.map((c) => (
+              <div key={c.rotulo} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-papel/20 py-4">
+                <dt className="dato pt-1 text-papel/60 uppercase">{c.rotulo}</dt>
+                <dd>
+                  <a
+                    href={c.href}
+                    {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="break-all underline decoration-papel/30 underline-offset-4 transition-colors duration-150 hover:decoration-papel"
+                  >
+                    {c.valor}
+                    {c.externo && <span className="sr-only"> (se abre en otra pestaña)</span>}
+                  </a>
+                </dd>
+              </div>
+            ))}
+            <div className="grid grid-cols-[6.5rem_1fr] gap-4 py-4">
+              <dt className="dato pt-1 text-papel/60 uppercase">Dónde</dt>
+              <dd>Paraguay. Trabajamos en persona o a distancia.</dd>
+            </div>
+          </dl>
         </div>
-
-        <motion.div className="relative mx-auto w-full max-w-[520px]" style={{ transform: logoT }}>
-          <div aria-hidden="true" className="absolute inset-[10%] rounded-full bg-azul/30 blur-[80px]" />
-          <FormularioCotizacion />
-        </motion.div>
       </div>
     </section>
   );

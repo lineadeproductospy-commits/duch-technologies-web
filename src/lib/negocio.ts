@@ -1,309 +1,252 @@
-// Datos de DUCH Technologies. Cambia aquí y se actualiza toda la página.
+// Datos de DUCH Technologies. Cambiá aquí y se actualiza toda la página.
+
+export const URL_SITIO = "https://duch-technologies-web.vercel.app";
 
 export const WHATSAPP = "595982990708"; // 0982 990 708 con código de Paraguay
 export const WHATSAPP_LEGIBLE = "0982 990 708";
-export const EMAIL = "duchtechnogies@gmail.com"; // confirmado por el dueño
+export const EMAIL = "duchtechnogies@gmail.com"; // confirmado por el dueño (así se escribe)
+export const INSTAGRAM_USUARIO = "duchtechnologies";
+export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_USUARIO}/`;
 export const TIKTOK_USUARIO = "duch.technologies";
 export const TIKTOK_URL = `https://www.tiktok.com/@${TIKTOK_USUARIO}`;
 
-export function linkWhatsApp(mensaje = "Hola DUCH Technologies, quiero cotizar una página web para mi negocio.") {
+export function linkWhatsApp(mensaje = "Hola DUCH, quiero pedir un presupuesto para la página web de mi negocio.") {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
 
 export const SECCIONES = [
-  { id: "inicio", texto: "Inicio" },
+  { id: "trabajos", texto: "Trabajos" },
   { id: "servicios", texto: "Servicios" },
-  { id: "tecnologia", texto: "Tecnología e innovación" },
-  { id: "portafolio", texto: "Proyectos y portafolio" },
-  { id: "nosotros", texto: "Sobre nosotros" },
-  { id: "contacto", texto: "Contacto" },
-] as const;
-
-/** Enlaces extra del pie: secciones que existen pero no van en el menú principal */
-export const SECCIONES_EXTRA = [
   { id: "proceso", texto: "Cómo trabajamos" },
-  { id: "cotizacion", texto: "Precios" },
-  { id: "preguntas", texto: "Preguntas frecuentes" },
+  { id: "estudio", texto: "Estudio" },
+  { id: "preguntas", texto: "Preguntas" },
 ] as const;
 
-export type Servicio = {
-  id: string;
+/* ---------- Trabajos ----------
+   Casos con problema, qué hicimos y resultado. "concepto" = diseño propio, no es un cliente. */
+export type Caso = {
+  numero: string;
   nombre: string;
-  descripcion: string;
+  rubro: string;
+  tipo: "cliente" | "concepto";
+  problema: string;
+  hicimos: string;
+  resultado: string;
   imagen: string;
+  imagenTam: [number, number];
   alt: string;
-  mensaje: string;
+  /** Página publicada o demo navegable */
+  enlace?: { href: string; texto: string; externo?: boolean };
+  ficha: string[];
 };
 
-export const SERVICIOS: Servicio[] = [
+export const CASOS: Caso[] = [
   {
-    id: "web",
-    nombre: "Desarrollo web",
-    descripcion:
-      "Páginas y sistemas web rápidos, seguros y adaptados al celular, pensados para que tus clientes te encuentren y te contacten.",
-    imagen: "/images/tecnologia/oficina.webp",
-    alt: "Estación de trabajo con tres monitores de código y paneles holográficos",
-    mensaje: "Hola DUCH Technologies, me interesa el servicio de Desarrollo web.",
+    numero: "01",
+    nombre: "Residencias 128",
+    rubro: "Inmobiliaria · Maqueta 3D",
+    tipo: "concepto",
+    problema:
+      "Vender departamentos en pozo es difícil: el comprador no puede recorrer algo que todavía no existe, y un plano en PDF no se entiende.",
+    hicimos:
+      "Una maqueta 3D que se abre en el navegador. Se gira el edificio, se separan los pisos, cada unidad muestra si está disponible, reservada o vendida, y se recorre el interior amueblado.",
+    resultado:
+      "El comprador elige su unidad solo y pide la cotización por WhatsApp con el número de departamento ya escrito. La inmobiliaria cambia precios y disponibilidad desde un panel.",
+    imagen: "/images/trabajos/residencias-disponibilidad.webp",
+    imagenTam: [1440, 900],
+    alt: "Maqueta 3D de Residencias 128 con cada departamento pintado según su estado: verde disponible, amarillo reservado, rojo vendido",
+    enlace: { href: "/proyectos/residencias-128/index.html", texto: "Abrir la maqueta 3D" },
+    ficha: ["Three.js", "Disponibilidad por unidad", "Panel de precios"],
   },
   {
-    id: "ia",
-    nombre: "Inteligencia artificial",
-    descripcion:
-      "Asistentes y herramientas con IA que responden consultas, ordenan información y reducen el trabajo repetitivo de tu equipo.",
-    imagen: "/images/tecnologia/cerebro.webp",
-    alt: "Cerebro holográfico formado por una red de puntos de luz azul",
-    mensaje: "Hola DUCH Technologies, me interesa el servicio de Inteligencia artificial.",
+    numero: "02",
+    nombre: "Microstudio",
+    rubro: "Salón de belleza",
+    tipo: "cliente",
+    problema:
+      "Tres profesionales con horarios distintos y todos los turnos por mensaje: las mismas preguntas todo el día, idas y vueltas, y huecos libres que nadie ve.",
+    hicimos:
+      "Un sitio con la lista de servicios y una agenda por profesional. La clienta elige servicio, quién la atiende, día y hora, solo dentro del horario real de cada una.",
+    resultado:
+      "El turno llega a WhatsApp ya armado, con servicio, profesional, día y hora. El salón confirma con un mensaje en vez de diez.",
+    imagen: "/images/trabajos/microstudio.webp",
+    imagenTam: [2880, 1800],
+    alt: "Página de Microstudio con el título Amamos cuidar tu belleza y la foto de su dueña en el salón",
+    ficha: ["Agenda por profesional", "Reserva por WhatsApp", "Celular primero"],
   },
   {
-    id: "automatizacion",
-    nombre: "Automatización digital",
-    descripcion:
-      "Conectamos tus herramientas para que pedidos, mensajes y reportes fluyan solos, sin copiar y pegar datos a mano.",
-    imagen: "/images/tecnologia/nube.webp",
-    alt: "Nube luminosa conectada a una red de servidores sobre una ciudad nocturna",
-    mensaje: "Hola DUCH Technologies, me interesa el servicio de Automatización digital.",
-  },
-  {
-    id: "soluciones",
-    nombre: "Soluciones tecnológicas",
-    descripcion:
-      "Sistemas a medida, paneles de gestión e infraestructura en la nube para resolver una necesidad concreta de tu negocio.",
-    imagen: "/images/tecnologia/servidores.webp",
-    alt: "Filas de servidores con luces azules en una sala tecnológica",
-    mensaje: "Hola DUCH Technologies, me interesa el servicio de Soluciones tecnológicas.",
-  },
-  {
-    id: "marketing",
-    nombre: "Marketing digital",
-    descripcion:
-      "Presencia en buscadores y redes, con páginas medibles que convierten visitas en consultas reales por WhatsApp.",
-    imagen: "/images/tecnologia/analitica.webp",
-    alt: "Panel holográfico de analítica con gráficos y métricas",
-    mensaje: "Hola DUCH Technologies, me interesa el servicio de Marketing digital.",
+    numero: "03",
+    nombre: "Magali Torres",
+    rubro: "Invitación digital",
+    tipo: "cliente",
+    problema: "Una invitación en PDF o en imagen se pierde en el chat y no dice nada de quien la manda.",
+    hicimos: "Una invitación web que se abre tocando un televisor retro lleno de color, con todos los datos del evento.",
+    resultado: "Se comparte con un enlace por WhatsApp y se ve perfecta en el celular. Está publicada con dominio propio.",
+    imagen: "/images/portafolio/magali.webp",
+    imagenTam: [1080, 1333],
+    alt: "Invitación de Magartes: un televisor retro con barras de colores y el botón Abrir invitación",
+    enlace: { href: "https://magartes.com/", texto: "Ver en magartes.com", externo: true },
+    ficha: ["Invitación web", "Animación", "Dominio propio"],
   },
 ];
 
-export type Proyecto = {
+/* Diseños conceptuales: muestran el tipo de página que hacemos por rubro. No son clientes. */
+export type Concepto = {
   nombre: string;
   rubro: string;
-  descripcion: string;
-  estado: "en-vivo" | "concepto";
-  /** Página publicada */
-  url?: string;
-  /** Diseño navegable dentro de esta misma web */
-  demo?: string;
-  imagen?: string;
-  imagenMovil?: string;
-  /** Captura vertical (de celular) */
-  imagenVertical?: string;
-  /** Ancho y alto reales de imagenVertical, si no es 1080 x 1333 */
-  imagenVerticalTam?: [number, number];
-  /** Texto del botón cuando hay url (por defecto: Ver invitación en vivo) */
-  boton?: string;
+  idea: string;
+  demo: string;
+  imagen: string;
   alt: string;
-  /** Colores de la escena del caso de estudio */
-  escena: { fondo: string; luz: string; tinta: "clara" | "oscura" };
 };
 
-export const PROYECTOS: Proyecto[] = [
-  {
-    nombre: "El empleado de WhatsApp",
-    rubro: "Producto digital",
-    descripcion:
-      "Nuestro kit para que WhatsApp Business atienda solo: responde 5 preguntas y la IA te arma la bienvenida, el mensaje de ausencia, las respuestas rápidas y las etiquetas de tu negocio.",
-    estado: "en-vivo",
-    url: "/empleado-de-whatsapp",
-    boton: "Ver el kit",
-    imagenVertical: "/images/productos/empleado-whatsapp.webp",
-    imagenVerticalTam: [1080, 1080],
-    alt: "Portada del kit El empleado de WhatsApp: un celular con respuestas automáticas de una lomitería",
-    escena: { fondo: "#0b1410", luz: "#25d366", tinta: "clara" },
-  },
-  {
-    nombre: "Magali Torres",
-    rubro: "Invitación digital",
-    descripcion:
-      "Una invitación que se abre tocando un televisor retro lleno de color. Llega por WhatsApp y se ve perfecta en el celular.",
-    estado: "en-vivo",
-    url: "https://magartes.com/",
-    imagenVertical: "/images/portafolio/magali.webp",
-    alt: "Invitación de Magartes: un televisor retro con barras de colores y el botón Abrir invitación",
-    escena: { fondo: "#fbe9f0", luz: "#ff5fa8", tinta: "oscura" },
-  },
+export const CONCEPTOS: Concepto[] = [
   {
     nombre: "DUCH Burger",
     rubro: "Hamburguesería",
-    descripcion:
-      "Menú con fotos que abren el apetito y pedido directo por WhatsApp. Pensada para que el cliente pida en menos de un minuto desde el celular.",
-    estado: "concepto",
+    idea: "Menú con fotos y pedido por WhatsApp en menos de un minuto.",
     demo: "/proyectos/brasa-y-pan/index.html",
     imagen: "/images/portafolio/brasa.webp",
-    imagenMovil: "/images/portafolio/brasa-movil.webp",
     alt: "Página de la hamburguesería DUCH Burger con una hamburguesa a la leña",
-    escena: { fondo: "#0d1411", luz: "#f0b429", tinta: "clara" },
-  },
-  {
-    nombre: "DUCH Salón",
-    rubro: "Peluquería",
-    descripcion:
-      "Lista de precios clara, horarios que muestran si está abierto ahora y reservas de turnos por WhatsApp.",
-    estado: "concepto",
-    demo: "/proyectos/salon-lapacho/index.html",
-    imagen: "/images/portafolio/pelu.webp",
-    imagenMovil: "/images/portafolio/pelu-movil.webp",
-    alt: "Página de la peluquería DUCH Salón en tonos vino y dorado",
-    escena: { fondo: "#2b1020", luz: "#c9a46a", tinta: "clara" },
   },
   {
     nombre: "DUCH Salón Premium",
-    rubro: "Peluquería · Premium",
-    descripcion:
-      "Diseño premium con animaciones, fotos de estudio y reserva online paso a paso: el cliente elige servicio, profesional, día y hora en un calendario semanal, y el turno llega listo por WhatsApp.",
-    estado: "concepto",
+    rubro: "Peluquería",
+    idea: "Reserva paso a paso: servicio, profesional, día y hora.",
     demo: "/proyectos/salon-lapacho-premium/index.html",
     imagen: "/images/portafolio/pelu-premium.webp",
-    imagenMovil: "/images/portafolio/pelu-premium-movil.webp",
-    alt: "Página premium de DUCH Salón con el título Tu estilo, nuestra pasión y una clienta con ondas color caramelo",
-    escena: { fondo: "#1e0b17", luz: "#e2588f", tinta: "clara" },
+    alt: "Página premium de DUCH Salón con una clienta de ondas color caramelo",
   },
   {
     nombre: "DUCH Muebles",
     rubro: "Mueblería",
-    descripcion:
-      "Catálogo de muebles de madera con categorías, galería de ambientes y un pedido que se confirma por WhatsApp con el costo de envío.",
-    estado: "concepto",
+    idea: "Catálogo por categorías y pedido con costo de envío.",
     demo: "/proyectos/muebleria-lapacho/index.html",
     imagen: "/images/portafolio/muebleria.webp",
-    imagenMovil: "/images/portafolio/muebleria-movil.webp",
-    alt: "Página de DUCH Muebles con un living de madera y el título Muebles de madera hechos para durar",
-    escena: { fondo: "#efe7db", luz: "#9a6a40", tinta: "oscura" },
+    alt: "Página de DUCH Muebles con un living de madera",
   },
   {
     nombre: "DUCH Propiedades",
     rubro: "Inmobiliaria",
-    descripcion:
-      "Buscador de casas, departamentos y terrenos por zona y presupuesto, con la ficha de cada propiedad y consulta por WhatsApp con su código.",
-    estado: "concepto",
+    idea: "Buscador por zona y presupuesto, consulta con el código de cada propiedad.",
     demo: "/proyectos/propiedades-tajy/index.html",
     imagen: "/images/portafolio/inmobiliaria.webp",
-    imagenMovil: "/images/portafolio/inmobiliaria-movil.webp",
     alt: "Página de la inmobiliaria DUCH Propiedades con Asunción al atardecer",
-    escena: { fondo: "#14271e", luz: "#b08d57", tinta: "clara" },
   },
   {
     nombre: "DUCH Dental",
     rubro: "Clínica odontológica",
-    descripcion:
-      "Tratamientos con precios claros, el equipo de profesionales y turnos que se piden por WhatsApp con el mensaje ya armado.",
-    estado: "concepto",
+    idea: "Tratamientos con precio claro y turno con el mensaje ya armado.",
     demo: "/proyectos/clinica-mburucuya/index.html",
     imagen: "/images/portafolio/clinica.webp",
-    imagenMovil: "/images/portafolio/clinica-movil.webp",
-    alt: "Página de la clínica DUCH Dental con la recepción y el título Una sonrisa sana",
-    escena: { fondo: "#e9efe9", luz: "#2f514b", tinta: "oscura" },
+    alt: "Página de la clínica DUCH Dental con la recepción",
   },
   {
-    nombre: "DUCH Residencias",
-    rubro: "Inmobiliaria · Maqueta 3D",
-    descripcion:
-      "Maqueta 3D interactiva de un edificio: se gira, se separan los pisos, se ve qué departamentos están disponibles, se recorre cada interior amueblado y se pide la cotización por WhatsApp.",
-    estado: "concepto",
-    demo: "/proyectos/residencias-128/index.html",
-    imagen: "/images/portafolio/residencias-128.webp",
-    imagenMovil: "/images/portafolio/residencias-128-movil.webp",
-    alt: "Maqueta 3D del edificio DUCH Residencias con su calle, árboles y el selector de pisos",
-    escena: { fondo: "#efece6", luz: "#b9804a", tinta: "oscura" },
+    nombre: "DUCH Salón",
+    rubro: "Peluquería",
+    idea: "Lista de precios y un aviso que dice si está abierto ahora.",
+    demo: "/proyectos/salon-lapacho/index.html",
+    imagen: "/images/portafolio/pelu.webp",
+    alt: "Página de la peluquería DUCH Salón en tonos vino y dorado",
   },
 ];
 
-export const PASOS = [
-  {
-    titulo: "Conversamos",
-    texto: "Nos cuentas de tu negocio, a quién le vendes y qué quieres lograr. Por WhatsApp o en una llamada.",
-  },
-  {
-    titulo: "Diseñamos",
-    texto: "Te mostramos una primera versión con tus colores, tu logo y tus textos. Nada de plantillas genéricas.",
-  },
-  {
-    titulo: "Ajustamos",
-    texto: "Cambiamos lo que haga falta hasta que te guste. Tu opinión manda.",
-  },
-  {
-    titulo: "Publicamos",
-    texto: "Tu página queda en línea con su enlace, lista para compartir en redes y en tu WhatsApp.",
-  },
-];
-
-export const INCLUYE = [
-  "Diseño personalizado",
-  "Tu logotipo y los colores de tu negocio",
-  "Integración con WhatsApp",
-  "Adaptación a celular, tablet y computadora",
-  "Optimización SEO para aparecer en Google",
-  "Ajustes antes de publicar",
-];
-
-/* ---------- Planes y precios ----------
-   Cambia precios y textos aquí. Si "precio" es null, se muestra "A cotizar". */
-export type Plan = {
+/* ---------- Servicios ----------
+   precioDesde en guaraníes: null muestra "A cotizar".
+   plazo: texto corto como "7 a 10 días"; null muestra "Se confirma en la propuesta". */
+export type Paquete = {
+  id: string;
   nombre: string;
   para: string;
-  precio: number | null;
-  /** Texto chico junto al precio */
-  nota: string;
   incluye: string[];
-  destacado?: boolean;
+  plazo: string | null;
+  precioDesde: number | null;
   mensaje: string;
 };
 
-export const MONEDA = "USD";
+export const PAQUETES: Paquete[] = [
+  {
+    id: "landing",
+    nombre: "Landing para negocios",
+    para: "Una sola página clara, con todo lo que el cliente pregunta antes de comprar, para que te encuentre y te escriba.",
+    incluye: [
+      "Diseño a medida con tu logo y tus colores",
+      "Botón a tu WhatsApp con el mensaje armado",
+      "Servicios o productos con precios",
+      "Ubicación, horarios y redes",
+      "Datos para aparecer en Google",
+    ],
+    plazo: null,
+    precioDesde: null,
+    mensaje: "Hola DUCH, quiero presupuesto para una Landing para mi negocio.",
+  },
+  {
+    id: "corporativo",
+    nombre: "Sitio corporativo",
+    para: "Para empresas que necesitan explicar qué hacen, mostrar sus trabajos y generar confianza antes de la primera reunión.",
+    incluye: [
+      "Varias páginas: empresa, servicios, trabajos y contacto",
+      "Textos ordenados para que se entiendan rápido",
+      "Contacto por WhatsApp y correo",
+      "SEO por página y vista previa para compartir",
+      "Dominio propio y certificado de seguridad",
+    ],
+    plazo: null,
+    precioDesde: null,
+    mensaje: "Hola DUCH, quiero presupuesto para un Sitio corporativo.",
+  },
+  {
+    id: "turnos",
+    nombre: "Agenda y turnos online",
+    para: "Para salones, clínicas y consultorios: el cliente reserva solo, a cualquier hora, sin esperar respuesta.",
+    incluye: [
+      "Servicios con duración y precio",
+      "Agenda por profesional según su horario real",
+      "El turno llega a WhatsApp con todos los datos",
+      "Aviso de abierto o cerrado según el día y la hora",
+      "Pensada primero para el celular",
+    ],
+    plazo: null,
+    precioDesde: null,
+    mensaje: "Hola DUCH, quiero presupuesto para una Agenda de turnos online.",
+  },
+  {
+    id: "3d",
+    nombre: "Experiencia 3D inmobiliaria",
+    para: "Para desarrolladoras e inmobiliarias que venden en pozo: el edificio en 3D, unidad por unidad.",
+    incluye: [
+      "Maqueta 3D que se gira y se separa por pisos",
+      "Disponibilidad por colores en cada unidad",
+      "Ficha de cada departamento y recorrido interior",
+      "Panel para cambiar precios y estado",
+      "Cotización por WhatsApp con la unidad elegida",
+    ],
+    plazo: null,
+    precioDesde: null,
+    mensaje: "Hola DUCH, quiero presupuesto para una Experiencia 3D inmobiliaria.",
+  },
+];
 
-export const PLANES: Plan[] = [
+export function guaranies(n: number) {
+  return `Gs. ${n.toLocaleString("es-PY")}`;
+}
+
+export const PASOS = [
   {
-    nombre: "Esencial",
-    para: "Emprendedores y negocios que necesitan estar en internet ya.",
-    precio: 85,
-    nota: "pago único",
-    incluye: [
-      "Página de una sección (landing)",
-      "Diseño a medida con tu logo y colores",
-      "Botón directo a tu WhatsApp",
-      "Adaptada a celular, tablet y computadora",
-      "Certificado de seguridad (SSL)",
-      "Publicación en línea",
-    ],
-    mensaje: "Hola DUCH Technologies, me interesa el plan Esencial (desde 85 USD).",
+    titulo: "Reunión",
+    texto: "Nos contás qué vendés, a quién y qué querés que pase cuando alguien entra a tu página. Por WhatsApp, llamada o en persona.",
   },
   {
-    nombre: "Negocio",
-    para: "Comercios que quieren vender más: menú, catálogo, precios o turnos.",
-    precio: null,
-    nota: "según secciones",
-    destacado: true,
-    incluye: [
-      "Todo lo del plan Esencial",
-      "Varias secciones o páginas",
-      "Menú, catálogo o lista de precios",
-      "Pedidos o reservas por WhatsApp",
-      "Ubicación en Google Maps",
-      "SEO básico para aparecer en Google",
-    ],
-    mensaje: "Hola DUCH Technologies, me interesa el plan Negocio. ¿Me pasan una cotización?",
+    titulo: "Propuesta",
+    texto: "Te pasamos por escrito qué incluye, cuánto cuesta y cuándo está lista. Sin sorpresas después.",
   },
   {
-    nombre: "A medida",
-    para: "Proyectos con funciones propias: tienda, sistema o panel.",
-    precio: null,
-    nota: "proyecto a medida",
-    incluye: [
-      "Tienda en línea o carrito de pedidos",
-      "Panel para editar tus precios y fotos",
-      "Formularios, reservas y calendario",
-      "Conexión con tus herramientas",
-      "Soporte y mejoras continuas",
-    ],
-    mensaje: "Hola DUCH Technologies, tengo un proyecto a medida y quiero cotizarlo.",
+    titulo: "Diseño y ajustes",
+    texto: "Ves la primera versión con tus textos y tus fotos, en tu propio celular. Cambiamos lo que haga falta antes de publicar.",
+  },
+  {
+    titulo: "Publicación",
+    texto: "La página queda en línea con tu dominio, hosting y certificado de seguridad, lista para tu Instagram y tu WhatsApp.",
   },
 ];
 
@@ -312,47 +255,38 @@ export const PREGUNTAS = [
   {
     pregunta: "¿Cuánto cuesta una página web?",
     respuesta:
-      "Las páginas arrancan desde 85 USD con el plan Esencial. Si necesitas más secciones, catálogo, reservas o tienda, te enviamos un presupuesto a medida por WhatsApp, sin compromiso.",
+      "Depende de lo que necesita tu negocio: no cuesta lo mismo una landing que una agenda de turnos o una maqueta 3D. Escribinos por WhatsApp, contanos qué tenés en mente y te pasamos un presupuesto cerrado, sin compromiso.",
   },
   {
     pregunta: "¿Cuánto tarda en estar lista?",
     respuesta:
-      "Depende del tamaño del proyecto. Una página simple se entrega rápido; los proyectos más grandes llevan más tiempo. Te confirmamos el plazo exacto junto con la cotización.",
+      "Una landing sale mucho más rápido que un sitio con agenda o una experiencia 3D. El plazo exacto va escrito en la propuesta, antes de empezar.",
   },
   {
-    pregunta: "¿Necesito tener logo o fotos?",
+    pregunta: "¿Qué pasa con el dominio y el hosting?",
     respuesta:
-      "No es obligatorio. Si ya tienes logo y fotos, los usamos. Si no, te ayudamos a definir colores y estilo para que tu página se vea profesional.",
+      "Nos encargamos de todo: registramos tu dominio (.com o .com.py), publicamos la página y le ponemos el certificado de seguridad. El dominio queda a tu nombre. Su costo anual lo cobra el registrador y va aparte; te lo detallamos en la propuesta.",
   },
   {
-    pregunta: "¿Puedo tener mi propio dominio (.com o .com.py)?",
+    pregunta: "¿Puedo hacer cambios después de publicar?",
     respuesta:
-      "Sí. Podemos conectar tu página a un dominio propio. El costo del dominio lo cobra el proveedor que lo registra y se paga aparte.",
+      "Sí. Si cambian tus precios, tus horarios o tus fotos, nos escribís por WhatsApp y lo actualizamos. En los proyectos con panel, lo cambiás vos mismo.",
   },
   {
-    pregunta: "¿Qué pasa si después quiero cambiar precios u horarios?",
+    pregunta: "¿Necesito tener logo y fotos?",
     respuesta:
-      "Nos escribes por WhatsApp y lo actualizamos. No te quedas solo después de publicar.",
+      "No es obligatorio. Si los tenés, los usamos. Si no, te ayudamos a definir colores y te decimos qué fotos sacar con el celular para que la página se vea bien.",
   },
   {
     pregunta: "¿Cómo se paga?",
-    respuesta:
-      "Te explicamos la forma de pago y los plazos en la cotización, antes de empezar. Sin letra chica.",
+    respuesta: "La forma de pago y las cuotas van en la propuesta, antes de empezar. Sin letra chica.",
   },
 ];
 
-/* ---------- Opciones del formulario de cotización ---------- */
-export const TIPOS_PROYECTO = [
-  "Página para mi negocio",
-  "Menú o catálogo con pedidos",
-  "Reservas o turnos",
-  "Tienda en línea",
-  "Invitación digital",
-  "Otro",
-];
-
 /* ---------- Producto digital: El empleado de WhatsApp ----------
-   Cambia el precio aquí y se actualiza su página. */
+   Cambiá el precio aquí y se actualiza su página. */
+export const MONEDA = "USD";
+
 export const KIT_WHATSAPP = {
   /** En dólares (USD) */
   precio: 8,
