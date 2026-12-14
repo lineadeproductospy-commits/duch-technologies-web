@@ -1,5 +1,4 @@
 import { EncabezadoSeccion } from "./encabezado-seccion";
-import { Marca } from "./marca";
 
 export function Estudio() {
   return (
@@ -25,10 +24,6 @@ export function Estudio() {
               Por eso no usamos plantillas. Antes de diseñar te preguntamos qué te consultan todos los días, y la página
               responde eso.
             </p>
-          </div>
-          {/* Firma del estudio: fila propia a todo el ancho, como el sello de una lámina */}
-          <div className="aparecer mt-16 overflow-hidden border-t border-tinta pt-8 md:mt-24" aria-hidden="true">
-            <Marca grande />
           </div>
         </div>
       </div>
