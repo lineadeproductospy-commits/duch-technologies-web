@@ -10,8 +10,8 @@ export function Estudio() {
           nombre="Estudio"
           titulo="Hablás con quien diseña y programa tu página."
         />
-        <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-8">
-          <div className="aparecer space-y-5 text-lead md:col-span-7">
+        <div className="mt-12 md:mt-16">
+          <div className="aparecer max-w-[44rem] space-y-5 text-lead">
             <p>
               DUCH Technologies es un estudio paraguayo de diseño y desarrollo web. No hay vendedores en el medio: quien
               te responde por WhatsApp es quien diseña tu página, la programa y la publica.
@@ -26,7 +26,8 @@ export function Estudio() {
               responde eso.
             </p>
           </div>
-          <div className="aparecer flex items-end md:col-span-5 md:justify-end">
+          {/* Firma del estudio: fila propia a todo el ancho, como el sello de una lámina */}
+          <div className="aparecer mt-16 overflow-hidden border-t border-tinta pt-8 md:mt-24" aria-hidden="true">
             <Marca grande />
           </div>
         </div>

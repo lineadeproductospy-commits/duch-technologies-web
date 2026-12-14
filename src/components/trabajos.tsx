@@ -154,7 +154,7 @@ export function Trabajos() {
                   href={c.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="lamina-grupo group grid grid-cols-[5.5rem_1fr] items-center gap-4 py-4 sm:grid-cols-[2.5rem_9rem_1fr_auto] sm:gap-6 md:grid-cols-[2.5rem_11rem_14rem_1fr_auto]"
+                  className="lamina-grupo group grid grid-cols-[5.5rem_1fr] items-center gap-4 py-4 sm:grid-cols-[2.5rem_9rem_minmax(0,1fr)_auto] sm:gap-6 md:grid-cols-[2.5rem_9rem_12rem_minmax(0,1fr)_auto] lg:grid-cols-[2.5rem_11rem_14rem_minmax(0,1fr)_auto]"
                 >
                   <span className="dato hidden text-piedra sm:block">
                     C{String(i + 1).padStart(2, "0")}
