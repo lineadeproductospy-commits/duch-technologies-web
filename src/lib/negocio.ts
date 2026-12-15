@@ -60,6 +60,23 @@ export const CASOS: Caso[] = [
   },
   {
     numero: "02",
+    nombre: "Microstudio",
+    rubro: "Salón de belleza · Nilda Servin",
+    tipo: "cliente",
+    problema:
+      "Un salón con tres profesionales y horarios distintos: el cliente tenía que preguntar todo por mensaje para saber quién hace qué y cuándo atiende.",
+    hicimos:
+      "Una página con identidad propia a partir de su logo: carta de servicios, el equipo con el horario de cada uno, antes y después de trabajos reales, fotos del local y una agenda.",
+    resultado:
+      "La agenda solo deja elegir días y horas en que atiende cada profesional, y el pedido llega por WhatsApp con el servicio, la profesional y la hora ya escritos.",
+    imagen: "/images/trabajos/microstudio.webp",
+    imagenTam: [1440, 900],
+    alt: "Portada de la página de Microstudio: el logo del ojo con el nombre Nilda Servin y el título Amamos cuidar tu belleza y esencia natural",
+    enlace: { href: "https://microstudiopy.com/", texto: "Ver en microstudiopy.com", externo: true },
+    ficha: ["Agenda por profesional", "Antes y después", "Dominio propio"],
+  },
+  {
+    numero: "03",
     nombre: "Magali Torres",
     rubro: "Invitación digital",
     tipo: "cliente",
