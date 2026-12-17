@@ -188,9 +188,26 @@ export function Trabajos() {
                       {c.rubro} · <span className="uppercase">Concepto</span>
                     </span>
                   </div>
-                  <p className="mt-1 text-[0.9375rem] text-piedra lg:mt-0 lg:self-center">
-                    {c.idea}
-                  </p>
+                  <div className="mt-1 lg:mt-0 lg:self-center">
+                    <p className="text-[0.9375rem] text-piedra">{c.idea}</p>
+                    {c.versiones && (
+                      <p className="mt-3 flex flex-wrap gap-2">
+                        {c.versiones.map((v) => (
+                          <Link
+                            key={v.href}
+                            href={v.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tinta px-4 text-[0.9375rem] font-semibold text-papel whitespace-nowrap transition-colors duration-150 hover:bg-ladrillo"
+                          >
+                            
+                            {v.texto} ↗
+                            <span className="sr-only"> (abre en otra pestaña)</span>
+                          </Link>
+                        ))}
+                      </p>
+                    )}
+                  </div>
                 </div>
                 <a
                   href={linkWhatsApp(
