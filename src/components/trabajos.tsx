@@ -198,9 +198,9 @@ export function Trabajos() {
                             href={v.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tinta px-4 text-[0.9375rem] font-semibold text-papel transition-colors duration-150 hover:bg-ladrillo"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tinta px-4 text-[0.9375rem] font-semibold text-papel whitespace-nowrap transition-colors duration-150 hover:bg-ladrillo"
                           >
-                            Ver demo: 
+                            
                             {v.texto} ↗
                             <span className="sr-only"> (abre en otra pestaña)</span>
                           </Link>
