@@ -378,9 +378,74 @@ footer.site{background:var(--ink);color:#bdb4a7;padding-block:80px 36px}
   .datos{grid-template-columns:1fr}
   .ag-head h3{font-size:26px}
 }
+/* Selector de versión (bien visible y táctil) */
+.versiones{background:var(--sand);border-bottom:1px solid var(--sand-2)}
+.versiones .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;padding-block:12px}
+.versiones p{margin:0;font-size:14px;color:var(--ink-2);font-weight:500}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink);min-width:min(100%,420px)}
+.seg a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;color:var(--ink);transition:background .3s,color .3s}
+.seg a:hover{background:var(--sand)}
+.seg a[aria-current="page"]{background:var(--ink);color:var(--ivory)}
+@media (max-width:620px){.versiones .wrap{flex-direction:column;align-items:stretch}.versiones p{text-align:center}.seg{min-width:0}.seg a{font-size:14px;padding:0 10px}}
+/* Botones de la agenda más grandes y con más contraste */
+.ag{--borde:#b9a98f}
+.op,.hora,.dia{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--borde)}
+.op{min-height:56px;padding:10px 16px;border-radius:14px;font-size:15px;font-weight:600;display:block;width:100%;text-align:left}
+.op small{font-weight:500;font-size:12.5px}
+.hora{min-height:50px;font-size:16px;font-weight:600;border-radius:12px}
+.dias{grid-auto-columns:74px;gap:10px}
+.dia{min-height:86px;font-size:12.5px;font-weight:600;border-radius:16px}
+.dia b{font-size:26px}
+.dia em{font-size:11px;font-weight:600}
+.op[aria-pressed="true"],.hora[aria-pressed="true"],.dia[aria-pressed="true"]{background:var(--sage);color:#fff;box-shadow:0 0 0 3px rgba(47,81,75,.25)}
+.dia[aria-pressed="true"] b,.dia[aria-pressed="true"] em{color:#fff}
+.dia:disabled,.op:disabled{opacity:.5;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.dia:disabled b{color:var(--muted)}
+.ag .field select,.ag .field input{min-height:52px;border:1.5px solid var(--borde);background-color:#fff;font-size:16px}
+.ag .field select{font-weight:600}
+.ag .btn{min-height:58px;font-size:16.5px}
+.lista-a i{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sage);color:#fff!important;font-size:14.5px}
+.lista-a a:hover i{background:var(--ink)}
+.lista-a a{padding-block:12px}
+.ask{min-height:44px}
+/* Vida: estado en vivo, pasos guiados, barra inferior */
+.vivo{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px 8px 12px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.vivo i{width:9px;height:9px;border-radius:50%;background:#1f9d55;position:relative}
+.vivo i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #1f9d55;animation:pulse 2s var(--ease) infinite}
+.vivo.cerrado i{background:#b0503a}.vivo.cerrado i::after{border-color:#b0503a}
+.vivo span{font-weight:500;color:var(--muted)}
+.ag-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0 4px}
+.ag-steps i{height:5px;border-radius:5px;background:var(--line);overflow:hidden;position:relative}
+.ag-steps i::after{content:"";position:absolute;inset:0;background:var(--sage);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.ag-steps i.ok::after{transform:scaleX(1)}
+.ag-prox{font-size:13.5px;font-weight:600;color:var(--sage);margin:6px 0 0;min-height:20px}
+.paso{transition:opacity .4s,background .4s;margin-inline:-12px;padding-inline:12px;position:relative}
+.paso.activo{background:var(--sage-soft)}
+.paso.activo .paso-t{color:var(--sage)}
+.paso.bloq{opacity:.45}
+.paso.hecho .paso-t b::after{content:"✓";font:700 13px var(--sans);color:#fff;background:var(--sage);width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;margin-left:8px;vertical-align:3px}
+.nuevo>*{animation:fadeup .45s var(--ease) both;animation-delay:calc(var(--i,0)*25ms)}
+.barra{display:none}
+@media (max-width:860px){
+  .barra{display:flex;gap:10px;position:fixed;z-index:44;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(247,243,236,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+  .barra.on{transform:none}
+  .barra .btn{flex:1;min-height:54px;font-size:16px}
+  .barra .btn-wa{flex:0 0 54px;padding:0}
+  .float{display:none}
+  footer.site{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){.nuevo>*{animation:none}}
+
+.ag .op small{text-align:left;margin:2px 0 0;color:var(--muted)}
+.ag .op[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+.paso-t{float:left;width:100%}
+.paso-t+*{clear:both}
+.dias:has(>.vacio){display:block}
+.horas>.vacio{grid-column:1/-1}
 </style>
 
-<div class="demo">Página de demostración creada por DUCH TECHNOLOGIES. La clínica, los profesionales y los datos son ficticios. · <a href="agenda-online.html">Ver la versión con agenda online</a></div>
+<div class="demo">Página de demostración creada por DUCH TECHNOLOGIES. La clínica, los profesionales y los datos son ficticios.</div>
+<nav class="versiones" aria-label="Versiones de la agenda"><div class="wrap"><p>Esta demo tiene dos formas de pedir turno:</p><div class="seg"><a href="index.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Por WhatsApp</a><a href="agenda-online.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg>Agenda online</a></div></div></nav>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -409,6 +474,7 @@ footer.site{background:var(--ink);color:#bdb4a7;padding-block:80px 36px}
       <div class="eyebrow fd">Odontología integral · Villa Morra, Asunción</div>
       <h1><span class="hl"><span>Una sonrisa sana,</span></span><span class="hl"><span>con especialistas</span></span><span class="hl"><span>que <em>te explican</em></span></span><span class="hl"><span><em>cada paso.</em></span></span></h1>
       <p class="lead fd d1">Ortodoncia, implantes y estética dental en un solo lugar. Primera consulta con diagnóstico y presupuesto por escrito, sin compromiso.</p>
+      <div class="vivo cerrado fd d1" id="vivo" role="status"><i></i>Horario de hoy</div>
       <div class="actions fd d2">
         <a class="btn btn-wa" href="#turno"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Reservar turno por WhatsApp</a>
         <a class="btn btn-line" href="#tratamientos">Ver tratamientos <svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
@@ -494,6 +560,8 @@ footer.site{background:var(--ink);color:#bdb4a7;padding-block:80px 36px}
     </div>
     <form class="ag rv" id="turno" novalidate aria-labelledby="turno-t" style="--d:.1s">
       <div class="ag-head"><h3 id="turno-t">Pedí tu turno</h3><span id="ag-hoy"></span></div>
+      <div class="ag-steps" id="ag-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="ag-prox" id="ag-prox" aria-live="polite"></p>
       <fieldset class="paso"><legend class="paso-t"><b>01</b>Tratamiento</legend>
         <div class="field" id="fServ"><label for="serv" class="sr">Tratamiento</label><select id="serv"></select></div>
         <p class="info" id="serv-info"></p></fieldset>
@@ -585,6 +653,7 @@ footer.site{background:var(--ink);color:#bdb4a7;padding-block:80px 36px}
   <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
 </a>
 
+<div class="barra" id="barra"><a class="btn btn-dark" href="#turno"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg>Pedir turno</a><a class="btn btn-wa" href="https://wa.me/595982990708" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a></div>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -703,22 +772,35 @@ function pintarResumen(){
     ? `Si el dolor es fuerte, no esperes: <a href="https://wa.me/${WA}?text=${encodeURIComponent('Hola DUCH Dental, tengo una urgencia dental.')}" target="_blank" rel="noopener">escribinos ahora</a>. Domingos y feriados atendemos solo urgencias.`
     : `Dura unos ${s.d} minutos · ${gs(s.p)}`;
 }
-function todo(){pintarDocs();pintarDias();pintarHoras();pintarResumen();}
+const anim=el=>{[...el.children].forEach((c,i)=>c.style.setProperty('--i',i));el.classList.remove('nuevo');void el.offsetWidth;el.classList.add('nuevo');};
+const PASOS=[...document.querySelectorAll('#turno .paso')], BARRAS=[...document.querySelectorAll('#ag-steps i')];
+const PROX=['Empezá eligiendo el tratamiento','Elegí con quién','Ahora elegí el día','Elegí la hora','Último paso: tu nombre y celular','Todo listo: enviá tu pedido'];
+let antes=-1;
+function guia(mover){
+  const hechos=[!!st.s,!!st.s,!!st.dia,!!st.hora,nom.value.trim().length>=2&&!!telOk(tel.value)];
+  const act=hechos.indexOf(false), a=act<0?5:act;
+  PASOS.forEach((p,i)=>{p.classList.toggle('hecho',hechos[i]);p.classList.toggle('activo',i===act);p.classList.toggle('bloq',act>=0&&i>act&&!(i===4));});
+  BARRAS.forEach((b,i)=>b.classList.toggle('ok',hechos[i]));
+  document.getElementById('ag-prox').textContent=PROX[a];
+  if(mover&&a>antes&&act>=0&&act!==4){const r=PASOS[act].getBoundingClientRect();if(r.top>innerHeight-140||r.top<70)PASOS[act].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});}
+  antes=a;
+}
+function todo(mover){pintarDocs();pintarDias();pintarHoras();pintarResumen();anim(elDocs);anim(elDias);guia(mover);}
 
-elServ.addEventListener('change',()=>{st.s=elServ.value||null;todo();});
-elDocs.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;st.doc=b.dataset.doc;todo();});
-elDias.addEventListener('click',e=>{const b=e.target.closest('[data-dia]');if(!b||b.disabled)return;st.dia=b.dataset.dia;pintarDias();pintarHoras();pintarResumen();});
-elHoras.addEventListener('click',e=>{const b=e.target.closest('[data-hora]');if(!b)return;st.hora=b.dataset.hora;pintarHoras();pintarResumen();});
+elServ.addEventListener('change',()=>{st.s=elServ.value||null;todo(true);});
+elDocs.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;st.doc=b.dataset.doc;pintarDocs();pintarDias();pintarHoras();pintarResumen();anim(elDias);guia(true);});
+elDias.addEventListener('click',e=>{const b=e.target.closest('[data-dia]');if(!b||b.disabled)return;st.dia=b.dataset.dia;pintarDias();pintarHoras();pintarResumen();anim(elHoras);guia(true);});
+elHoras.addEventListener('click',e=>{const b=e.target.closest('[data-hora]');if(!b)return;st.hora=b.dataset.hora;pintarHoras();pintarResumen();guia(true);});
 
 /* Elegir el tratamiento desde las fichas */
-window.elegirTratamiento=id=>{elServ.value=id;st.s=id;todo();const f=$('#fServ');f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');};
+window.elegirTratamiento=id=>{elServ.value=id;st.s=id;todo(false);const f=$('#fServ');f.classList.remove('flash');void f.offsetWidth;f.classList.add('flash');};
 
 /* Validación y envío */
 const nom=$('#nombre'),tel=$('#tel'),nota=$('#nota');
 function err(el,msg){el.setAttribute('aria-invalid',msg?'true':'false');$('#'+el.id+'-err').textContent=msg||'';}
 function telOk(v){const d=v.replace(/\D/g,'');if(/^09\d{8}$/.test(d))return '595'+d.slice(1);if(/^5959\d{8}$/.test(d))return d;return null;}
-nom.addEventListener('input',()=>nom.getAttribute('aria-invalid')==='true'&&err(nom,nom.value.trim().length<2?'Escribí tu nombre.':''));
-tel.addEventListener('input',()=>tel.getAttribute('aria-invalid')==='true'&&err(tel,telOk(tel.value)?'':'Revisá el número.'));
+nom.addEventListener('input',()=>{nom.getAttribute('aria-invalid')==='true'&&err(nom,nom.value.trim().length<2?'Escribí tu nombre.':'');guia(false);});
+tel.addEventListener('input',()=>{tel.getAttribute('aria-invalid')==='true'&&err(tel,telOk(tel.value)?'':'Revisá el número.');guia(false);});
 $('#turno').addEventListener('submit',e=>{
   e.preventDefault();
   const s=serv(), d=dias().find(x=>x.ymd===st.dia);
@@ -737,7 +819,7 @@ $('#turno').addEventListener('submit',e=>{
   $('#ag-msg').textContent='Listo: se abrió WhatsApp con tu pedido. Solo tocá Enviar.';
 });
 $('#ag-hoy').textContent='Horarios de atención · hora de Asunción';
-todo();
+todo(false);
 
 document.querySelectorAll('[data-serv]').forEach(a=>a.addEventListener('click',()=>elegirTratamiento(a.dataset.serv)));
 
@@ -778,6 +860,27 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
 const hero=$('#hero');
 const go=()=>requestAnimationFrame(()=>hero.classList.add('ready'));
 if(RM)hero.classList.add('ready');else if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]).then(go);}else go();
+})();
+</script>
+<script>
+(()=>{
+/* Estado en vivo (hora de Asunción): lun-vie 08-20, sáb 08-13, dom y feriados solo urgencias */
+const HOR={1:[480,1200],2:[480,1200],3:[480,1200],4:[480,1200],5:[480,1200],6:[480,780]};
+const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const el=document.getElementById('vivo');
+function estado(){
+  const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Asuncion',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+  const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), m=(+p.hour)*60+(+p.minute), h=HOR[wd];
+  const hm=x=>String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+  if(h&&m>=h[0]&&m<h[1]){el.className='vivo';el.innerHTML=`<i></i>Abierto ahora <span>· hasta las ${hm(h[1])}</span>`;return;}
+  let d=wd,first=true;for(let k=0;k<8;k++){const hh=HOR[d];if(hh&&(!first||m<hh[0])){el.className='vivo cerrado';el.innerHTML=`<i></i>Cerrado ahora <span>· abre ${k===0?'hoy':k===1?'mañana':'el '+DN[d]} a las ${hm(hh[0])}</span>`;return;}d=(d+1)%7;first=false;}
+}
+if(el){estado();setInterval(estado,60000);}
+/* Barra inferior en celular: aparece después de la portada y se esconde sobre la agenda */
+const barra=document.getElementById('barra'),hero=document.getElementById('hero'),res=document.getElementById('reserva');
+if(barra&&'IntersectionObserver' in window){let vh=true,vr=false;const pint=()=>barra.classList.toggle('on',!vh&&!vr);
+  new IntersectionObserver(([e])=>{vh=e.isIntersecting;pint();}).observe(hero);
+  new IntersectionObserver(([e])=>{vr=e.isIntersecting;pint();}).observe(res);}
 })();
 </script>
 

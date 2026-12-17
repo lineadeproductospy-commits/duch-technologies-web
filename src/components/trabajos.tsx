@@ -191,15 +191,16 @@ export function Trabajos() {
                   <div className="mt-1 lg:mt-0 lg:self-center">
                     <p className="text-[0.9375rem] text-piedra">{c.idea}</p>
                     {c.versiones && (
-                      <p className="dato mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                      <p className="mt-3 flex flex-wrap gap-2">
                         {c.versiones.map((v) => (
                           <Link
                             key={v.href}
                             href={v.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="enlace"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-tinta px-4 text-[0.9375rem] font-semibold text-papel transition-colors duration-150 hover:bg-ladrillo"
                           >
+                            Ver demo: 
                             {v.texto} ↗
                             <span className="sr-only"> (abre en otra pestaña)</span>
                           </Link>
