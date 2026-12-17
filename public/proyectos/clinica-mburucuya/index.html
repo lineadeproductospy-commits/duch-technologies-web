@@ -576,7 +576,7 @@ footer.site{background:var(--ink);color:#bdb4a7;padding-block:80px 36px}
         <div class="field"><label for="nota">Algo que debamos saber <span style="text-transform:none;letter-spacing:0;font-weight:500">(opcional)</span></label><input id="nota" maxlength="200" placeholder="Ej.: tengo sensibilidad, vengo con mi hijo"></div>
       </fieldset>
       <div class="resumen" id="resumen" aria-live="polite"></div>
-      <button class="btn btn-wa" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar pedido por WhatsApp</button>
+      <a class="btn btn-wa" id="enviar" href="#turno" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar pedido por WhatsApp</a>
       <p class="err" id="ag-msg" role="status" style="text-align:center;color:var(--sage);font-weight:600"></p>
       <small>Se abre WhatsApp con tu pedido escrito y la clínica te confirma el horario. En esta demo el mensaje le llega a DUCH TECHNOLOGIES.</small>
     </form>
@@ -801,25 +801,34 @@ function err(el,msg){el.setAttribute('aria-invalid',msg?'true':'false');$('#'+el
 function telOk(v){const d=v.replace(/\D/g,'');if(/^09\d{8}$/.test(d))return '595'+d.slice(1);if(/^5959\d{8}$/.test(d))return d;return null;}
 nom.addEventListener('input',()=>{nom.getAttribute('aria-invalid')==='true'&&err(nom,nom.value.trim().length<2?'Escribí tu nombre.':'');guia(false);});
 tel.addEventListener('input',()=>{tel.getAttribute('aria-invalid')==='true'&&err(tel,telOk(tel.value)?'':'Revisá el número.');guia(false);});
-$('#turno').addEventListener('submit',e=>{
-  e.preventDefault();
+function mensaje(){
+  const s=serv(), d=dias().find(x=>x.ymd===st.dia), n=nom.value.trim(), t=telOk(tel.value);
+  if(!s||!d||!st.hora||n.length<2||n.length>60||!t) return null;
+  const txt=[`Hola DUCH Dental, quiero pedir un turno.`,``,`Tratamiento: ${s.n}`,`Profesional: ${quien()}`,`Día: ${largo(d)}`,`Hora: ${st.hora}`,``,`Nombre: ${n}`,`Celular: +${t}`]
+    .concat(nota.value.trim()?[`Nota: ${nota.value.trim().slice(0,200)}`]:[]).concat([``,`¿Me confirman si está disponible?`]).join('\n');
+  return `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+}
+const enviar=$('#enviar');
+function armarEnlace(){const u=mensaje();enviar.href=u||'#turno';enviar.classList.toggle('listo',!!u);}
+['input','change','click'].forEach(ev=>$('#turno').addEventListener(ev,()=>setTimeout(armarEnlace)));
+function revisar(){
   const s=serv(), d=dias().find(x=>x.ymd===st.dia);
   const faltan=[[!s,elServ],[!d,elDias],[!st.hora,elHoras]].find(x=>x[0]);
   const n=nom.value.trim(), t=telOk(tel.value);
   err(nom,n.length<2?'Escribí tu nombre.':n.length>60?'Usá menos de 60 letras.':'');
   err(tel,t?'':'Escribí un celular de Paraguay, por ejemplo 0981 123 456.');
   if(faltan){const p=faltan[1].closest('.paso');p.scrollIntoView({behavior:'smooth',block:'center'});
-    $('#ag-msg').textContent='Te falta elegir: '+(!s?'el tratamiento':!d?'el día':'la hora')+'.';(faltan[1].querySelector('button:not(:disabled)')||faltan[1]).focus({preventScroll:true});return;}
-  if(n.length<2||n.length>60){nom.focus();return;} if(!t){tel.focus();return;}
-  $('#ag-msg').textContent='';
-  const txt=[`Hola DUCH Dental, quiero pedir un turno.`,``,`Tratamiento: ${s.n}`,`Profesional: ${quien()}`,`Día: ${largo(d)}`,`Hora: ${st.hora}`,``,`Nombre: ${n}`,`Celular: +${t}`]
-    .concat(nota.value.trim()?[`Nota: ${nota.value.trim().slice(0,200)}`]:[]).concat([``,`¿Me confirman si está disponible?`]).join('\n');
-  const url=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
-  const w=window.open(url,'_blank'); if(w) w.opener=null; else location.href=url;
-  $('#ag-msg').textContent='Listo: se abrió WhatsApp con tu pedido. Solo tocá Enviar.';
-});
+    $('#ag-msg').textContent='Te falta elegir: '+(!s?'el tratamiento':!d?'el día':'la hora')+'.';(faltan[1].querySelector('button:not(:disabled)')||faltan[1]).focus({preventScroll:true});return false;}
+  if(n.length<2||n.length>60){nom.focus();return false;} if(!t){tel.focus();return false;}
+  return true;
+}
+/* El botón es un enlace real a WhatsApp (funciona en cualquier navegador); si falta algo, avisa en vez de abrir */
+enviar.addEventListener('click',e=>{armarEnlace();if(!revisar()||!mensaje()){e.preventDefault();return;}
+  $('#ag-msg').textContent='Listo: se abrió WhatsApp con tu pedido. Solo tocá Enviar.';});
+$('#turno').addEventListener('submit',e=>{e.preventDefault();armarEnlace();if(revisar())enviar.click();});
 $('#ag-hoy').textContent='Horarios de atención · hora de Asunción';
 todo(false);
+armarEnlace();
 
 document.querySelectorAll('[data-serv]').forEach(a=>a.addEventListener('click',()=>elegirTratamiento(a.dataset.serv)));
 
