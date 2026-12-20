@@ -1,6 +1,6 @@
 // Datos de DUCH Technologies. Cambiá aquí y se actualiza toda la página.
 
-export const URL_SITIO = "https://duch-technologies-web.vercel.app";
+export const URL_SITIO = "https://www.duchweb.com";
 
 export const WHATSAPP = "595982990708"; // 0982 990 708 con código de Paraguay
 export const WHATSAPP_LEGIBLE = "0982 990 708";

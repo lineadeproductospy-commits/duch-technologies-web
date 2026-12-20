@@ -50,6 +50,15 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Las direcciones viejas de Vercel llevan al dominio propio (las vistas previas no se tocan).
+  async redirects() {
+    return ["duch-technologies-web.vercel.app", "duchtech.vercel.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://www.duchweb.com/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: cabeceras },
