@@ -1,4 +1,4 @@
-// Datos de DUCH Technologies. Cambiá aquí y se actualiza toda la página.
+// Datos de DUCH. Cambiá aquí y se actualiza toda la página.
 
 export const URL_SITIO = "https://www.duchweb.com";
 

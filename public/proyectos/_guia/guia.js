@@ -11,7 +11,7 @@ const pill=mk('button','dg-pill','<i aria-hidden="true">▶</i>Cómo probar esta
 pill.type='button'; pill.setAttribute('aria-haspopup','dialog');
 const fondo=mk('div','dg-fondo'); fondo.hidden=true;
 const hoja=mk('div','dg-hoja',`
- <div class="dg-cab"><div><span class="dg-marca">Demo hecha por DUCH TECHNOLOGIES</span><h2 id="dg-t">Qué podés probar en ${esc(G.nombre)}</h2><p>${esc(G.que)}</p></div>
+ <div class="dg-cab"><div><span class="dg-marca">Demo hecha por DUCH</span><h2 id="dg-t">Qué podés probar en ${esc(G.nombre)}</h2><p>${esc(G.que)}</p></div>
  <button class="dg-x" type="button" aria-label="Cerrar">×</button></div>
  <ol class="dg-pasos">${G.pasos.map((p,i)=>`<li><button type="button" class="dg-paso" data-i="${i}"><b>${i+1}</b><strong>${esc(p.t)}</strong><span>${esc(p.d)}</span><em aria-hidden="true">→</em></button></li>`).join('')}</ol>
  <div class="dg-pie"><button class="dg-empezar" type="button" data-i="0">Empezar el recorrido</button>

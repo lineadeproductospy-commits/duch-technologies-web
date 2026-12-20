@@ -23,7 +23,7 @@ export function Pie() {
             </li>
           </ul>
         </nav>
-        <p className="dato text-piedra">© 2026 DUCH Technologies · Paraguay</p>
+        <p className="dato text-piedra">© 2026 DUCH · Paraguay</p>
       </div>
     </footer>
   );

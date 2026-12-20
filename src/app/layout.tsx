@@ -24,7 +24,7 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const TITULO = "DUCH Technologies | Páginas web a medida para negocios en Paraguay";
+const TITULO = "DUCH | Páginas web a medida para negocios en Paraguay";
 const DESCRIPCION =
   "Diseñamos y programamos páginas web para comercios, salones, empresas e inmobiliarias de Paraguay: landings, sitios corporativos, agenda de turnos online y maquetas 3D. Pedí tu presupuesto por WhatsApp.";
 
@@ -38,15 +38,15 @@ export const metadata: Metadata = {
     "página web para negocio",
     "agenda de turnos online",
     "maqueta 3D inmobiliaria",
-    "DUCH Technologies",
+    "DUCH",
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Páginas web que hacen que tus clientes te escriban | DUCH Technologies",
+    title: "Páginas web que hacen que tus clientes te escriban | DUCH",
     description:
       "Landings, sitios corporativos, agenda de turnos y maquetas 3D para negocios de Paraguay. Presupuesto por WhatsApp.",
     url: URL_SITIO,
-    siteName: "DUCH Technologies",
+    siteName: "DUCH",
     type: "website",
     locale: "es_PY",
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: "/images/og-duch.jpg",
         width: 1200,
         height: 630,
-        alt: "DUCH Technologies: páginas web a medida. Maqueta 3D de Residencias 128 con los pisos separados.",
+        alt: "DUCH: páginas web a medida. Maqueta 3D de Residencias 128 con los pisos separados.",
       },
     ],
   },
