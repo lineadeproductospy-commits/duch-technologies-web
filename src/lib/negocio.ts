@@ -1,4 +1,4 @@
-// Datos de DUCH Technologies. Cambiá aquí y se actualiza toda la página.
+// Datos de DUCH. Cambiá aquí y se actualiza toda la página.
 
 export const URL_SITIO = "https://www.duchweb.com";
 
@@ -99,6 +99,8 @@ export type Concepto = {
   demo: string;
   imagen: string;
   alt: string;
+  /** Otras versiones del mismo diseño (por ejemplo, dos formas de pedir turno). */
+  versiones?: { texto: string; href: string }[];
 };
 
 export const CONCEPTOS: Concepto[] = [
@@ -137,10 +139,14 @@ export const CONCEPTOS: Concepto[] = [
   {
     nombre: "DUCH Dental",
     rubro: "Clínica odontológica",
-    idea: "Tratamientos con precio claro y turno con el mensaje ya armado.",
+    idea: "Agenda con día y hora en dos versiones: pedido por WhatsApp o reserva online con horarios libres.",
     demo: "/proyectos/clinica-mburucuya/index.html",
     imagen: "/images/portafolio/clinica.webp",
     alt: "Página de la clínica DUCH Dental con la recepción",
+    versiones: [
+      { texto: "Agenda por WhatsApp", href: "/proyectos/clinica-mburucuya/index.html" },
+      { texto: "Agenda online", href: "/proyectos/clinica-mburucuya/agenda-online.html" },
+    ],
   },
   {
     nombre: "DUCH Salón",

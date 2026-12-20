@@ -5,12 +5,12 @@ import { Boton as BotonLuz } from "@/components/boton";
 import { KIT_WHATSAPP, WHATSAPP_LEGIBLE, dolares, linkWhatsApp } from "@/lib/negocio";
 
 export const metadata: Metadata = {
-  title: "El empleado de WhatsApp | Automatizá tu WhatsApp Business | DUCH Technologies",
+  title: "El empleado de WhatsApp | Automatizá tu WhatsApp Business | DUCH",
   description:
     "Kit digital para que WhatsApp Business atienda mientras dormís: bienvenida, mensaje de ausencia, respuestas rápidas y etiquetas escritas para tu negocio en 15 minutos.",
   alternates: { canonical: "/empleado-de-whatsapp" },
   openGraph: {
-    title: "El empleado de WhatsApp | DUCH Technologies",
+    title: "El empleado de WhatsApp | DUCH",
     description: "Que tu WhatsApp atienda mientras dormís o cuando no hay nadie en el negocio.",
     type: "website",
     locale: "es_PY",
@@ -87,7 +87,7 @@ export default function EmpleadoDeWhatsApp() {
       {/* Portada */}
       <section className="contenedor pt-24 md:pt-32">
         <Link href="/#portafolio" className="text-sm text-texto-3 transition-colors duration-200 hover:text-blanco">
-          ← Volver a DUCH Technologies
+          ← Volver a DUCH
         </Link>
 
         <div className="mt-12 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">

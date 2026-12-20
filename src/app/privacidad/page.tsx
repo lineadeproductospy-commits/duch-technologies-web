@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import { EMAIL, WHATSAPP_LEGIBLE } from "@/lib/negocio";
 
 export const metadata: Metadata = {
-  title: "Privacidad y términos | DUCH Technologies",
-  description: "Cómo usa DUCH Technologies los datos que nos envías y las condiciones de nuestros servicios.",
+  title: "Privacidad y términos | DUCH",
+  description: "Cómo usa DUCH los datos que nos envías y las condiciones de nuestros servicios.",
   alternates: { canonical: "/privacidad" },
 };
 
@@ -64,7 +64,7 @@ export default function Privacidad() {
           </p>
           <p>
             Los proyectos marcados como “Diseño conceptual” en el portafolio son trabajos de muestra
-            creados por DUCH Technologies y no representan a negocios reales.
+            creados por DUCH y no representan a negocios reales.
           </p>
         </section>
       </div>

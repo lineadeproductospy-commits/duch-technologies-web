@@ -15,7 +15,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${URL_SITIO}/#negocio`,
-    name: "DUCH Technologies",
+    name: "DUCH",
     description:
       "Estudio de diseño y desarrollo web en Paraguay: landings, sitios corporativos, agenda de turnos online y experiencias 3D para inmobiliarias.",
     url: URL_SITIO,

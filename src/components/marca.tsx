@@ -1,5 +1,5 @@
 /**
- * Logotipo tipográfico: DUCH en serif + Technologies en mono, con el cuadrado ladrillo como único signo.
+ * Logotipo tipográfico: DUCH en serif, con el cuadrado ladrillo como único signo.
  */
 export function Marca() {
   return (
@@ -9,9 +9,6 @@ export function Marca() {
         aria-hidden="true"
         className="inline-block size-[0.4rem] bg-ladrillo"
       />
-      <span className="dato hidden text-[0.6875rem] text-piedra uppercase min-[400px]:inline">
-        Technologies
-      </span>
     </span>
   );
 }
