@@ -4,6 +4,7 @@ export const CENTRO = {
   whatsapp: '595984620223', whatsappTexto: '0984 620 223',
   telefono: '+595294221369', telefonoTexto: '0294 221 369',
   direccion: 'Dr. Gaspar Rodríguez de Francia 190', barrio: 'Barrio San Vicente', ciudad: 'Itauguá',
+  mapa: 'https://maps.app.goo.gl/eMs9RCwMKBsbchNt9',
   redes: [
     { id: 'instagram', nombre: 'Instagram', url: 'https://www.instagram.com/centromedico.corazondejesus/' },
     { id: 'facebook', nombre: 'Facebook', url: 'https://www.facebook.com/share/1Hkrd2ek9g/' },
