@@ -15,7 +15,7 @@ export function Estudio() {
         <div className="mt-12 md:mt-16">
           <div className="aparecer max-w-[44rem] space-y-5 text-lead">
             <p>
-              DUCH es un estudio paraguayo de diseño y desarrollo
+              DUCH Technologies es un estudio paraguayo de diseño y desarrollo
               web. No hay vendedores en el medio: quien te responde por WhatsApp
               es quien diseña tu página, la programa y la publica.
             </p>

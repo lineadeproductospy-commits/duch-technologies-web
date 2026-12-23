@@ -21,7 +21,7 @@ export function Portada() {
           {/* Cajetín */}
           <div className="order-1 flex flex-col border-tinta lg:order-2 lg:col-span-5 lg:border-l xl:col-span-4">
             <div className="flex items-baseline justify-between border-b border-tinta px-5 py-3 sm:px-6">
-              <span className="etiqueta">Estudio web · Paraguay</span>
+              <span className="etiqueta">Diseño web en Paraguay</span>
               <span className="dato hidden text-piedra sm:inline">
                 Lámina 00
               </span>
@@ -31,8 +31,8 @@ export function Portada() {
                 Páginas web que hacen que tus clientes te escriban.
               </h1>
               <p className="mt-5 text-piedra">
-                Diseñamos y programamos sitios a medida. Sin plantillas: cada
-                página se arma para lo que vendés y para quien te compra.
+                DUCH diseña y programa páginas web a medida en Paraguay. Sin
+                plantillas: cada página se arma para lo que vendés y para quien te compra.
               </p>
               <Boton
                 href={linkWhatsApp()}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { dolares, linkWhatsApp, PAQUETES } from "@/lib/negocio";
+import { rutaServicio, servicioDePaquete } from "@/lib/servicios";
 
 /*
  * Servicios como una planilla de obra: una fila por paquete, con lo que incluye a la vista.
@@ -32,7 +33,9 @@ export function Servicios() {
         </div>
 
         <ol className="border-t border-tinta lg:col-span-8">
-          {PAQUETES.map((p, i) => (
+          {PAQUETES.map((p, i) => {
+            const servicio = servicioDePaquete(p.id);
+            return (
             <li
               key={p.id}
               className="aparecer grid gap-5 border-b border-linea-fuerte py-8 md:grid-cols-[3rem_1fr_1fr] md:gap-6"
@@ -58,6 +61,14 @@ export function Servicios() {
                     de {p.nombre} (abre WhatsApp)
                   </span>
                 </a>
+                {servicio && (
+                  <Link
+                    href={rutaServicio(servicio)}
+                    className="enlace mt-3 block w-fit text-[0.9375rem]"
+                  >
+                    {servicio.enlace}: cómo funciona
+                  </Link>
+                )}
               </div>
               <ul
                 className="space-y-2 text-[0.9375rem] md:border-l md:border-linea md:pl-6"
@@ -73,7 +84,8 @@ export function Servicios() {
                 ))}
               </ul>
             </li>
-          ))}
+            );
+          })}
         </ol>
       </div>
       <div className="contenedor">

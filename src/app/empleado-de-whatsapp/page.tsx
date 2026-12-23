@@ -86,7 +86,7 @@ export default function EmpleadoDeWhatsApp() {
 
       {/* Portada */}
       <section className="contenedor pt-24 md:pt-32">
-        <Link href="/#portafolio" className="text-sm text-texto-3 transition-colors duration-200 hover:text-blanco">
+        <Link href="/#servicios" className="text-sm text-texto-3 transition-colors duration-200 hover:text-blanco">
           ← Volver a DUCH
         </Link>
 

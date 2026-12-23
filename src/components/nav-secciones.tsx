@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SECCIONES } from "@/lib/negocio";
 
@@ -32,13 +33,13 @@ export function NavSecciones() {
       <ul className="flex items-center gap-8 text-[0.9375rem]">
         {SECCIONES.map((s) => (
           <li key={s.id}>
-            <a
-              href={`#${s.id}`}
+            <Link
+              href={`/#${s.id}`}
               aria-current={activa === s.id ? "location" : undefined}
               className="relative py-1 text-piedra transition-colors duration-150 hover:text-tinta aria-[current=location]:text-tinta after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-tinta after:transition-transform after:duration-300 aria-[current=location]:after:scale-x-100"
             >
               {s.texto}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -75,8 +76,8 @@ export function MenuMovil() {
         <ul className="contenedor py-2">
           {SECCIONES.map((s, i) => (
             <li key={s.id} className="border-b border-linea last:border-b-0">
-              <a
-                href={`#${s.id}`}
+              <Link
+                href={`/#${s.id}`}
                 onClick={cerrar}
                 className="flex items-baseline gap-4 py-4 text-lg"
               >
@@ -84,18 +85,18 @@ export function MenuMovil() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {s.texto}
-              </a>
+              </Link>
             </li>
           ))}
           <li>
-            <a
-              href="#contacto"
+            <Link
+              href="/#contacto"
               onClick={cerrar}
               className="flex items-baseline gap-4 py-4 text-lg"
             >
               <span className="dato text-piedra">06</span>
               Contacto
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>

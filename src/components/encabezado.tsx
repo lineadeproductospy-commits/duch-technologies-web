@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { linkWhatsApp } from "@/lib/negocio";
 import { Boton } from "./boton";
 import { Marca } from "./marca";
@@ -13,9 +14,9 @@ export function Encabezado() {
         Saltar al contenido
       </a>
       <div className="contenedor flex h-[72px] items-center justify-between gap-4">
-        <a href="#inicio">
+        <Link href="/#inicio" aria-label="DUCH, inicio">
           <Marca />
-        </a>
+        </Link>
         <NavSecciones />
         <div className="flex items-center gap-2">
           <MenuMovil />

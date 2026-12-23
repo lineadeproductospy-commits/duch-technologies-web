@@ -24,22 +24,14 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const TITULO = "DUCH | Páginas web a medida para negocios en Paraguay";
+const TITULO = "Páginas web y diseño web en Paraguay | DUCH";
 const DESCRIPCION =
-  "Diseñamos y programamos páginas web para comercios, salones, empresas e inmobiliarias de Paraguay: landings, sitios corporativos, agenda de turnos online y maquetas 3D. Pedí tu presupuesto por WhatsApp.";
+  "DUCH hace páginas web a medida para negocios y empresas de Paraguay: diseño web, agenda de turnos online y maquetas 3D. Pedí tu presupuesto por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITIO),
   title: TITULO,
   description: DESCRIPCION,
-  keywords: [
-    "páginas web Paraguay",
-    "diseño web Paraguay",
-    "página web para negocio",
-    "agenda de turnos online",
-    "maqueta 3D inmobiliaria",
-    "DUCH",
-  ],
   alternates: { canonical: "/" },
   openGraph: {
     title: "Páginas web que hacen que tus clientes te escriban | DUCH",

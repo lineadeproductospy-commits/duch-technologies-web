@@ -7,15 +7,19 @@ import { Preguntas } from "@/components/preguntas";
 import { Proceso } from "@/components/proceso";
 import { Servicios } from "@/components/servicios";
 import { Trabajos } from "@/components/trabajos";
+import { rutaServicio, servicioDePaquete } from "@/lib/servicios";
 import { EMAIL, INSTAGRAM_URL, PAQUETES, TIKTOK_URL, URL_SITIO, WHATSAPP } from "@/lib/negocio";
+
+/** Otras formas en que la gente escribe la marca */
+const NOMBRES = ["DUCH Technologies", "Duch Web", "duchweb.com"];
 
 export default function Home() {
   // Datos estructurados de negocio local (sin dirección pública: atiende en todo Paraguay)
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const negocio = {
     "@type": "ProfessionalService",
     "@id": `${URL_SITIO}/#negocio`,
     name: "DUCH",
+    alternateName: NOMBRES,
     description:
       "Estudio de diseño y desarrollo web en Paraguay: landings, sitios corporativos, agenda de turnos online y experiencias 3D para inmobiliarias.",
     url: URL_SITIO,
@@ -30,12 +34,31 @@ export default function Home() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Servicios",
-      itemListElement: PAQUETES.map((p) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: p.nombre, description: p.para },
-      })),
+      itemListElement: PAQUETES.map((p) => {
+        const servicio = servicioDePaquete(p.id);
+        return {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: p.nombre,
+            description: p.para,
+            ...(servicio && { url: `${URL_SITIO}${rutaServicio(servicio)}` }),
+          },
+        };
+      }),
     },
   };
+  // El nombre del sitio que Google muestra arriba del resultado sale de este bloque
+  const sitio = {
+    "@type": "WebSite",
+    "@id": `${URL_SITIO}/#sitio`,
+    name: "DUCH",
+    alternateName: NOMBRES,
+    url: `${URL_SITIO}/`,
+    inLanguage: "es-PY",
+    publisher: { "@id": `${URL_SITIO}/#negocio` },
+  };
+  const jsonLd = { "@context": "https://schema.org", "@graph": [sitio, negocio] };
 
   return (
     <>
