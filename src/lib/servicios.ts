@@ -109,7 +109,7 @@ export const SERVICIOS: Servicio[] = [
       {
         pregunta: "Ya tenemos una página vieja, ¿se puede rehacer?",
         respuesta:
-          "Sí. Revisamos qué contenido sirve, lo pasamos al diseño nuevo y redirigimos las direcciones anteriores para que los enlaces que ya circulan sigan funcionando.",
+          "Sí. Revisamos qué contenido sirve y lo pasamos al diseño nuevo.",
       },
       {
         pregunta: "¿Qué tenemos que preparar?",
