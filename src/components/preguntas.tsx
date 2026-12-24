@@ -21,7 +21,7 @@ export function Preguntas() {
       <div className="contenedor">
         <div className="cota pt-3">
           <p className="etiqueta">
-            <span className="text-tinta">05</span> Preguntas frecuentes
+            <span className="text-tinta">06</span> Preguntas frecuentes
           </p>
         </div>
         <div className="mt-8 grid gap-10 md:grid-cols-12 md:gap-8">

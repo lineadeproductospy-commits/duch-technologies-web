@@ -16,7 +16,7 @@ export function Servicios() {
         <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <div className="cota pt-3">
             <p className="etiqueta">
-              <span className="text-tinta">02</span> Servicios
+              <span className="text-tinta">03</span> Servicios
             </p>
           </div>
           <h2 className="titulo mt-8 text-titulo">Cuatro formas de empezar.</h2>

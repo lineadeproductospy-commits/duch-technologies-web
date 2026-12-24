@@ -94,7 +94,7 @@ export function MenuMovil() {
               onClick={cerrar}
               className="flex items-baseline gap-4 py-4 text-lg"
             >
-              <span className="dato text-piedra">06</span>
+              <span className="dato text-piedra">07</span>
               Contacto
             </Link>
           </li>
