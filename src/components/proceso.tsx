@@ -10,7 +10,7 @@ export function Proceso() {
     <section id="proceso" className="py-20 md:py-32">
       <div className="contenedor">
         <EncabezadoSeccion
-          numero="03"
+          numero="04"
           nombre="Cómo trabajamos"
           titulo="Cuatro pasos, sin vueltas."
         >

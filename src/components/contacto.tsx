@@ -37,7 +37,7 @@ export function Contacto() {
       <div className="contenedor">
         <div className="cota cota--clara pt-3">
           <p className="etiqueta text-papel/70">
-            <span className="text-papel">06</span> Contacto
+            <span className="text-papel">07</span> Contacto
           </p>
         </div>
         <div className="mt-8 grid gap-12 md:grid-cols-12 md:gap-8">

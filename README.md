@@ -22,6 +22,9 @@ Todo está en un solo archivo: `src/lib/negocio.ts`.
 - **Portafolio:** la lista `PROYECTOS`. Para agregar uno nuevo, guarda la captura en
   `public/images/portafolio/` y copia el bloque de un proyecto existente.
 
+- **Sistemas:** la lista `SISTEMAS`. Las propuestas en PDF están en `public/sistemas/`; para
+  actualizar una, reemplaza el archivo con el mismo nombre.
+
 Los diseños de ejemplo (hamburguesería y peluquería) están en
 `public/proyectos/` y se pueden abrir desde el botón "Ver diseño" del portafolio.
 
@@ -33,6 +36,7 @@ Cada sección es un archivo en `src/components/`:
 |---|---|
 | Menú superior | `encabezado.tsx` |
 | Portada y animación de partículas | `portada.tsx`, `particulas.tsx` |
+| Sistemas (DUCH STOCK PRO y DUCH MARKET) | `sistemas.tsx` |
 | Servicios | `servicios.tsx` |
 | Portafolio | `portafolio.tsx` |
 | Proceso | `proceso.tsx` |

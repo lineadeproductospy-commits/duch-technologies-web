@@ -16,6 +16,7 @@ export function linkWhatsApp(mensaje = "Hola DUCH, quiero pedir un presupuesto p
 
 export const SECCIONES = [
   { id: "trabajos", texto: "Trabajos" },
+  { id: "sistemas", texto: "Sistemas" },
   { id: "servicios", texto: "Servicios" },
   { id: "proceso", texto: "Cómo trabajamos" },
   { id: "estudio", texto: "Estudio" },
@@ -155,6 +156,54 @@ export const CONCEPTOS: Concepto[] = [
     demo: "/proyectos/salon-lapacho/index.html",
     imagen: "/images/portafolio/pelu.webp",
     alt: "Página de la peluquería DUCH Salón en tonos vino y dorado",
+  },
+];
+
+/* ---------- Sistemas ----------
+   Programas propios para comercios, aparte de las páginas web.
+   La propuesta es un PDF en public/sistemas/: para actualizarla, reemplazá el archivo con el mismo nombre.
+   Los precios están solo en el PDF. */
+export type Sistema = {
+  nombre: string;
+  rubro: string;
+  resumen: string;
+  funciones: string[];
+  imagen: string;
+  alt: string;
+  propuesta: string;
+  mensaje: string;
+};
+
+export const SISTEMAS: Sistema[] = [
+  {
+    nombre: "DUCH STOCK PRO",
+    rubro: "Para ferreterías",
+    resumen: "Une las ventas, el stock y las compras de la ferretería. Cada venta descuenta el stock al instante.",
+    funciones: [
+      "Vende por caja, unidad, metro o kilo",
+      "Avisa qué está por agotarse y cuánto pedir",
+      "Muestra la ganancia estimada por categoría",
+      "Reportes en Excel y PDF",
+    ],
+    imagen: "/images/sistemas/duch-stock-pro.webp",
+    alt: "Punto de venta de DUCH STOCK PRO: tornillos con precio por unidad y por caja, y el ticket en curso",
+    propuesta: "/sistemas/propuesta-duch-stock-pro.pdf",
+    mensaje: "Hola DUCH, quiero una demostración de DUCH STOCK PRO para mi ferretería.",
+  },
+  {
+    nombre: "DUCH MARKET",
+    rubro: "Para despensas",
+    resumen: "Lleva el fiado, los vencimientos, las ventas y la caja de la despensa en la computadora.",
+    funciones: [
+      "Cuenta de fiado por cliente, con su límite",
+      "Avisa qué vence y no deja vender lo vencido",
+      "Cierre de caja que muestra si falta plata",
+      "Pedidos al proveedor escritos para WhatsApp",
+    ],
+    imagen: "/images/sistemas/duch-market.webp",
+    alt: "Punto de venta de DUCH MARKET: productos de despensa con su precio y el ticket en curso",
+    propuesta: "/sistemas/propuesta-duch-market.pdf",
+    mensaje: "Hola DUCH, quiero una demostración de DUCH MARKET para mi despensa.",
   },
 ];
 

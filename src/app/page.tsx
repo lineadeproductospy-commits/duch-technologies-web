@@ -6,6 +6,7 @@ import { Portada } from "@/components/portada";
 import { Preguntas } from "@/components/preguntas";
 import { Proceso } from "@/components/proceso";
 import { Servicios } from "@/components/servicios";
+import { Sistemas } from "@/components/sistemas";
 import { Trabajos } from "@/components/trabajos";
 import { rutaServicio, servicioDePaquete } from "@/lib/servicios";
 import { EMAIL, INSTAGRAM_URL, PAQUETES, TIKTOK_URL, URL_SITIO, WHATSAPP } from "@/lib/negocio";
@@ -67,6 +68,7 @@ export default function Home() {
       <main id="contenido">
         <Portada />
         <Trabajos />
+        <Sistemas />
         <Servicios />
         <Proceso />
         <Estudio />

@@ -65,6 +65,15 @@ const nextConfig: NextConfig = {
       // Las demos son negocios ficticios (o de clientes sin publicar): se pueden abrir desde el
       // portafolio, pero no deben aparecer en Google como si fueran comercios reales.
       { source: "/proyectos/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // Las propuestas tienen precios con fecha de vencimiento: se abren desde la página, pero no
+      // quedan en Google. Su CSP es propia porque object-src 'none' puede bloquear el visor de PDF.
+      {
+        source: "/sistemas/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        ],
+      },
       // La maqueta 3D de Residencias 128 decodifica sus modelos con WebAssembly (Draco y
       // KTX2) en workers creados desde blob:, y el transcodificador KTX2 (Emscripten/embind)
       // necesita 'unsafe-eval'. Esta regla va después de la general y solo reemplaza la CSP

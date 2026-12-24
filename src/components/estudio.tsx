@@ -8,7 +8,7 @@ export function Estudio() {
     >
       <div className="contenedor">
         <EncabezadoSeccion
-          numero="04"
+          numero="05"
           nombre="Estudio"
           titulo="Hablás con quien diseña y programa tu página."
         />
