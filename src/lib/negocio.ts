@@ -156,6 +156,14 @@ export const CONCEPTOS: Concepto[] = [
     imagen: "/images/portafolio/pelu.webp",
     alt: "Página de la peluquería DUCH Salón en tonos vino y dorado",
   },
+  {
+    nombre: "DUCH Barbería",
+    rubro: "Barbería",
+    idea: "Precios a la vista y reserva en cinco pasos: servicio, barbero, día, hora y datos.",
+    demo: "/proyectos/duch-barberia/index.html",
+    imagen: "/images/portafolio/barberia.webp",
+    alt: "Página de DUCH Barbería con un sillón rojo y los precios de corte y barba",
+  },
 ];
 
 /* ---------- Servicios ----------
