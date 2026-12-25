@@ -1,0 +1,114 @@
+/* Movimiento de Duch Tour. Una sola idea: el hilo que avanza y teje.
+   - Lo que aparece al bajar lo activa js/movimiento.js con Intersection Observer.
+   - El parallax usa animaciones de scroll del navegador, que no pasan por JavaScript;
+     donde no existen, la foto queda quieta.
+   - Todo está dentro de "no-preference": con movimiento reducido no se aplica nada. */
+
+/* Puntilla: cada sección asoma sobre la anterior con un borde de encaje. */
+.viajes { --fondo: var(--bruma); }
+.propuesta { --fondo: var(--blanco); }
+.casa { --fondo: #14231f; }
+.carta { --fondo: var(--laguna); }
+.pie { --fondo: var(--noche); }
+.viajes, .propuesta, .casa, .carta, .pie { position: relative; }
+.viajes::before, .propuesta::before, .casa::before, .carta::before, .pie::before {
+  content: ''; position: absolute; z-index: 2; inset: -21px 0 auto; height: 22px; background: var(--fondo); pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 22'%3E%3Cpath fill-rule='evenodd' d='M0 22V19A18 18 0 0 1 36 19V22ZM18 5.500a2 2 0 1 0 .01 0ZM9.500 9a2 2 0 1 0 .01 0ZM26.500 9a2 2 0 1 0 .01 0ZM18 12a3.200 3.200 0 1 0 .01 0Z'/%3E%3C/svg%3E") 50% 100% / 36px 22px repeat-x;
+}
+
+.marco { overflow: clip; }
+.viaje .marco { aspect-ratio: var(--r); min-height: 0; }
+.marco img { width: 100%; height: 100%; object-fit: cover; }
+.casa .marco { min-height: 46rem; }
+.casa .marco img { object-position: 78% 50%; }
+.propuesta-foto { position: relative; }
+.propuesta-foto .calle { display: none; }
+@media (min-width: 56.01rem) {
+  .propuesta-foto { display: grid; align-items: start; }
+  .propuesta-foto img { grid-area: 1 / 1; }
+  .propuesta-foto .calle { display: block; z-index: 1; opacity: 0; }
+  .propuesta-foto.en-la-calle .calle { opacity: 1; }
+}
+@media (max-width: 56rem) { .casa .marco { min-height: 0; } }
+
+/* Botones y enlaces */
+.boton { --sobre: var(--blanco); position: relative; isolation: isolate; overflow: clip; }
+.otro-lugar .boton { --sobre: var(--rosa-hondo); }
+.boton::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--sobre); clip-path: circle(0 at var(--x, 50%) var(--y, 100%)); }
+.enlace { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(50% + .85em) / 100% 1px no-repeat; }
+.menu [aria-current] { text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: .45em; }
+@media (hover: hover) {
+  .boton:hover { background: var(--rosa); }
+  .otro-lugar .boton:hover { background: var(--noche); }
+  .boton:hover::before { clip-path: circle(150% at var(--x, 50%) var(--y, 100%)); }
+}
+
+/* La cabecera vuelve cuando el visitante sube: ahí es cuando la busca. */
+.cabecera.vuelve, .cabecera.guardada { position: fixed; padding-block: .6rem; background: var(--noche); }
+.cabecera.guardada { visibility: hidden; transform: translateY(-101%); }
+.cabecera.guardada:focus-within { visibility: visible; transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .boton::before { transition: clip-path .55s var(--salida); }
+  .marca svg { transition: rotate .8s var(--salida); }
+  .marca:hover svg { rotate: 90deg; }
+  .cabecera.vuelve { transition: transform .45s var(--salida); }
+  .cabecera.guardada { transition: transform .3s ease-in, visibility 0s .3s; }
+  .calle { transition: opacity .9s ease; }
+  .viaje .marco img { transition: scale 1.4s var(--salida); }
+  @media (hover: hover) {
+    .viaje:hover .marco img { scale: 1.035; }
+    .enlace:hover { animation: enhebrar .6s var(--salida); }
+  }
+  @keyframes enhebrar { from { background-size: 0 1px; } }
+
+  /* Portada: primero la foto, después el sol tejido y el texto, al final los datos. */
+  .titular > * { animation: subir 1.1s var(--salida) both; }
+  .titular > :nth-child(2) { animation-delay: .14s; }
+  .titular > :nth-child(3) { animation-delay: .26s; }
+  .orilla { animation: subir 1.1s .9s var(--salida) both; }
+  @keyframes subir { from { opacity: 0; transform: translateY(1.6rem); } }
+  /* Al cambiar de destino, el hilo se vuelve a tender desde Asunción y el nudo espera su llegada. */
+  .en-uso .activo line { animation: hilar .8s var(--salida) both; }
+  .en-uso .activo .nudo { transition-delay: .3s; }
+
+  /* Revelado al bajar */
+  .mov .aparece { opacity: 0; transform: translateY(1.75rem); }
+  .mov .aparece.visto { opacity: 1; transform: none; transition: opacity .9s calc(var(--n, 0) * 90ms) ease-out, transform 1.1s calc(var(--n, 0) * 90ms) var(--salida); }
+  .mov .palabra { display: inline-block; opacity: 0; transform: translateY(.55em); }
+  .mov .visto > .palabra { opacity: 1; transform: none; transition: opacity .8s calc(var(--l, 0) * 120ms) ease-out, transform 1.1s calc(var(--l, 0) * 120ms) var(--salida); }
+  /* La foto se destapa de abajo hacia arriba, como una tela que se levanta. */
+  .mov .viaje:not(.visto) .marco { clip-path: inset(100% 0 0); }
+  .mov .viaje:not(.visto) .marco img { scale: 1.12; }
+  .mov .viaje:not(.visto) > :not(.marco) { opacity: 0; transform: translateY(1.25rem); }
+  .mov .viaje.visto .marco { transition: clip-path 1.25s calc(var(--n, 0) * 130ms) var(--salida); clip-path: inset(0); }
+  .mov .viaje.visto > :not(.marco) { transition: opacity .8s calc(var(--n, 0) * 130ms + .3s) ease-out, transform 1s calc(var(--n, 0) * 130ms + .3s) var(--salida); }
+  /* La puntilla se teje del centro a los bordes. */
+  .mov .puntea::before { clip-path: inset(0 50%); }
+  .mov .puntea.tejida::before { clip-path: inset(0); transition: clip-path 1.6s var(--salida); }
+  /* Los días de la propuesta: el nudo se cierra cuando se llega a él. */
+  .hilo li::before { transition: background .5s, box-shadow .5s; }
+  .mov .hilo li.visto::before { background: var(--rosa-hondo); box-shadow: 0 0 0 5px rgb(163 56 79 / .14); }
+
+  /* El ñandutí del pedido se teje en ronda, igual que en el bastidor. */
+  .mov .sello svg { mask: conic-gradient(#000 var(--vuelta), transparent calc(var(--vuelta) + 14deg)); --vuelta: -14deg; }
+  .mov .sello.visto svg { --vuelta: 360deg; transition: --vuelta 2.4s cubic-bezier(.45, .05, .2, 1); }
+  .mov .sello.terminado svg { mask: none; }
+  .sello .cambia { animation: girar .7s var(--salida); }
+  @keyframes girar { from { rotate: -14deg; opacity: .25; } }
+
+  @supports (animation-timeline: scroll()) {
+    .titular { animation: retirar linear both; animation-timeline: scroll(); animation-range: 25svh 80svh; }
+    @keyframes retirar { to { opacity: 0; transform: translateY(-3rem); } }
+  }
+  @media (min-width: 56.01rem) {
+    @supports (animation-timeline: view()) {
+      .viaje[data-ancha] .marco img, .casa .marco img { animation: deriva linear both; animation-timeline: view(); }
+      .viaje[data-ancha] .marco img { height: 112%; }
+      .casa .marco { position: relative; }
+      .casa .marco img { position: absolute; inset: 0; height: 114%; }
+      @keyframes deriva { from { transform: translateY(0); } to { transform: translateY(-10%); } }
+    }
+  }
+}
+@property --vuelta { syntax: '<angle>'; inherits: true; initial-value: 360deg; }

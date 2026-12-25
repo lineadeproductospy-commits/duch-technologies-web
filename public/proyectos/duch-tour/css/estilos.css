@@ -1,0 +1,246 @@
+/* Duch Tour. Los colores salen de la foto del salar al anochecer: agua, noche y rosa de lapacho. */
+@font-face { font-family: Rosarivo; src: url(../fonts/rosarivo-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Rosarivo; font-style: italic; src: url(../fonts/rosarivo-latin-400-italic.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Chivo; font-weight: 100 900; src: url(../fonts/chivo-latin-wght-normal.woff2) format('woff2'); font-display: swap; }
+
+:root {
+  --noche: #0d3034;
+  --laguna: #1b4c4f;
+  --rosa: #f3a5a4;
+  --rosa-hondo: #a3384f;
+  --bruma: #e9efec;
+  --tinta: #102a2d;
+  --tinta-2: #3f5b5d;
+  --blanco: #fbfdfc;
+  --titulos: Rosarivo, 'Times New Roman', serif;
+  --margen: clamp(1.15rem, 4vw, 4.5rem);
+  --aire: clamp(5rem, 11vw, 9.5rem);
+  --salida: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bruma); color: var(--tinta); font: 400 1.0625rem/1.6 Chivo, system-ui, sans-serif; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 4rem); line-height: 1.14; letter-spacing: -.015em; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--rosa); color: var(--tinta); }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: fixed; z-index: 20; top: .5rem; left: .5rem; padding: .7rem 1rem; background: var(--blanco); translate: 0 -200%; }
+.saltar:focus { translate: 0 0; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .7rem 1.6rem;
+  border: 0; border-radius: 99px; background: var(--rosa); color: var(--tinta); font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: background .25s, scale .25s var(--salida);
+}
+.boton:hover { background: var(--blanco); }
+.boton:active { scale: .97; }
+.boton-chico { white-space: nowrap; min-height: 2.75rem; padding: .4rem 1.2rem; font-size: .95rem; }
+.enlace { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--rosa-hondo); font-weight: 600; text-underline-offset: .35em; text-decoration-thickness: 1px; transition: text-underline-offset .25s; }
+.enlace:hover { text-underline-offset: .15em; }
+
+/* Cabecera */
+.cabecera { position: absolute; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; gap: 1.5rem; padding: 1.1rem var(--margen); color: var(--blanco); }
+.marca { white-space: nowrap; display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-right: auto; font: 1.55rem/1 var(--titulos); text-decoration: none; }
+.marca svg { width: 2.1rem; height: 2.1rem; }
+.menu a { text-decoration: none; }
+.abrir-menu { flex: none; width: 2.75rem; height: 2.75rem; padding: 0 .6rem; border: 0; background: none; cursor: pointer; }
+.abrir-menu i { display: block; height: 1.5px; margin: .42rem 0; background: currentColor; }
+@media (min-width: 60rem) {
+  .menu { position: static; display: flex; gap: 2rem; padding: 0; border: 0; background: none; color: inherit; }
+  .menu a { padding: .6rem 0; }
+  .menu a:hover { text-decoration: underline; text-underline-offset: .4em; }
+  .menu a:last-child, .abrir-menu { display: none; }
+}
+@media (max-width: 59.99rem) {
+  .cabecera { gap: .5rem; }
+  .menu { inset: 0 0 auto; width: 100%; max-width: none; margin: 0; padding: 5.5rem var(--margen) 2rem; border: 0; background: var(--noche); color: var(--blanco); }
+  .menu a { display: block; padding: .55rem 0; font: 2rem/1.3 var(--titulos); }
+  .menu::backdrop { background: rgb(6 24 26 / .6); }
+}
+
+/* Portada: el disco sale del horizonte, que en la foto está siempre al 67 % del alto. */
+.portada { --horizonte: 67%; --d: min(67cqh - 6rem, 43cqw); container-type: size; position: relative; height: 100svh; min-height: 40rem; overflow: clip; background: var(--noche); color: var(--blanco); }
+.portada-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 12% var(--horizonte); }
+.portada::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 40 44 / .62), rgb(10 40 44 / .3) 38%, transparent 62%); }
+.cielo, .agua { position: absolute; inset-inline: 0; overflow: clip; pointer-events: none; }
+.cielo { top: 0; height: var(--horizonte); }
+.agua { top: var(--horizonte); bottom: 0; mask-image: linear-gradient(#000 0, rgb(0 0 0 / .35) 45%, transparent 90%); }
+.sol { position: absolute; right: max(var(--margen), 5vw); width: var(--d); aspect-ratio: 1; }
+.cielo .sol { bottom: 0; }
+.agua .sol { top: 0; opacity: .38; }
+.agua img { scale: 1 -1; filter: blur(1.5px); }
+.amanecer { animation: amanecer 2.6s var(--salida) both; }
+.agua .amanecer { --desde: -100%; }
+@keyframes amanecer { from { transform: translateY(var(--desde, 100%)); } }
+.hilos { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hilo-ruta line { stroke: var(--blanco); stroke-width: 2.2; stroke-dasharray: 1; animation: hilar 1.1s calc(1.5s + var(--i) * .12s) var(--salida) both; }
+@keyframes hilar { from { stroke-dashoffset: 1; } }
+.hilo-ruta .nudo { fill: var(--noche); stroke: var(--blanco); stroke-width: 2.5; transition: r .3s, fill .3s; }
+.hilo-ruta.activo line { stroke: #ff8f97; stroke-width: 5; }
+.hilo-ruta.activo .nudo { r: 13px; fill: #ff8f97; }
+.centro { fill: var(--blanco); stroke: var(--noche); stroke-width: 2; }
+/* Al bajar, el disco vuelve a ponerse detrás del agua. */
+@supports (animation-timeline: scroll()) {
+  .cielo .sol, .agua .sol { animation: ocaso linear both; animation-timeline: scroll(); animation-range: 0 90svh; }
+  .agua .sol { --hasta: -45%; }
+  @keyframes ocaso { to { transform: translateY(var(--hasta, 45%)); } }
+}
+
+.titular { position: absolute; left: var(--margen); top: clamp(6.5rem, 17svh, 11rem); width: min(43vw, 42rem); }
+.titular h1 { font-size: clamp(2.7rem, min(5.5vw, 9.6svh), 5.6rem); line-height: 1.12; letter-spacing: -.02em; }
+.titular p { max-width: 27rem; margin: 1.3rem 0 1.7rem; font-size: clamp(1.05rem, 1.35vw, 1.25rem); line-height: 1.5; }
+.orilla { position: absolute; inset: auto var(--margen) clamp(1.2rem, 3.5svh, 2.4rem); }
+.lectura { font-size: 1.05rem; }
+.lectura b { display: block; font: clamp(2rem, 3.6vw, 3.2rem)/1.15 var(--titulos); font-variant-numeric: lining-nums; }
+.rutas { display: flex; flex-wrap: wrap; gap: .1rem 1.7rem; margin-top: .5rem; }
+.rutas button { min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.rutas button { text-decoration: underline transparent; text-underline-offset: .45em; text-decoration-thickness: 2px; transition: text-decoration-color .2s; }
+.rutas button:hover, .rutas [aria-pressed=true] { text-decoration-color: var(--rosa); }
+
+/* Viajes por mes */
+.viajes { padding: var(--aire) var(--margen); }
+.viajes-cabeza { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem 3rem; align-items: end; }
+.viajes-cabeza p { max-width: 30rem; font-size: 1.15rem; color: var(--tinta-2); }
+.meses { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.1rem; margin-top: clamp(2rem, 4vw, 3.2rem); border-block: 1px solid rgb(16 42 45 / .22); }
+.meses button { position: relative; min-height: 3.6rem; padding: 0; border: 0; background: none; font: italic 1.22rem/1 var(--titulos); color: var(--tinta-2); cursor: pointer; }
+.meses button:hover { color: var(--tinta); }
+.meses button::after { content: ''; position: absolute; inset: auto 0 -2px; height: 3px; background: var(--rosa-hondo); scale: 0 1; transition: scale .4s var(--salida); }
+.meses [aria-pressed=true] { color: var(--rosa-hondo); }
+.meses [aria-pressed=true]::after { scale: 1; }
+.meses-aviso { min-height: 1.6em; margin: 1.1rem 0 1.6rem; }
+/* Fila justificada: cada foto crece según su proporción y todas las de una fila quedan de igual alto. */
+.tramas { display: flex; flex-wrap: wrap; gap: clamp(2.4rem, 4vw, 3.6rem) clamp(1rem, 1.8vw, 1.8rem); }
+.viaje { flex: var(--r) 1 calc(var(--r) * 21rem); max-width: calc(var(--r) * 34rem); min-width: 0; }
+.viaje img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
+.viaje h3 { margin-top: 1.1rem; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.15; }
+.viaje p { max-width: 34rem; margin-top: .45rem; }
+.viaje .dato { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin-top: .7rem; font-size: .95rem; color: var(--tinta-2); }
+.viaje .epoca { color: var(--tinta); font-weight: 600; }
+.otro-lugar { flex: 1 1 18rem; align-self: center; max-width: 30rem; padding-left: clamp(0rem, 2vw, 2rem); }
+.otro-lugar p { margin-bottom: 1.4rem; font: clamp(1.5rem, 2.3vw, 2.1rem)/1.25 var(--titulos); }
+.otro-lugar .boton { background: var(--noche); color: var(--blanco); }
+.otro-lugar .boton:hover { background: var(--rosa-hondo); }
+
+/* Una propuesta */
+.propuesta { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--blanco); }
+.propuesta-foto img { position: sticky; top: 0; width: 100%; height: 100svh; object-fit: cover; }
+.propuesta-texto { padding: var(--aire) var(--margen) var(--aire) clamp(1.5rem, 6vw, 7rem); }
+.entrada { max-width: 34rem; margin-top: 1.3rem; font-size: 1.15rem; color: var(--tinta-2); }
+.hilo { position: relative; max-width: 36rem; margin: 3.2rem 0; padding: 0 0 0 2.6rem; list-style: none; }
+.hilo::before { content: ''; position: absolute; left: .5rem; top: .8rem; bottom: 2rem; width: 1.5px; background: var(--rosa-hondo); transform-origin: top; }
+.hilo li { position: relative; padding-bottom: 2rem; }
+.hilo li::before { content: ''; position: absolute; left: calc(-2.1rem - 6px); top: .55rem; width: 13px; height: 13px; border: 2px solid var(--rosa-hondo); border-radius: 50%; background: var(--blanco); }
+.hilo b { font: 1.45rem/1.3 var(--titulos); font-variant-numeric: lining-nums; }
+.hilo p { margin-top: .2rem; }
+.cierre { max-width: 36rem; margin-bottom: 1rem; }
+@supports (animation-timeline: view()) {
+  .hilo::before { animation: bajar linear both; animation-timeline: view(); animation-range: entry 30% exit 10%; }
+  @keyframes bajar { from { transform: scaleY(0); } }
+}
+
+/* La casa */
+.casa { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: #14231f; color: var(--blanco); }
+.casa > img { width: 100%; height: 100%; min-height: 46rem; object-fit: cover; object-position: 78% 50%; }
+.casa-texto { align-self: center; padding: var(--aire) var(--margen) var(--aire) clamp(1.5rem, 5vw, 5.5rem); }
+.casa h2 { font-size: clamp(2.1rem, 3.7vw, 3.4rem); }
+.casa-texto > p { max-width: 33rem; margin: 1.4rem 0 2.4rem; font-size: 1.15rem; }
+.casa dl { display: grid; gap: 1.3rem; max-width: 33rem; }
+.casa dt { font: 1.4rem/1.3 var(--titulos); color: var(--rosa); }
+
+/* La carta */
+.carta { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem clamp(2rem, 6vw, 7rem); padding: var(--aire) var(--margen); background: var(--laguna); color: var(--blanco); }
+.renglones { margin: 2.2rem 0 2.6rem; font: clamp(1.45rem, 2.5vw, 2.25rem)/1.75 var(--titulos); text-wrap: wrap; }
+.renglones select {
+  max-width: 100%; min-height: 2.75rem; padding: 0 1.15em 0 .1em; border: 0; border-bottom: 1.5px solid var(--rosa); border-radius: 0; background: none;
+  color: var(--rosa); font: inherit; font-style: italic; line-height: 1.3; cursor: pointer; appearance: none; field-sizing: content;
+  background: linear-gradient(45deg, transparent 50%, var(--rosa) 50%) right .42em top 55% / .26em .26em no-repeat, linear-gradient(-45deg, transparent 50%, var(--rosa) 50%) right .18em top 55% / .26em .26em no-repeat;
+}
+.renglones select:hover { border-bottom-width: 3px; }
+.renglones option { background: var(--blanco); color: var(--tinta); font: 1rem Chivo, sans-serif; }
+.campo { max-width: 36rem; margin-bottom: 1.6rem; }
+.campo label { display: block; margin-bottom: .45rem; font-weight: 600; }
+.campo small { font-weight: 400; }
+.campo input, .campo textarea { width: 100%; min-height: 3.1rem; padding: .75rem .95rem; border: 1px solid rgb(251 253 252 / .55); border-radius: 4px; background: rgb(8 34 37 / .35); }
+.campo textarea { resize: vertical; }
+.campo ::placeholder { color: #c3d3d1; opacity: 1; }
+.campo [aria-invalid=true] { border-color: var(--rosa); box-shadow: 0 0 0 1px var(--rosa); }
+.error { margin-top: .45rem; color: #ffc4c2; }
+.estado { min-height: 1.6em; margin-top: 1rem; }
+.nota { max-width: 36rem; margin-top: .4rem; font-size: .93rem; color: #cfdedb; }
+.sello { align-self: center; text-align: center; }
+.sello svg { width: 100%; max-width: 27rem; margin: 0 auto; fill: none; stroke: var(--blanco); stroke-width: 1.3; stroke-linecap: round; }
+.sello .fino { stroke-width: .7; opacity: .6; }
+.sello .rosa { stroke: var(--rosa); stroke-width: 1.5; }
+.sello .nudos { fill: var(--blanco); stroke: none; }
+.sello figcaption { margin-top: 1.1rem; font: italic 1.1rem/1.4 var(--titulos); }
+.despues { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding: 2rem 0 0; border-top: 1px solid rgb(251 253 252 / .35); list-style: none; }
+.despues b { display: block; margin-bottom: .2rem; font: 1.45rem/1.3 var(--titulos); }
+
+/* Pie */
+.pie { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 6rem); padding: clamp(3.5rem, 6vw, 5rem) var(--margen) 2rem; background: var(--noche); color: var(--blanco); }
+.pie h2 { margin-bottom: .5rem; font-size: 1.45rem; line-height: 1.3; letter-spacing: 0; }
+.pie-marca { display: flex; align-items: center; gap: .8rem; align-self: start; font: 2.2rem/1 var(--titulos); }
+.pie-marca svg { width: 3.4rem; height: 3.4rem; color: var(--rosa); }
+.pie a { text-underline-offset: .25em; }
+.pie a:hover { color: var(--rosa); }
+.demo { grid-column: 1 / -1; max-width: 60rem; padding-top: 1.5rem; font-size: .9rem; color: #bdd0cd; }
+
+@media (max-width: 56rem) {
+  .viajes-cabeza, .propuesta, .carta, .pie, .despues { grid-template-columns: minmax(0, 1fr); }
+  .propuesta-foto img { position: static; height: auto; aspect-ratio: 1; }
+  .propuesta-texto { padding-inline: var(--margen); }
+  .casa { display: block; }
+  .casa > img { min-height: 0; height: auto; }
+  .casa-texto { padding: 3rem var(--margen) var(--aire); }
+  .sello { grid-row: 2; }
+  .sello svg { max-width: 17rem; }
+  .meses { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; padding: .4rem 0; }
+  .meses button { min-height: 2.9rem; justify-self: start; }
+  .meses button::after { bottom: 4px; }
+  .meses button:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 44.01rem) and (max-width: 70rem) {
+  .viaje { flex-basis: calc(var(--r) * 17rem); }
+}
+@media (max-width: 44rem) {
+  .viaje { flex-basis: 100%; max-width: none; }
+}
+/* Pantallas angostas o verticales: el título arriba y el disco debajo, siempre apoyado en el horizonte. */
+@media (max-width: 44rem), (max-aspect-ratio: 1) {
+  .portada { --h1: clamp(2.2rem, 10vw, 4.6rem); --d: min(80cqw, 67cqh - 11rem - 3.4 * var(--h1)); min-height: 43rem; }
+  .portada::before { background: linear-gradient(rgb(10 40 44 / .45) 25%, transparent 60%, rgb(10 40 44 / .25) 80%); }
+  .sol { right: calc(50% - var(--d) / 2); }
+  .titular { top: 5rem; width: auto; right: var(--margen); }
+  .titular h1 { font-size: var(--h1); }
+  .titular p { margin: .8rem 0 0; font-size: 1rem; }
+  .titular .boton { display: none; } /* el de la cabecera queda a la vista */
+  .rutas { flex-wrap: nowrap; margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+}
+
+@media (max-width: 27rem) {
+  .cabecera { gap: .4rem; }
+  .marca { gap: .35rem; font-size: 1.35rem; }
+  .marca svg { width: 1.6rem; height: 1.6rem; }
+  .boton-chico { padding-inline: .85rem; font-size: .88rem; }
+}
+@media (max-width: 23rem) {
+  .marca svg { display: none; }
+}
+@media (max-width: 21.5rem) {
+  .marca { font-size: 1.15rem; }
+  .boton-chico { padding-inline: .6rem; font-size: .82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

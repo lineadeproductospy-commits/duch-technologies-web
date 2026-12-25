@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duch Tour, viajes a medida desde Asunción</title>
+<meta name="description" content="Viajes privados diseñados a medida desde Asunción: Kioto, Serengeti, Lofoten, Patagonia, Maldivas. Un solo asesor, de la primera charla al regreso.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d3034">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PY">
+<meta property="og:title" content="Duch Tour, viajes a medida desde Asunción">
+<meta property="og:description" content="Cada viaje se teje una sola vez. Contanos el tuyo.">
+<meta property="og:image" content="https://www.duchweb.com/proyectos/duch-tour/img/compartir.jpg">
+<link rel="icon" href="/proyectos/duch-tour/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/proyectos/duch-tour/fonts/rosarivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/proyectos/duch-tour/img/fotos/portada.webp" imagesrcset="/proyectos/duch-tour/img/fotos/portada-s.webp 1200w, /proyectos/duch-tour/img/fotos/portada.webp 2048w" imagesizes="max(100vw, 130svh)" fetchpriority="high">
+<link rel="stylesheet" href="/proyectos/duch-tour/css/estilos.css">
+<link rel="stylesheet" href="/proyectos/duch-tour/css/movimiento.css">
+<script src="/proyectos/duch-tour/js/config.js" defer></script>
+<script src="/proyectos/duch-tour/js/viajes.js" defer></script>
+<script src="/proyectos/duch-tour/js/disco.js" defer></script>
+<script src="/proyectos/duch-tour/js/carta.js" defer></script>
+<script src="/proyectos/duch-tour/js/movimiento.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <a class="marca" href="#inicio" aria-label="Duch Tour, ir al inicio">
+    <svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#medalla"/></svg>
+    <span>Duch Tour</span>
+  </a>
+  <nav class="menu" id="menu" popover aria-label="Principal">
+    <a href="#viajes">Viajes por mes</a>
+    <a href="#propuesta">Una propuesta</a>
+    <a href="#casa">La casa</a>
+    <a href="#carta">Contanos tu viaje</a>
+  </nav>
+  <a class="boton boton-chico" href="#carta">Empezar mi viaje</a>
+  <button class="abrir-menu" type="button" popovertarget="menu" aria-label="Abrir el menú"><i></i><i></i></button>
+</header>
+
+<main id="contenido">
+
+<section class="portada" id="inicio" aria-labelledby="titulo">
+  <img class="portada-foto" src="/proyectos/duch-tour/img/fotos/portada.webp" srcset="/proyectos/duch-tour/img/fotos/portada-s.webp 1200w, /proyectos/duch-tour/img/fotos/portada.webp 2048w" sizes="max(100vw, 130svh)" width="2048" height="1585" alt="Una camioneta y dos viajeros en el salar de Uyuni al anochecer, reflejados en el agua" fetchpriority="high">
+  <div class="cielo" aria-hidden="true">
+    <div class="sol"><div class="amanecer">
+      <img src="/proyectos/duch-tour/img/disco.svg" width="1120" height="1120" alt="">
+      <svg class="hilos" viewBox="-560 -560 1120 1120"></svg>
+    </div></div>
+  </div>
+  <div class="agua" aria-hidden="true">
+    <div class="sol"><div class="amanecer"><img src="/proyectos/duch-tour/img/disco.svg" width="1120" height="1120" alt=""></div></div>
+  </div>
+
+  <div class="titular">
+    <h1 id="titulo">Viajes a medida, tejidos desde Asunción</h1>
+    <p>Diseñamos viajes privados para una sola persona, pareja o familia por vez. Ninguno se repite.</p>
+    <a class="boton" href="#carta">Empezar mi viaje</a>
+  </div>
+
+  <div class="orilla">
+    <p class="lectura" aria-live="polite"></p>
+    <div class="rutas" role="group" aria-label="Ver la ruta desde Asunción hasta cada destino"></div>
+  </div>
+</section>
+
+<section class="viajes" id="viajes" aria-labelledby="t-viajes">
+  <div class="viajes-cabeza">
+    <h2 id="t-viajes">¿Cuándo podés viajar?</h2>
+    <p>Un lugar cambia por completo según el mes. Elegí el tuyo y te mostramos dónde conviene estar.</p>
+  </div>
+  <div class="meses" role="group" aria-label="Filtrar los viajes por mes"></div>
+  <p class="meses-aviso" aria-live="polite"></p>
+
+  <div class="tramas">
+    <article class="viaje" style="--r:.8" data-id="paine" data-nombre="Torres del Paine" data-km="3145" data-meses="11,12,1,2,3" data-x="-27.9" data-y="73.5">
+      <div class="marco"><img src="/proyectos/duch-tour/img/fotos/paine.webp" srcset="/proyectos/duch-tour/img/fotos/paine-s.webp 520w, /proyectos/duch-tour/img/fotos/paine.webp 832w" sizes="(max-width: 700px) 92vw, 26vw" width="832" height="1040" loading="lazy" alt="Jinete de poncho frente a un lago turquesa y las torres de granito al amanecer"></div>
+      <h3>Torres del Paine</h3>
+      <p>Cabalgar con baqueanos y tener el amanecer de las torres antes de que llegue nadie.</p>
+      <p class="dato"><span class="epoca"></span><span>Chile, 8 días</span></p>
+      <a class="enlace" href="#carta" data-elegir="paine">Tejer este viaje</a>
+    </article>
+    <article class="viaje" style="--r:1.5" data-ancha data-id="uyuni" data-nombre="Salar de Uyuni" data-km="1165" data-meses="1,2" data-x="-25.9" data-y="-13.3">
+      <div class="marco"><img src="/proyectos/duch-tour/img/fotos/uyuni.webp" srcset="/proyectos/duch-tour/img/fotos/uyuni-s.webp 640w, /proyectos/duch-tour/img/fotos/uyuni.webp 1536w" sizes="(max-width: 700px) 92vw, 48vw" width="1536" height="1024" loading="lazy" alt="Dos viajeros caminan sobre el agua del salar, que refleja las nubes"></div>
+      <h3>Salar de Uyuni</h3>
+      <p>El espejo de agua dura pocas semanas al año y depende de la lluvia. Se viaja con días de margen para esperarlo.</p>
+      <p class="dato"><span class="epoca"></span><span>Bolivia, 6 días</span></p>
+      <a class="enlace" href="#carta" data-elegir="uyuni">Tejer este viaje</a>
+    </article>
+    <article class="viaje" style="--r:.8" data-id="lofoten" data-nombre="Lofoten" data-km="11866" data-meses="9,10,11,12,1,2,3,6" data-x="109" data-y="-275.6">
+      <div class="marco"><img src="/proyectos/duch-tour/img/fotos/lofoten.webp" srcset="/proyectos/duch-tour/img/fotos/lofoten-s.webp 520w, /proyectos/duch-tour/img/fotos/lofoten.webp 832w" sizes="(max-width: 700px) 92vw, 26vw" width="832" height="1040" loading="lazy" alt="Cabaña roja de pescadores junto a un fiordo, con una aurora verde en el cielo"></div>
+      <h3>Lofoten</h3>
+      <p>Una cabaña de pescadores sobre el fiordo. De septiembre a marzo hay auroras; en junio el sol no se pone.</p>
+      <p class="dato"><span class="epoca"></span><span>Noruega, 9 días</span></p>
+      <a class="enlace" href="#carta" data-elegir="lofoten">Tejer este viaje</a>
+    </article>
+    <article class="viaje" style="--r:1.5" data-ancha data-id="serengeti" data-nombre="Serengeti" data-km="10139" data-meses="7,8,9,10" data-x="252.9" data-y="13.8">
+      <div class="marco"><img src="/proyectos/duch-tour/img/fotos/serengeti.webp" srcset="/proyectos/duch-tour/img/fotos/serengeti-s.webp 640w, /proyectos/duch-tour/img/fotos/serengeti.webp 1536w" sizes="(max-width: 700px) 92vw, 48vw" width="1536" height="1024" loading="lazy" alt="Fila de ñus cruza la pradera junto a una acacia en la bruma de la mañana"></div>
+      <h3>Serengeti</h3>
+      <p>Seguir a los ñus hasta el norte y esperar, en silencio, el cruce del río Mara.</p>
+      <p class="dato"><span class="epoca"></span><span>Tanzania, 11 días</span></p>
+      <a class="enlace" href="#carta" data-elegir="serengeti">Tejer este viaje</a>
+    </article>
+    <article class="viaje" style="--r:.8" data-id="kioto" data-nombre="Kioto" data-km="18338" data-meses="3,4,5,10,11" data-x="-332.9" data-y="-314.7">
+      <div class="marco"><img src="/proyectos/duch-tour/img/fotos/kioto.webp" srcset="/proyectos/duch-tour/img/fotos/kioto-s.webp 520w, /proyectos/duch-tour/img/fotos/kioto.webp 832w" sizes="(max-width: 700px) 92vw, 26vw" width="832" height="1040" loading="lazy" alt="Callejón de piedra mojada entre casas de madera, con un cerezo en flor"></div>
+      <h3>Kioto</h3>
+      <p>Cerezos a fines de marzo, arces rojos en noviembre, y los templos a la hora en que están vacíos.</p>
+      <p class="dato"><span class="epoca"></span><span>Japón, 12 días</span></p>
+      <a class="enlace" href="#carta" data-elegir="kioto">Tejer este viaje</a>
+    </article>
+    <article class="viaje" style="--r:.8" data-id="maldivas" data-nombre="Maldivas" data-km="14216" data-meses="11,12,1,2,3,4" data-x="340" data-y="102.5">
+      <div class="marco"><img src="/proyectos/duch-tour/img/fotos/maldivas.webp" srcset="/proyectos/duch-tour/img/fotos/maldivas-s.webp 520w, /proyectos/duch-tour/img/fotos/maldivas.webp 832w" sizes="(max-width: 700px) 92vw, 26vw" width="832" height="1040" loading="lazy" alt="Barco de madera anclado junto a un banco de arena, visto desde el aire"></div>
+      <h3>Maldivas</h3>
+      <p>Dormir a bordo de un dhoni y amanecer cada día en un banco de arena distinto.</p>
+      <p class="dato"><span class="epoca"></span><span>Océano Índico, 10 días</span></p>
+      <a class="enlace" href="#carta" data-elegir="maldivas">Tejer este viaje</a>
+    </article>
+    <article class="viaje" style="--r:1.5" data-ancha data-id="sahara" data-nombre="Merzouga" data-km="8469" data-meses="10,11,3,4" data-x="150.2" data-y="-149">
+      <div class="marco"><img src="/proyectos/duch-tour/img/fotos/sahara.webp" srcset="/proyectos/duch-tour/img/fotos/sahara-s.webp 640w, /proyectos/duch-tour/img/fotos/sahara.webp 1536w" sizes="(max-width: 700px) 92vw, 48vw" width="1536" height="1024" loading="lazy" alt="Tres carpas encendidas entre las dunas del Sahara después del atardecer"></div>
+      <h3>Merzouga</h3>
+      <p>Tres carpas entre las dunas, ningún vecino y el cielo del Sahara para ustedes.</p>
+      <p class="dato"><span class="epoca"></span><span>Marruecos, 9 días</span></p>
+      <a class="enlace" href="#carta" data-elegir="sahara">Tejer este viaje</a>
+    </article>
+    <div class="otro-lugar">
+      <p>¿El tuyo no está acá? Estos siete son puntos de partida, no un catálogo.</p>
+      <a class="boton" href="#carta" data-elegir="otro">Proponer otro lugar</a>
+    </div>
+  </div>
+</section>
+
+<section class="propuesta" id="propuesta" aria-labelledby="t-propuesta">
+  <div class="propuesta-foto">
+    <img class="calle" src="/proyectos/duch-tour/img/fotos/kioto.webp" srcset="/proyectos/duch-tour/img/fotos/kioto-s.webp 520w, /proyectos/duch-tour/img/fotos/kioto.webp 832w" sizes="46vw" width="832" height="1040" loading="lazy" alt="">
+    <img src="/proyectos/duch-tour/img/fotos/ryokan.webp" srcset="/proyectos/duch-tour/img/fotos/ryokan-s.webp 520w, /proyectos/duch-tour/img/fotos/ryokan.webp 832w" sizes="(max-width: 900px) 100vw, 46vw" width="832" height="1040" loading="lazy" alt="Cena de temporada servida en la habitación de un ryokan, frente a un jardín de musgo">
+  </div>
+  <div class="propuesta-texto">
+    <h2 id="t-propuesta">Así se lee una propuesta nuestra</h2>
+    <p class="entrada">Este es un ejemplo para dos personas, en abril. Lo importante está en la hora y en el porqué de cada cosa.</p>
+    <ol class="hilo">
+      <li data-calle><b>Días 1 y 2</b><p>Asunción, San Pablo, una escala más y Osaka. Alguien los espera con sus nombres y el equipaje sigue aparte hasta el hotel.</p></li>
+      <li data-calle><b>Día 3</b><p>Nada antes del mediodía. Paseo corto por Gion al caer la tarde, para acomodar el sueño.</p></li>
+      <li data-calle><b>Día 4, 5:30</b><p>Fushimi Inari antes de que salga el sol. A las nueve ya es otro lugar.</p></li>
+      <li><b>Día 6</b><p>Taller de kintsugi: reparar una taza rota con laca y polvo de oro. Se la traen a casa.</p></li>
+      <li><b>Días 7 y 8</b><p>Dos noches en un ryokan, con cena de temporada servida en la habitación.</p></li>
+      <li><b>Día 9</b><p>Libre a propósito. Con tres ideas anotadas por si la mañana pide algo.</p></li>
+      <li><b>Días 10 a 12</b><p>Tren a Tokio, última cena y regreso. Al llegar a Asunción, hay quien los lleve.</p></li>
+    </ol>
+    <p class="cierre">Cada propuesta llega con el costo por persona separado en vuelos, hoteles, traslados y experiencias. Vos ves qué cuesta cada hilo y decidís cuál cambiar.</p>
+    <a class="enlace" href="#carta" data-elegir="kioto">Pedir una propuesta para Kioto</a>
+  </div>
+</section>
+
+<section class="casa" id="casa" aria-labelledby="t-casa">
+  <div class="marco"><img src="/proyectos/duch-tour/img/fotos/tejido.webp" srcset="/proyectos/duch-tour/img/fotos/tejido-s.webp 640w, /proyectos/duch-tour/img/fotos/tejido.webp 1536w" sizes="(max-width: 900px) 100vw, 75vw" width="1536" height="1024" loading="lazy" alt="Manos de una artesana tejen un ñandutí blanco sobre un bastidor de madera"></div>
+  <div class="casa-texto">
+    <h2 id="t-casa">En el ñandutí, cada diseño se llama dechado</h2>
+    <p>Se arma desde el centro, hilo por hilo, y ninguna pieza sale igual a otra. Trabajamos de la misma manera: el centro es Asunción y el diseño sos vos.</p>
+    <dl>
+      <div><dt>Una sola persona a cargo</dt><dd>Quien escucha tu idea es quien arma el viaje y quien contesta cuando estás lejos.</dd></div>
+      <div><dt>Costos a la vista</dt><dd>Sabés qué pagás y a quién, antes de señar.</dd></div>
+      <div><dt>Compañía durante el viaje</dt><dd>Si un vuelo se cae o cambia el clima, lo resolvemos nosotros y te avisamos con la solución.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="carta" id="carta" aria-labelledby="t-carta">
+  <div class="carta-cuerpo">
+    <h2 id="t-carta">Contanos tu viaje</h2>
+    <form id="formulario" novalidate>
+      <p class="renglones">
+        Quiero ir a
+        <label><span class="oculto">Destino</span><select name="destino"></select></label>
+        en
+        <label><span class="oculto">Mes</span><select name="mes"></select></label>.
+        Viajamos
+        <label><span class="oculto">Cantidad de personas</span><select name="personas"></select></label>,
+        <label><span class="oculto">Motivo</span><select name="motivo">
+          <option value="por el gusto de viajar">por el gusto de viajar</option>
+          <option value="de luna de miel">de luna de miel</option>
+          <option value="en familia">en familia</option>
+          <option value="para celebrar algo">para celebrar algo</option>
+          <option value="con amigos">con amigos</option>
+        </select></label>.
+        Tenemos
+        <label><span class="oculto">Duración</span><select name="dias">
+          <option value="7">una semana</option>
+          <option value="10" selected>unos diez días</option>
+          <option value="14">dos semanas</option>
+          <option value="21">tres semanas o más</option>
+        </select></label>
+        y pensamos invertir
+        <label><span class="oculto">Presupuesto por persona</span><select name="presupuesto">
+          <option value="todavía no lo sé">todavía no lo sé</option>
+          <option value="hasta USD 3.000 por persona">hasta USD 3.000 por persona</option>
+          <option value="de USD 3.000 a 6.000 por persona">de USD 3.000 a 6.000 por persona</option>
+          <option value="de USD 6.000 a 12.000 por persona">de USD 6.000 a 12.000 por persona</option>
+          <option value="más de USD 12.000 por persona">más de USD 12.000 por persona</option>
+        </select></label>.
+      </p>
+      <div class="campo">
+        <label for="detalle">Algo que tengamos que saber <small>(opcional)</small></label>
+        <textarea id="detalle" name="detalle" rows="3" maxlength="600" placeholder="Un aniversario, un miedo a volar, un plato que soñás probar"></textarea>
+      </div>
+      <div class="campo">
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="error-nombre">
+        <p class="error" id="error-nombre" hidden>Escribí tu nombre para saber a quién responderle.</p>
+      </div>
+      <button class="boton" type="submit">Enviar por WhatsApp</button>
+      <p class="estado" role="status"></p>
+      <p class="nota">Se abre WhatsApp con el mensaje escrito y vos decidís si enviarlo. Esta página no guarda tus datos. Es una demostración: el mensaje llega a DUCH Technologies.</p>
+    </form>
+  </div>
+  <figure class="sello">
+    <svg viewBox="-210 -210 420 420" role="img" aria-label="Dibujo de ñandutí que cambia con tus respuestas"></svg>
+    <figcaption>El dechado de este viaje. Cambia con cada respuesta.</figcaption>
+  </figure>
+  <ol class="despues" aria-label="Qué pasa después de escribirnos">
+    <li><b>Primero, una charla.</b> Media hora para entender qué esperás y qué no querés repetir.</li>
+    <li><b>Después, el boceto.</b> El viaje día por día, con sus costos separados.</li>
+    <li><b>Lo ajustamos juntos.</b> Reservamos recién cuando el diseño te convence.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="pie-marca">
+    <svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#medalla"/></svg>
+    <p>Duch Tour</p>
+  </div>
+  <div>
+    <h2>Antes de señar, verificá</h2>
+    <p>En Paraguay, las agencias de viajes se inscriben en el Registro Nacional de Turismo. Antes de pagar, podés consultar cualquiera en <a href="https://www.registur.gov.py" target="_blank" rel="noopener">registur.gov.py</a>.</p>
+  </div>
+  <div>
+    <h2>Contacto</h2>
+    <p><a class="wa-directo" href="https://wa.me/595982990708" target="_blank" rel="noopener">Escribir por WhatsApp</a><br>Asunción, Paraguay</p>
+  </div>
+  <p class="demo">Duch Tour es un concepto de <a href="https://www.duchweb.com" target="_blank" rel="noopener">DUCH Technologies</a>, no una agencia en funcionamiento. Itinerarios y servicios de ejemplo; fotografías ilustrativas generadas por computadora. Distancias en línea recta, calculadas desde Asunción.</p>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="medalla" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+    <circle r="3"/><circle r="11"/>
+    <path d="M0-3V-11M2.1-2.1 7.8-7.8M3 0H11M2.1 2.1 7.8 7.8M0 3V11M-2.1 2.1-7.8 7.8M-3 0H-11M-2.1-2.1-7.8-7.8"/>
+    <path d="M0-11Q0-19 4.2-18.500Q10-17 7.800-7.800Q14-14 17-10Q20-4 11 0Q19 0 18.500 4.200Q17 10 7.800 7.800Q14 14 10 17Q4 20 0 11Q0 19-4.200 18.500Q-10 17-7.800 7.800Q-14 14-17 10Q-20 4-11 0Q-19 0-18.500-4.200Q-17-10-7.800-7.800Q-14-14-10-17Q-4-20 0-11"/>
+  </g>
+</defs></svg>
+<!-- guia-duch -->
+<link rel="stylesheet" href="/proyectos/_guia/guia.css">
+<style>
+/* A la derecha, y solo el ícono en pantallas chicas: a la izquierda tapaba los destinos de la portada */
+.dg-pill{left:auto;right:calc(14px + env(safe-area-inset-right,0px))}
+.dg-pill.dg-oculta{visibility:hidden}
+@media (max-width:1100px){.orilla .lectura{padding-right:64px}.dg-pill{padding:0 8px;gap:0;font-size:0;bottom:calc(88px + env(safe-area-inset-bottom,0px))}.dg-pill i{font-size:15px}}
+</style>
+<script>window.DUCH_GUIA={"nombre": "Duch Tour", "que": "Una agencia de viajes a medida, con un mapamundi tejido desde Asunción.", "pasos": [{"t": "Elegí un mes", "d": "Quedan a la vista solo los viajes que convienen en esa fecha.", "ir": "#viajes"}, {"t": "Leé una propuesta", "d": "Así recibe el viajero su itinerario, día por día.", "ir": "#propuesta"}, {"t": "Contá tu viaje", "d": "Completás la carta y el pedido sale armado por WhatsApp.", "ir": "#carta"}]};</script>
+<script src="/proyectos/_guia/guia.js" defer></script>
+<!-- /guia-duch -->
+</body>
+</html>

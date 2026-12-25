@@ -164,6 +164,14 @@ export const CONCEPTOS: Concepto[] = [
     imagen: "/images/portafolio/barberia.webp",
     alt: "Página de DUCH Barbería con un sillón rojo y los precios de corte y barba",
   },
+  {
+    nombre: "Duch Tour",
+    rubro: "Agencia de viajes",
+    idea: "Viajes según el mes, mapa de rutas desde Asunción y un pedido escrito como carta.",
+    demo: "/proyectos/duch-tour/index.html",
+    imagen: "/images/portafolio/duch-tour.webp",
+    alt: "Página de Duch Tour con el salar de Uyuni al anochecer y un mapamundi tejido",
+  },
 ];
 
 /* ---------- Servicios ----------
