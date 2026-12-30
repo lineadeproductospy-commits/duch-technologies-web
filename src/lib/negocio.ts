@@ -135,6 +135,10 @@ export const CONCEPTOS: Concepto[] = [
     demo: "/proyectos/propiedades-tajy/index.html",
     imagen: "/images/portafolio/inmobiliaria.webp",
     alt: "Página de la inmobiliaria DUCH Propiedades con la luz de la tarde sobre una pared blanca y una puerta abierta al patio",
+    versiones: [
+      { texto: "Ver la página", href: "/proyectos/propiedades-tajy/index.html" },
+      { texto: "Probar el panel", href: "/proyectos/propiedades-tajy/panel.html" },
+    ],
   },
   {
     nombre: "DUCH Dental",

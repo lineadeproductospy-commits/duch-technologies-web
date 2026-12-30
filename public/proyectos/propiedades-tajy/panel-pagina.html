@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu muestra de DUCH Propiedades</title>
+<meta name="description" content="Casas, departamentos y terrenos en venta y alquiler en Gran Asunción, con precio a la vista, plano con el sol según la hora y cálculo de lo que necesitás para entrar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d5d6d6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PY">
+<meta property="og:title" content="DUCH Propiedades | Casas y departamentos en Gran Asunción">
+<meta property="og:description" content="Precio a la vista, plano con el sol según la hora y cálculo de lo que necesitás para entrar.">
+<meta property="og:image" content="https://www.duchweb.com/proyectos/propiedades-tajy/img/compartir.jpg">
+<link rel="icon" href="/proyectos/propiedades-tajy/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/proyectos/propiedades-tajy/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/proyectos/propiedades-tajy/css/estilos.css">
+<link rel="modulepreload" href="/proyectos/propiedades-tajy/muestra/js/datos.js">
+<link rel="modulepreload" href="/proyectos/propiedades-tajy/muestra/js/texto.js">
+<link rel="modulepreload" href="/proyectos/propiedades-tajy/muestra/js/sol.js">
+<link rel="modulepreload" href="/proyectos/propiedades-tajy/muestra/js/plano.js">
+<link rel="modulepreload" href="/proyectos/propiedades-tajy/muestra/js/catalogo.js">
+<link rel="modulepreload" href="/proyectos/propiedades-tajy/muestra/js/costos.js">
+<script type="module" src="/proyectos/propiedades-tajy/muestra/js/inicio.js"></script>
+</head>
+<body>
+<a class="saltar" href="#propiedades">Ir a las propiedades</a>
+<div class="barra" role="region" aria-label="Muestra del panel"><span>Así se ve la página</span><a class="boton" href="/proyectos/propiedades-tajy/panel.html">Volver al panel</a></div>
+
+<header class="cabecera" id="cabecera">
+  <div class="ancho">
+    <a class="marca" href="#inicio" aria-label="DUCH Propiedades, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="ventana" d="M3 3h11v11H3z"/><path class="luz" d="m14 14 15 6v9l-15-6z"/></svg>
+      <span>DUCH Propiedades</span>
+    </a>
+    <button class="hamburguesa" id="hamburguesa" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#propiedades">Propiedades</a>
+      <a href="#sol">Sol en casa</a>
+      <a href="#costos">Costos</a>
+      <a href="#vender">Vender o alquilar</a>
+      <a class="boton" data-wa="Hola, estoy buscando una propiedad." href="https://wa.me/595982990708">Escribir por WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <picture>
+      <source media="(max-width: 760px)" srcset="/proyectos/propiedades-tajy/img/portada-movil.webp" width="850" height="600">
+      <img src="/proyectos/propiedades-tajy/img/portada.webp" width="1280" height="720" alt="Pared blanca con la luz de la tarde y una puerta de lapacho abierta hacia una galería con hamaca" fetchpriority="high">
+    </picture>
+    <div class="ancho">
+      <h1>Encontrá tu casa en Gran Asunción</h1>
+      <p>Casas, departamentos y terrenos en venta y alquiler. Mirá el precio, el plano y por dónde entra el sol antes de ir a visitar.</p>
+      <form class="filtro" id="filtro-portada" aria-label="Buscar propiedades"></form>
+    </div>
+  </section>
+  <p class="aviso-demo ancho">Página de demostración hecha por DUCH. Así se ve con lo que cargaste en el panel. <a href="/proyectos/propiedades-tajy/panel.html">Volver al panel</a></p>
+
+  <section class="catalogo ancho" id="propiedades">
+    <div class="titulo">
+      <h2>Propiedades disponibles</h2>
+      <p id="cuantas" aria-live="polite"></p>
+    </div>
+    <form class="filtro en-linea" id="filtro-catalogo" aria-label="Filtrar propiedades"></form>
+    <div class="fichas" id="fichas"></div>
+    <noscript><p>Para ver las propiedades hace falta JavaScript. También podés escribirnos por <a href="https://wa.me/595982990708">WhatsApp</a>.</p></noscript>
+  </section>
+
+  <section class="sol" id="sol">
+    <div class="ancho">
+      <div class="titulo">
+        <h2>¿A qué hora le pega el sol?</h2>
+        <p>En Asunción, una pieza que mira al oeste se calienta toda la tarde. Elegí una propiedad, mové la hora y fijate qué ambientes reciben sol directo.</p>
+      </div>
+      <label class="campo elegir" for="sol-propiedad">Propiedad<select id="sol-propiedad"></select></label>
+      <div id="sol-panel"></div>
+      <p class="letra-chica">Cálculo según la posición real del sol en Asunción, la orientación del plano y sus aleros. No tiene en cuenta árboles, edificios vecinos ni nubes.</p>
+    </div>
+  </section>
+
+  <section class="costos ancho" id="costos">
+    <div class="titulo">
+      <h2>¿Cuánto necesitás para entrar?</h2>
+      <p>El precio publicado no es lo único que se paga. Elegí una propiedad y cambiá los valores según lo que acuerdes.</p>
+    </div>
+    <div class="cuenta">
+      <form id="cuenta-datos" aria-label="Datos del cálculo"></form>
+      <div class="resultado" id="cuenta-resultado" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="vender" id="vender">
+    <img src="/proyectos/propiedades-tajy/img/137.webp" width="1500" height="646" loading="lazy" alt="Casa con techo de tejas, galería y patio arbolado">
+    <div class="ancho">
+      <form id="form-vender" novalidate>
+        <h2>¿Tenés una propiedad para vender o alquilar?</h2>
+        <p>Contanos lo básico y seguimos por WhatsApp. No hace falta tener fotos todavía.</p>
+        <div class="dos">
+          <label class="campo" for="v-op">Quiero<select id="v-op"><option value="vender">Vender</option><option value="alquilar">Alquilar</option></select></label>
+          <label class="campo" for="v-tipo">Tipo<select id="v-tipo"><option>Casa</option><option>Departamento</option><option>Terreno</option><option>Local comercial</option></select></label>
+        </div>
+        <label class="campo" for="v-zona">Barrio o ciudad<input id="v-zona" type="text" maxlength="60" autocomplete="address-level2" aria-describedby="v-error"></label>
+        <label class="campo" for="v-m2">Superficie aproximada en m² (opcional)<input id="v-m2" type="text" inputmode="numeric" maxlength="6"></label>
+        <p class="error" id="v-error" role="alert"></p>
+        <button class="boton" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="dudas ancho" id="dudas">
+    <h2>Preguntas antes de decidir</h2>
+    <div>
+      <details><summary>¿Cómo pido una visita?</summary><p>Abrí la propiedad y tocá «Pedir una visita». Se abre WhatsApp con el código escrito, así sabemos de cuál hablás. También podés guardar varias y consultarlas juntas.</p></details>
+      <details><summary>¿Cuánto se paga de garantía al alquilar?</summary><p>La ley no fija un monto: depende de lo que acuerden las partes. Lo habitual es un mes de alquiler. Pedí siempre un recibo y que la garantía figure en el contrato.</p></details>
+      <details><summary>¿Quién paga la comisión?</summary><p>También se acuerda. En una venta suele pagarla quien vende. En un alquiler suele ser un mes más IVA y muchas veces se reparte entre las dos partes. En la calculadora podés probar cada caso.</p></details>
+      <details><summary>¿El sol del plano es exacto?</summary><p>La posición del sol sí. El resultado puede cambiar por un árbol, una muralla o un edificio al lado, así que conviene confirmarlo en la visita, si se puede a la tarde.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p class="grande">¿No encontraste lo que buscabas?</p>
+    <a class="boton claro" data-wa="Hola, no encontré lo que busco. Necesito ayuda para encontrar una propiedad." href="https://wa.me/595982990708">Contanos por WhatsApp</a>
+    <div class="abajo">
+      <span>DUCH Propiedades, Gran Asunción</span>
+      <nav aria-label="Pie"><a href="#propiedades">Propiedades</a><a href="#sol">Sol en casa</a><a href="#costos">Costos</a><a href="#vender">Vender o alquilar</a></nav>
+      <a href="https://www.duchweb.com/">Página hecha por DUCH</a>
+    </div>
+  </div>
+</footer>
+
+<div class="guardadas" id="guardadas" role="region" aria-label="Propiedades guardadas" hidden></div>
+<dialog id="ficha" aria-labelledby="ficha-titulo"></dialog>
+<dialog id="comparar" aria-labelledby="comparar-titulo"></dialog>
+</body>
+</html>
