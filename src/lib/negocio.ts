@@ -131,10 +131,10 @@ export const CONCEPTOS: Concepto[] = [
   {
     nombre: "DUCH Propiedades",
     rubro: "Inmobiliaria",
-    idea: "Buscador por zona y presupuesto, consulta con el código de cada propiedad.",
+    idea: "Planos que muestran por dónde entra el sol, buscador y cálculo de lo que hace falta para entrar.",
     demo: "/proyectos/propiedades-tajy/index.html",
     imagen: "/images/portafolio/inmobiliaria.webp",
-    alt: "Página de la inmobiliaria DUCH Propiedades con Asunción al atardecer",
+    alt: "Página de la inmobiliaria DUCH Propiedades con la luz de la tarde sobre una pared blanca y una puerta abierta al patio",
   },
   {
     nombre: "DUCH Dental",
