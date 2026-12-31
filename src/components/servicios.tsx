@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { ComponentType } from "react";
 import { dolares, linkWhatsApp, PAQUETES } from "@/lib/negocio";
 import { rutaServicio, servicioDePaquete } from "@/lib/servicios";
-import { DemoChat, DemoMaqueta, DemoSitio, DemoTurnos } from "./demos";
+import { DemoChat, DemoSitio, DemoTurnos } from "./demos";
+import { DemoMaqueta } from "./maqueta/demo-maqueta";
 
 const DEMOS: Record<string, ComponentType> = { landing: DemoChat, corporativo: DemoSitio, turnos: DemoTurnos, "3d": DemoMaqueta };
 
