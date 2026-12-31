@@ -13,18 +13,13 @@ export function Preguntas() {
   };
 
   return (
-    <section id="preguntas" className="py-20 md:py-32">
+    <section id="preguntas" className="fondo-blanco seccion">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="contenedor">
-        <div className="cota pt-3">
-          <p className="etiqueta">
-            <span className="text-tinta">05</span> Preguntas frecuentes
-          </p>
-        </div>
-        <div className="mt-8 grid gap-10 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:sticky md:top-28 md:col-span-5 md:self-start">
             <h2 className="titulo text-titulo">
               Lo que todos preguntan antes de empezar.

@@ -12,7 +12,7 @@ const OTRA = "Otra cosa / no sé todavía";
  * Arma la consulta y la abre en WhatsApp con todo escrito. No guarda nada en ningún servidor:
  * el mensaje lo envía la persona desde su propio WhatsApp.
  */
-export function FormularioConsulta() {
+export function FormularioConsulta({ alEscribirNegocio }: { alEscribirNegocio?: (nombre: string) => void }) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
   const [errores, setErrores] = useState<Errores>({});
@@ -60,16 +60,17 @@ export function FormularioConsulta() {
     name: nombre,
     "aria-invalid": errores[nombre] ? true : undefined,
     "aria-describedby": errores[nombre] ? `${id}-${nombre}-error` : undefined,
-    onInput: () =>
-      errores[nombre] &&
-      setErrores((prev) => ({ ...prev, [nombre]: undefined })),
+    onInput: (ev: FormEvent<HTMLInputElement | HTMLSelectElement>) => {
+      if (nombre === "negocio") alEscribirNegocio?.(ev.currentTarget.value);
+      if (errores[nombre]) setErrores((prev) => ({ ...prev, [nombre]: undefined }));
+    },
   });
 
   const error = (nombre: keyof Errores) =>
     errores[nombre] ? (
       <p
         id={`${id}-${nombre}-error`}
-        className="mt-1.5 text-[0.875rem] text-[#f0a58f]"
+        className="mt-1.5 text-[0.875rem] font-semibold text-[#8f1238]"
       >
         {errores[nombre]}
       </p>
@@ -87,7 +88,7 @@ export function FormularioConsulta() {
         <div>
           <label
             htmlFor={`${id}-nombre`}
-            className="dato mb-2 block text-papel/70 uppercase"
+            className="mb-2 block font-semibold"
           >
             Tu nombre
           </label>
@@ -103,7 +104,7 @@ export function FormularioConsulta() {
         <div>
           <label
             htmlFor={`${id}-negocio`}
-            className="dato mb-2 block text-papel/70 uppercase"
+            className="mb-2 block font-semibold"
           >
             Tu negocio
           </label>
@@ -121,7 +122,7 @@ export function FormularioConsulta() {
       <div>
         <label
           htmlFor={`${id}-necesidad`}
-          className="dato mb-2 block text-papel/70 uppercase"
+          className="mb-2 block font-semibold"
         >
           Qué necesitás
         </label>
@@ -139,7 +140,7 @@ export function FormularioConsulta() {
       <div>
         <label
           htmlFor={`${id}-detalle`}
-          className="dato mb-2 block text-papel/70 uppercase"
+          className="mb-2 block font-semibold"
         >
           Algo más <span className="normal-case">(opcional)</span>
         </label>
@@ -154,9 +155,9 @@ export function FormularioConsulta() {
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
         <button type="submit" className="boton boton--primario">
-          Enviar por WhatsApp →
+          Enviar por WhatsApp
         </button>
-        <p id={`${id}-nota`} className="text-[0.875rem] text-papel/60">
+        <p id={`${id}-nota`} className="text-[0.875rem] ">
           Se abre tu WhatsApp con el mensaje escrito. Vos decidís si lo enviás.
         </p>
       </div>

@@ -6,10 +6,10 @@ import { MenuMovil, NavSecciones } from "./nav-secciones";
 
 export function Encabezado() {
   return (
-    <header className="sticky top-0 z-40 border-b border-linea bg-papel/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 encabezado">
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:bg-tinta focus:px-4 focus:py-2 focus:text-papel"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-papel focus:px-4 focus:py-2 focus:text-tinta"
       >
         Saltar al contenido
       </a>

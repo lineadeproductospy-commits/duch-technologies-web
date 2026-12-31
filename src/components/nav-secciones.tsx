@@ -36,7 +36,7 @@ export function NavSecciones() {
             <Link
               href={`/#${s.id}`}
               aria-current={activa === s.id ? "location" : undefined}
-              className="relative py-1 text-piedra transition-colors duration-150 hover:text-tinta aria-[current=location]:text-tinta after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-tinta after:transition-transform after:duration-300 aria-[current=location]:after:scale-x-100"
+              className="relative py-1 text-papel/80 transition-colors duration-150 hover:text-papel aria-[current=location]:text-papel after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-lapacho after:transition-transform after:duration-300 aria-[current=location]:after:scale-x-100"
             >
               {s.texto}
             </Link>
@@ -65,25 +65,22 @@ export function MenuMovil() {
 
   return (
     <details ref={ref} className="group lg:hidden">
-      <summary className="dato flex min-h-[2.625rem] cursor-pointer list-none items-center gap-2 border border-tinta px-3 uppercase [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[2.75rem] cursor-pointer list-none items-center gap-2 rounded-lg border border-papel/50 px-4 font-semibold [&::-webkit-details-marker]:hidden">
         <span className="group-open:hidden">Menú</span>
         <span className="hidden group-open:inline">Cerrar</span>
       </summary>
       <nav
         aria-label="Secciones"
-        className="absolute inset-x-0 top-full border-b border-tinta bg-papel shadow-[0_24px_40px_-24px_rgba(26,26,23,0.35)]"
+        className="absolute inset-x-0 top-full bg-tinta pb-3 text-papel shadow-[0_24px_40px_-24px_rgba(0,0,0,.7)]"
       >
         <ul className="contenedor py-2">
-          {SECCIONES.map((s, i) => (
-            <li key={s.id} className="border-b border-linea last:border-b-0">
+          {SECCIONES.map((s) => (
+            <li key={s.id} className="border-b border-papel/20 last:border-b-0">
               <Link
                 href={`/#${s.id}`}
                 onClick={cerrar}
-                className="flex items-baseline gap-4 py-4 text-lg"
+                className="block py-4 text-xl font-semibold"
               >
-                <span className="dato text-piedra">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 {s.texto}
               </Link>
             </li>
@@ -92,9 +89,8 @@ export function MenuMovil() {
             <Link
               href="/#contacto"
               onClick={cerrar}
-              className="flex items-baseline gap-4 py-4 text-lg"
+              className="block py-4 text-xl font-semibold"
             >
-              <span className="dato text-piedra">06</span>
               Contacto
             </Link>
           </li>

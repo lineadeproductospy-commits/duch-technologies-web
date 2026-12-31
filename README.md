@@ -1,7 +1,7 @@
 # DUCH Technologies — Página web
 
 Página de DUCH Technologies: desarrollo web e innovación digital.
-Hecha con Next.js 16, Tailwind CSS 4 y Motion (animaciones y efectos ligados al scroll).
+Hecha con Next.js 16, Tailwind CSS 4 y Three.js (la cuadra 3D de la portada).
 
 ## Ver la página en tu computadora
 
@@ -32,17 +32,16 @@ Cada sección es un archivo en `src/components/`:
 | Sección | Archivo |
 |---|---|
 | Menú superior | `encabezado.tsx` |
-| Portada y animación de partículas | `portada.tsx`, `particulas.tsx` |
-| Servicios | `servicios.tsx` |
-| Portafolio | `portafolio.tsx` |
+| Portada (texto) | `portada.tsx` |
+| Cuadra 3D: escena, objetos, fachadas, perro | `cuadra/` |
+| Locales de la cuadra: orden, colores y carteles | `src/lib/cuadra.ts` |
+| Trabajos y diseños por rubro | `trabajos.tsx`, `conceptos.tsx`, `persiana.tsx` |
+| Servicios y sus muestras | `servicios.tsx`, `demos.tsx` |
 | Proceso | `proceso.tsx` |
-| Cotización | `cotizacion.tsx` |
-| Contacto | `contacto.tsx` |
+| Contacto con el cartel en vivo | `contacto.tsx`, `formulario-consulta.tsx` |
 | Pie de página | `pie.tsx` |
-| Botones con luz | `boton-luz.tsx` |
-| Animaciones reutilizables | `movimiento.tsx` |
 
-Los colores están al inicio de `src/app/globals.css`. Todas las animaciones respetan la
+Los colores están al inicio de `src/app/globals.css` y las secciones de la portada en `src/app/portada.css`. Todas las animaciones respetan la
 opción "reducir movimiento" del sistema y los efectos de cursor solo aparecen en computadora.
 
 ## Publicar

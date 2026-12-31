@@ -1,26 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import Script from "next/script";
 import { URL_SITIO } from "@/lib/negocio";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const monaSans = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
-  display: "swap",
-});
-
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -46,7 +33,7 @@ export const metadata: Metadata = {
         url: "/images/og-duch.jpg",
         width: 1200,
         height: 630,
-        alt: "DUCH: páginas web a medida. Maqueta 3D de Residencias 128 con los pisos separados.",
+        alt: "Una cuadra de locales de noche: sobre cada persiana está encendida la página web del negocio. Tu local cierra. Tu página web no.",
       },
     ],
   },
@@ -55,12 +42,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f5f8",
+  themeColor: "#0b1330",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-PY" className={`${fraunces.variable} ${instrumentSans.variable} ${plexMono.variable} antialiased`}>
+    <html lang="es-PY" className={`${monaSans.variable} antialiased`}>
       <body>
         {children}
         {/* Contador de visitas de Vercel Web Analytics. El script se sirve desde el propio dominio, por eso la CSP no cambia. */}

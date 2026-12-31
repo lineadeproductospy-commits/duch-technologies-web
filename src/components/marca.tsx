@@ -1,14 +1,9 @@
-/**
- * Logotipo tipográfico: DUCH en serif, con el cuadrado ladrillo como único signo.
- */
+/** Logotipo: DUCH en letra ancha, con dos lamas de persiana como signo. */
 export function Marca() {
   return (
-    <span className="inline-flex items-baseline gap-2 whitespace-nowrap">
-      <span className="titulo text-[1.75rem] leading-none">DUCH</span>
-      <span
-        aria-hidden="true"
-        className="inline-block size-[0.4rem] bg-ladrillo"
-      />
+    <span className="marca">
+      <span className="marca-signo" aria-hidden="true"><i /><i /><i /></span>
+      DUCH
     </span>
   );
 }

@@ -1,25 +1,28 @@
 @import "tailwindcss";
+@import "./portada.css";
 
 /* =========================================================
-   DUCH — sistema visual "plano de obra"
-   Colores tomados del logo DUCH: azul noche, azul eléctrico y plata.
-   Papel (fondo plata claro) · Tinta (azul noche) · Piedra (texto secundario)
-   Línea (grilla plata) · Ladrillo = azul eléctrico (único acento: lo que se toca)
+   DUCH — "La cuadra"
+   Una noche en una cuadra de locales: noche (azul del logo), azul eléctrico,
+   plata de las persianas y rosa lapacho como único color de acción.
+   La portada y sus secciones están en portada.css.
    ========================================================= */
 
 :root {
-  --papel: #f3f5f8;
-  --papel-2: #e7ebf0;
+  --papel: #ffffff;
+  --papel-2: #eef0f5;
   --blanco-puro: #ffffff;
-  --tinta: #0b1424;
-  --piedra: #4a5568;
+  --tinta: #0b1330;
+  --piedra: #46506e;
   --linea: #d3d9e2;
   --linea-fuerte: #aeb8c6;
-  --ladrillo: #0057d9;
-  --ladrillo-oscuro: #0045ad;
-  --grafito: #0b1424;
-  --grafito-oscuro: #24324a;
+  --ladrillo: #1c4be0;
+  --ladrillo-oscuro: #1438ad;
+  --grafito: #0b1330;
+  --grafito-oscuro: #22306b;
   --plata: #d3d9e2;
+  --lapacho: #ff7eb0;
+  --lapacho-claro: #ffa3c7;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -32,6 +35,7 @@
   --color-piedra: var(--piedra);
   --color-linea: var(--linea);
   --color-linea-fuerte: var(--linea-fuerte);
+  --color-lapacho: var(--lapacho);
   --color-ladrillo: var(--ladrillo);
   --color-ladrillo-oscuro: var(--ladrillo-oscuro);
 
@@ -43,15 +47,16 @@
   --color-linea-2: var(--linea-fuerte);
   --color-cian: var(--ladrillo);
 
-  --font-sans: var(--font-instrument-sans);
-  --font-display: var(--font-fraunces);
-  --font-serif: var(--font-fraunces);
-  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-mona);
+  --font-display: var(--font-mona);
+  --font-serif: var(--font-mona);
+  --font-mono: var(--font-mona);
 }
 
 @theme {
   --text-hero: clamp(2.5rem, 1.35rem + 4.6vw, 5.5rem);
-  --text-titulo: clamp(2rem, 1.3rem + 2.8vw, 3.75rem);
+  --text-grande: clamp(2.25rem, 1.2rem + 4.4vw, 5rem);
+  --text-titulo: clamp(1.75rem, 1.3rem + 1.9vw, 3rem);
   --text-subtitulo: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
   --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
 }
@@ -71,7 +76,7 @@ html {
 body {
   background: var(--papel);
   color: var(--tinta);
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-family: var(--font-mona), system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-x: clip;
@@ -104,26 +109,23 @@ body {
     display: inline-flex;
     align-items: baseline;
     gap: 0.75rem;
-    font-family: var(--font-plex-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-mona), system-ui, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
     color: var(--piedra);
   }
 
   .dato {
-    font-family: var(--font-plex-mono), ui-monospace, monospace;
-    font-size: 0.8125rem;
-    letter-spacing: 0.02em;
+    font-family: var(--font-mona), system-ui, sans-serif;
+    font-size: 0.9375rem;
   }
 
   .titulo {
-    font-family: var(--font-fraunces), Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.05;
-    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-family: var(--font-mona), system-ui, sans-serif;
+    font-weight: 600;
+    font-stretch: 118%;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
@@ -139,7 +141,7 @@ body {
     font-size: 1rem;
     line-height: 1.2;
     text-align: center;
-    border-radius: 2px;
+    border-radius: 0.75rem;
     transition:
       background-color 180ms var(--ease-out),
       color 180ms var(--ease-out),
@@ -148,29 +150,27 @@ body {
   .boton:active {
     transform: translateY(1px);
   }
-  /* Botón principal en azul noche del logo (elegido por Edwin). */
   .boton--primario {
-    background: var(--grafito);
-    color: #fff;
+    background: var(--lapacho);
+    color: var(--tinta);
   }
   .boton--primario:hover {
+    background: var(--lapacho-claro);
+  }
+  .fondo-lapacho .boton--primario,
+  .amanecer .boton--primario {
+    background: var(--tinta);
+    color: #fff;
+  }
+  .fondo-lapacho .boton--primario:hover,
+  .amanecer .boton--primario:hover {
     background: var(--grafito-oscuro);
   }
-  /* Sobre la sección oscura, el botón pasa a plata con texto azul noche. */
-  .bg-tinta .boton--primario {
-    background: var(--plata);
-    color: var(--tinta);
-  }
-  .bg-tinta .boton--primario:hover {
-    background: #fff;
-  }
   .boton--secundario {
-    border: 1px solid var(--tinta);
-    color: var(--tinta);
+    border: 2px solid currentColor;
   }
   .boton--secundario:hover {
-    background: var(--tinta);
-    color: var(--papel);
+    background: color-mix(in srgb, currentColor 14%, transparent);
   }
   .boton--chico {
     min-height: 2.625rem;
@@ -274,29 +274,22 @@ body {
 
   .campo {
     width: 100%;
-    min-height: 3rem;
-    padding: 0.75rem 0.875rem;
-    background: transparent;
-    border: 1px solid color-mix(in srgb, var(--papel) 35%, transparent);
-    border-radius: 2px;
-    color: var(--papel);
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border: 2px solid var(--tinta);
+    border-radius: 0.75rem;
+    color: var(--tinta);
     font: inherit;
-    transition: border-color 150ms var(--ease-out);
   }
   .campo::placeholder {
-    color: color-mix(in srgb, var(--papel) 45%, transparent);
-  }
-  .campo:hover {
-    border-color: color-mix(in srgb, var(--papel) 60%, transparent);
+    color: var(--piedra);
   }
   .campo:focus-visible {
-    outline: 2px solid var(--papel);
-    outline-offset: 1px;
+    outline: 3px solid var(--ladrillo);
+    outline-offset: 2px;
   }
   .campo[aria-invalid="true"] {
-    border-color: #f0a58f;
-  }
-  select.campo option {
-    color: var(--tinta);
+    border-color: #8f1238;
   }
 }

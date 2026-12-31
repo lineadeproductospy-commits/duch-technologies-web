@@ -1,46 +1,65 @@
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
 import { PASOS } from "@/lib/negocio";
-import { EncabezadoSeccion } from "./encabezado-seccion";
 
-/*
- * El proceso dibujado como una cota: una sola línea de medida con un remate por etapa.
- * En celular la línea pasa a ser vertical.
- */
+/** Los cuatro pasos levantan la persiana de a poco: al final, el local está abierto. */
 export function Proceso() {
-  return (
-    <section id="proceso" className="py-20 md:py-32">
-      <div className="contenedor">
-        <EncabezadoSeccion
-          numero="03"
-          nombre="Cómo trabajamos"
-          titulo="Cuatro pasos, sin vueltas."
-        >
-          Sabés qué pasa en cada etapa, cuánto cuesta y cuándo termina antes de
-          pagar nada.
-        </EncabezadoSeccion>
+  const lista = useRef<HTMLOListElement>(null);
+  const frente = useRef<HTMLDivElement>(null);
 
-        <ol className="relative mt-14 grid gap-10 pl-8 md:mt-20 md:grid-cols-4 md:gap-8 md:pl-0">
-          {/* Línea de cota continua */}
-          <span
-            aria-hidden="true"
-            className="absolute top-0 bottom-0 left-[3px] w-px bg-tinta md:top-[6px] md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
-          />
-          {PASOS.map((p, i) => (
-            <li key={p.titulo} className="aparecer relative md:pt-10">
-              <span
-                aria-hidden="true"
-                className="absolute top-1 -left-8 size-[7px] bg-tinta md:top-[3px] md:left-0"
-              />
-              <span className="dato text-piedra">
-                Etapa {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="titulo mt-2 text-subtitulo">
-                <span className="sr-only">Paso {i + 1}: </span>
-                {p.titulo}
-              </h3>
-              <p className="mt-3 text-piedra">{p.texto}</p>
-            </li>
-          ))}
-        </ol>
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let pedido = 0;
+    const medir = () => {
+      pedido = 0;
+      const r = lista.current?.getBoundingClientRect();
+      if (!r) return;
+      const p = Math.max(0, Math.min(1, (innerHeight * 0.62 - r.top) / (r.height * 0.86)));
+      frente.current?.style.setProperty("--sube", p.toFixed(3));
+      lista.current?.querySelectorAll("li").forEach((li, i) => li.toggleAttribute("data-hecho", p > i / PASOS.length + 0.02));
+    };
+    const alMover = () => (pedido ||= requestAnimationFrame(medir));
+    medir();
+    addEventListener("scroll", alMover, { passive: true });
+    addEventListener("resize", alMover);
+    return () => {
+      cancelAnimationFrame(pedido);
+      removeEventListener("scroll", alMover);
+      removeEventListener("resize", alMover);
+    };
+  }, []);
+
+  return (
+    <section id="proceso" className="fondo-lapacho seccion">
+      <div className="contenedor proceso">
+        <div>
+          <h2 className="titulo text-grande">De la charla a la apertura.</h2>
+          <p className="mt-6 max-w-[44ch] text-lead">
+            Sabés qué pasa en cada etapa, cuánto cuesta y cuándo termina antes de pagar nada.
+          </p>
+          <ol ref={lista} className="pasos">
+            {PASOS.map((p) => (
+              <li key={p.titulo} data-hecho>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="proceso-frente" aria-hidden="true">
+          <div ref={frente} className="obra" style={{ "--sube": 1 } as CSSProperties}>
+            <p className="obra-cartel">Tu negocio</p>
+            <div className="obra-vano">
+              <div className="obra-web">
+                <b>Ya estamos abiertos</b>
+                <span /><span /><span />
+                <em>Escribinos</em>
+              </div>
+              <span className="obra-hoja" />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
