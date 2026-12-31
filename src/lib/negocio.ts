@@ -110,7 +110,7 @@ export const CONCEPTOS: Concepto[] = [
     idea: "Menú con fotos y pedido por WhatsApp en menos de un minuto.",
     demo: "/proyectos/brasa-y-pan/index.html",
     imagen: "/images/portafolio/brasa.webp",
-    alt: "Página de la hamburguesería DUCH Burger con una hamburguesa a la leña",
+    alt: "Página de la hamburguesería DUCH Burger, que pregunta «¿Cuánta hambre tenés?» junto a una hamburguesa doble con cheddar",
   },
   {
     nombre: "Duch Salon",

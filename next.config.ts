@@ -7,7 +7,6 @@ import type { NextConfig } from "next";
  * (el formulario arma un mensaje y abre WhatsApp). Por eso todo queda limitado a "self"
  * salvo lo que realmente se usa:
  *  - fonts.googleapis.com / fonts.gstatic.com → fuentes de los diseños de ejemplo
- *  - cdnjs.cloudflare.com → three.js del diseño Brasa & Pan
  *  - www.google.com → mapa embebido del diseño Salón Lapacho
  *  - vercel.live → barra de comentarios de Vercel en las vistas previas
  * 'unsafe-inline' en scripts es necesario porque Next.js inserta scripts en línea y las
@@ -16,7 +15,7 @@ import type { NextConfig } from "next";
  */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://vercel.live",
+  "script-src 'self' 'unsafe-inline' https://vercel.live",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
