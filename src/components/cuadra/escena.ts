@@ -196,9 +196,14 @@ export function crearEscena(o: Opciones): Escena {
   const postes: number[] = [];
   for (let k = 0; k <= LOCALES.length; k += 2) postes.push((k - 0.5) * PASO);
   const farol = new T.CylinderGeometry(0.06, 0.09, 5.5, 8).translate(0, 2.75, 0);
-  postes.forEach((x) => {
+  postes.forEach((x, k) => {
     const p = new T.Mesh(farol, mPoste);
     p.position.set(x, 0.12, 0.22);
+    // El segundo poste queda detrás del texto de la portada: va sin farol para que se lea bien
+    if (k === 1) {
+      escena.add(p);
+      return;
+    }
     const brazo = new T.Mesh(new T.BoxGeometry(0.05, 0.05, 1), mPoste);
     brazo.position.set(x, 5.4, 0.7);
     const l = new T.Mesh(new T.BoxGeometry(0.24, 0.08, 0.42), mFarol);
