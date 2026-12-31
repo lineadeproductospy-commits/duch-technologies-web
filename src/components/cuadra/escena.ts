@@ -2,7 +2,7 @@ import * as T from "three";
 import { LOCALES } from "@/lib/cuadra";
 import { ALTO, altoRemate, ANCHO, asfalto, cartel, fachada, horizonte, interior, paginaLibre, resplandor, VANO, vereda } from "./lienzos";
 import { crearObjeto } from "./objetos";
-import { crearPerro } from "./perro";
+import { crearPersona } from "./persona";
 
 /*
  * La cuadra. De día los locales atienden; de noche bajan la persiana y sobre cada una
@@ -264,9 +264,9 @@ export function crearEscena(o: Opciones): Escena {
   escena.add(petalos);
   const eu = new T.Euler(), qu = new T.Quaternion(), v1 = new T.Vector3(), uno = new T.Vector3(1, 1, 1);
 
-  const perro = crearPerro();
-  perro.grupo.position.set(o.inicial * PASO - 1.2, 0.12, 1.15);
-  escena.add(perro.grupo);
+  const persona = crearPersona();
+  persona.grupo.position.set(o.inicial * PASO - 1.2, 0.12, 1.15);
+  escena.add(persona.grupo);
 
   /* ---------- Estado ---------- */
   let foco = o.inicial;
@@ -434,7 +434,7 @@ export function crearEscena(o: Opciones): Escena {
       petalos.setMatrixAt(p, m4.compose(v1, qu.setFromEuler(eu), uno));
     }
     petalos.instanceMatrix.needsUpdate = true;
-    perro.mover(t, dt, foco * PASO - (movil ? 0.9 : 1.5), camara.position, o.quieto);
+    persona.mover(t, dt, foco * PASO - (movil ? 1.8 : 1.6), camara.position, o.quieto);
 
     render.render(escena, camara);
     if (!o.quieto) pedir();

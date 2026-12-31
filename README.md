@@ -33,7 +33,7 @@ Cada sección es un archivo en `src/components/`:
 |---|---|
 | Menú superior | `encabezado.tsx` |
 | Portada (texto) | `portada.tsx` |
-| Cuadra 3D: escena, objetos, fachadas, perro | `cuadra/` |
+| Cuadra 3D: escena, objetos, fachadas, persona que pasea | `cuadra/` |
 | Locales de la cuadra: orden, colores y carteles | `src/lib/cuadra.ts` |
 | Trabajos y diseños por rubro | `trabajos.tsx`, `conceptos.tsx`, `persiana.tsx` |
 | Servicios y sus muestras | `servicios.tsx`, `demos.tsx` |
