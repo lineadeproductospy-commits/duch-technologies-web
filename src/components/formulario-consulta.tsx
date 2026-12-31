@@ -12,7 +12,13 @@ const OTRA = "Otra cosa / no sé todavía";
  * Arma la consulta y la abre en WhatsApp con todo escrito. No guarda nada en ningún servidor:
  * el mensaje lo envía la persona desde su propio WhatsApp.
  */
-export function FormularioConsulta({ alEscribirNegocio }: { alEscribirNegocio?: (nombre: string) => void }) {
+export function FormularioConsulta({
+  alEscribirNegocio,
+  alEnviar,
+}: {
+  alEscribirNegocio?: (nombre: string) => void;
+  alEnviar?: () => void;
+}) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
   const [errores, setErrores] = useState<Errores>({});
@@ -53,6 +59,7 @@ export function FormularioConsulta({ alEscribirNegocio }: { alEscribirNegocio?: 
     window.open(enlace, "_blank", "noopener,noreferrer");
     // Si el navegador bloquea la ventana, el enlace queda visible para abrirlo a mano.
     setEstado({ tipo: "listo", enlace });
+    alEnviar?.();
   }
 
   const campo = (nombre: keyof Errores) => ({

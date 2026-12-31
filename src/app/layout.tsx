@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: "/images/og-duch.jpg",
         width: 1200,
         height: 630,
-        alt: "Una cuadra de locales de noche: sobre cada persiana está encendida la página web del negocio. Tu local cierra. Tu página web no.",
+        alt: "Páginas web flotando en el cielo como hojas de papel; una se dobla en avión y sale volando. Páginas web que levantan vuelo.",
       },
     ],
   },

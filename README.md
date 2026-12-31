@@ -1,7 +1,7 @@
 # DUCH Technologies — Página web
 
 Página de DUCH Technologies: desarrollo web e innovación digital.
-Hecha con Next.js 16, Tailwind CSS 4 y Three.js (la cuadra 3D de la portada).
+Hecha con Next.js 16, Tailwind CSS 4 y Three.js (el cielo 3D de la portada).
 
 ## Ver la página en tu computadora
 
@@ -33,12 +33,13 @@ Cada sección es un archivo en `src/components/`:
 |---|---|
 | Menú superior | `encabezado.tsx` |
 | Portada (texto) | `portada.tsx` |
-| Cuadra 3D: escena, objetos, fachadas, persona que pasea | `cuadra/` |
-| Locales de la cuadra: orden, colores y carteles | `src/lib/cuadra.ts` |
-| Trabajos y diseños por rubro | `trabajos.tsx`, `conceptos.tsx`, `persiana.tsx` |
+| Cielo 3D de la portada: páginas que flotan, aviones y nubes | `vuelo/` |
+| Páginas que flotan y su orden | `src/lib/vuelo.ts` |
+| Dobleces de la hoja al avión | `src/lib/pliegue.ts`, `avion.tsx` |
+| Trabajos y diseños por rubro | `trabajos.tsx`, `conceptos.tsx`, `hoja.tsx` |
 | Servicios y sus muestras | `servicios.tsx`, `demos.tsx` |
 | Proceso | `proceso.tsx` |
-| Contacto con el cartel en vivo | `contacto.tsx`, `formulario-consulta.tsx` |
+| Contacto con la hoja que despega | `contacto.tsx`, `formulario-consulta.tsx` |
 | Pie de página | `pie.tsx` |
 
 Los colores están al inicio de `src/app/globals.css` y las secciones de la portada en `src/app/portada.css`. Todas las animaciones respetan la

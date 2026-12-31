@@ -1,9 +1,7 @@
 import Image from "next/image";
 import { CASOS, type Caso } from "@/lib/negocio";
 import { Conceptos } from "./conceptos";
-import { Persiana } from "./persiana";
-
-const MARCO: Record<string, string> = { "01": "#cfd4dc", "02": "#e9b999", "03": "var(--acento)" };
+import { Hoja } from "./hoja";
 
 function FichaCaso({ caso }: { caso: Caso }) {
   const vertical = caso.imagenTam[1] > caso.imagenTam[0];
@@ -19,7 +17,7 @@ function FichaCaso({ caso }: { caso: Caso }) {
   );
   return (
     <article id={`caso-${caso.numero}`} className="caso" data-vertical={vertical || undefined}>
-      <Persiana color={MARCO[caso.numero]} className="caso-vidriera">
+      <Hoja className="caso-hoja">
         {caso.enlace ? (
           <a
             href={caso.enlace.href}
@@ -33,7 +31,7 @@ function FichaCaso({ caso }: { caso: Caso }) {
         ) : (
           imagen
         )}
-      </Persiana>
+      </Hoja>
       <div className="caso-texto">
         <h3 className="titulo text-titulo">{caso.nombre}</h3>
         <p className="caso-rubro">
@@ -56,10 +54,10 @@ function FichaCaso({ caso }: { caso: Caso }) {
 export function Trabajos() {
   return (
     <section id="trabajos">
-      <div className="fondo-noche seccion">
+      <div className="fondo-blanco seccion">
         <div className="contenedor">
-          <h2 className="titulo text-grande max-w-[14ch]">Levantá la persiana y mirá adentro.</h2>
-          <p className="mt-6 max-w-[56ch] text-lead text-papel/80">
+          <h2 className="titulo text-grande max-w-[14ch]">Páginas que ya están en el aire.</h2>
+          <p className="mt-6 max-w-[56ch] text-lead text-piedra">
             Qué problema tenía cada negocio, qué hicimos y cómo quedó. Cuando el diseño es propio y no de un cliente, lo decimos.
           </p>
           <div className="casos">

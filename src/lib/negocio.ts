@@ -113,12 +113,12 @@ export const CONCEPTOS: Concepto[] = [
     alt: "Página de la hamburguesería DUCH Burger con una hamburguesa a la leña",
   },
   {
-    nombre: "DUCH Salón Premium",
+    nombre: "Duch Salon",
     rubro: "Peluquería",
     idea: "Reserva paso a paso: servicio, profesional, día y hora.",
     demo: "/proyectos/salon-lapacho-premium/index.html",
     imagen: "/images/portafolio/pelu-premium.webp",
-    alt: "Página premium de DUCH Salón con una clienta de ondas color caramelo",
+    alt: "Página de la peluquería Duch Salon con una clienta de ondas color caramelo",
   },
   {
     nombre: "DUCH Muebles",
@@ -151,14 +151,6 @@ export const CONCEPTOS: Concepto[] = [
       { texto: "Agenda por WhatsApp", href: "/proyectos/clinica-mburucuya/index.html" },
       { texto: "Agenda online", href: "/proyectos/clinica-mburucuya/agenda-online.html" },
     ],
-  },
-  {
-    nombre: "DUCH Salón",
-    rubro: "Peluquería",
-    idea: "Lista de precios y un aviso que dice si está abierto ahora.",
-    demo: "/proyectos/salon-lapacho/index.html",
-    imagen: "/images/portafolio/pelu.webp",
-    alt: "Página de la peluquería DUCH Salón en tonos vino y dorado",
   },
   {
     nombre: "DUCH Barbería",

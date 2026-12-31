@@ -2,10 +2,9 @@
 @import "./portada.css";
 
 /* =========================================================
-   DUCH — "La cuadra"
-   Una noche en una cuadra de locales: noche (azul del logo), azul eléctrico,
-   plata de las persianas y un único color de acción, --acento.
-   --flor pinta los árboles y pétalos de la cuadra (los lee escena.ts).
+   DUCH — "Levantan vuelo"
+   Hojas de papel en el cielo: azul noche del logo, azul eléctrico, blanco papel
+   y un único color de acción, --acento, que también es el dorso de las hojas (lo lee escena.ts)..
    La portada y sus secciones están en portada.css.
    ========================================================= */
 
@@ -24,8 +23,7 @@
   --plata: #d3d9e2;
   --acento: #5cd6ff;
   --acento-claro: #9ae6ff;
-  --flor: #7f9dff;
-  --amanece: linear-gradient(#bdeaff, #fff0cf 70%, #ffdca6);
+  --amanece: linear-gradient(#ffffff, #cdeeff 55%, #8fd8ff);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }

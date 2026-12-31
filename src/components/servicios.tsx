@@ -11,7 +11,7 @@ export function Servicios() {
   return (
     <section id="servicios" className="fondo-blanco seccion">
       <div className="contenedor">
-        <h2 className="titulo text-grande max-w-[13ch]">Cuatro formas de abrir en internet.</h2>
+        <h2 className="titulo text-grande max-w-[13ch]">Cuatro formas de estar en internet.</h2>
         <p className="mt-6 max-w-[56ch] text-lead text-piedra">
           Tocá cada muestra para ver cómo funciona. Si no encaja ninguna, la armamos a medida. El precio te lo pasamos por
           escrito en la propuesta, antes de empezar.

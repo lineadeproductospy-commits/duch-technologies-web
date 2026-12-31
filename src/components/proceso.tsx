@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef } from "react";
 import { PASOS } from "@/lib/negocio";
+import { Avion, type Doblez } from "./avion";
 
-/** Los cuatro pasos levantan la persiana de a poco: al final, el local está abierto. */
+/** Los cuatro pasos doblan la página de a poco: con el último, despega. */
 export function Proceso() {
   const lista = useRef<HTMLOListElement>(null);
-  const frente = useRef<HTMLDivElement>(null);
+  const pista = useRef<HTMLDivElement>(null);
+  const avion = useRef<Doblez>(null);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -16,7 +18,11 @@ export function Proceso() {
       const r = lista.current?.getBoundingClientRect();
       if (!r) return;
       const p = Math.max(0, Math.min(1, (innerHeight * 0.62 - r.top) / (r.height * 0.86)));
-      frente.current?.style.setProperty("--sube", p.toFixed(3));
+      // En el celular la hoja queda arriba de la lista, así que se dobla mientras cruza la pantalla.
+      const h = pista.current?.getBoundingClientRect();
+      const d = innerWidth < 900 && h ? Math.max(0, Math.min(1, (innerHeight * 0.62 - h.top) / (innerHeight * 0.5))) : p / 0.86;
+      avion.current?.poner(Math.min(1, d));
+      pista.current?.toggleAttribute("data-despega", d > 1.04 || (innerWidth < 900 && d === 1));
       lista.current?.querySelectorAll("li").forEach((li, i) => li.toggleAttribute("data-hecho", p > i / PASOS.length + 0.02));
     };
     const alMover = () => (pedido ||= requestAnimationFrame(medir));
@@ -34,32 +40,22 @@ export function Proceso() {
     <section id="proceso" className="fondo-acento seccion">
       <div className="contenedor proceso">
         <div>
-          <h2 className="titulo text-grande">De la charla a la apertura.</h2>
+          <h2 className="titulo text-grande">De la charla al despegue.</h2>
           <p className="mt-6 max-w-[44ch] text-lead">
             Sabés qué pasa en cada etapa, cuánto cuesta y cuándo termina antes de pagar nada.
           </p>
-          <ol ref={lista} className="pasos">
-            {PASOS.map((p) => (
-              <li key={p.titulo} data-hecho>
-                <h3>{p.titulo}</h3>
-                <p>{p.texto}</p>
-              </li>
-            ))}
-          </ol>
         </div>
-        <div className="proceso-frente" aria-hidden="true">
-          <div ref={frente} className="obra" style={{ "--sube": 1 } as CSSProperties}>
-            <p className="obra-cartel">Tu negocio</p>
-            <div className="obra-vano">
-              <div className="obra-web">
-                <b>Ya estamos abiertos</b>
-                <span /><span /><span />
-                <em>Escribinos</em>
-              </div>
-              <span className="obra-hoja" />
-            </div>
-          </div>
+        <div ref={pista} className="proceso-pista" aria-hidden="true">
+          <Avion ref={avion} dorso="#ffffff" />
         </div>
+        <ol ref={lista} className="pasos">
+          {PASOS.map((p) => (
+            <li key={p.titulo} data-hecho>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { mensajeQuieroUna } from "@/lib/cuadra";
+import { mensajeQuieroUna } from "@/lib/vuelo";
 import { CONCEPTOS } from "@/lib/negocio";
 
-/** Lista de diseños por rubro: al recorrerla, la vidriera de al lado cambia lama por lama. */
+/** Lista de diseños por rubro: al recorrerla, la página de al lado sale volando y entra la siguiente. */
 export function Conceptos() {
   const [activo, setActivo] = useState(0);
   return (
@@ -49,7 +49,7 @@ export function Conceptos() {
               </li>
             ))}
           </ul>
-          <div className="conceptos-vidriera" aria-hidden="true">
+          <div className="conceptos-aire" aria-hidden="true">
             <div className="conceptos-marco">
               {CONCEPTOS.map((c, i) => (
                 <Image
