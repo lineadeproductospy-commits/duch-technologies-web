@@ -3,7 +3,7 @@ import { CASOS, type Caso } from "@/lib/negocio";
 import { Conceptos } from "./conceptos";
 import { Persiana } from "./persiana";
 
-const MARCO: Record<string, string> = { "01": "#cfd4dc", "02": "#e9b999", "03": "#ff7eb0" };
+const MARCO: Record<string, string> = { "01": "#cfd4dc", "02": "#e9b999", "03": "var(--acento)" };
 
 function FichaCaso({ caso }: { caso: Caso }) {
   const vertical = caso.imagenTam[1] > caso.imagenTam[0];

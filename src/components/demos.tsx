@@ -26,7 +26,7 @@ export function DemoChat() {
 }
 
 const PAGINAS = [
-  { t: "Empresa", h: "Quiénes somos y desde cuándo", c: "#ff7eb0" },
+  { t: "Empresa", h: "Quiénes somos y desde cuándo", c: "var(--acento-claro)" },
   { t: "Servicios", h: "Qué hacemos, uno por uno", c: "#ffd166" },
   { t: "Trabajos", h: "Lo que ya entregamos", c: "#7fe0d2" },
   { t: "Contacto", h: "Dónde estamos y cómo escribirnos", c: "#ffffff" },

@@ -4,7 +4,8 @@
 /* =========================================================
    DUCH — "La cuadra"
    Una noche en una cuadra de locales: noche (azul del logo), azul eléctrico,
-   plata de las persianas y rosa lapacho como único color de acción.
+   plata de las persianas y un único color de acción, --acento.
+   --flor pinta los árboles y pétalos de la cuadra (los lee escena.ts).
    La portada y sus secciones están en portada.css.
    ========================================================= */
 
@@ -21,8 +22,10 @@
   --grafito: #0b1330;
   --grafito-oscuro: #22306b;
   --plata: #d3d9e2;
-  --lapacho: #ff7eb0;
-  --lapacho-claro: #ffa3c7;
+  --acento: #5cd6ff;
+  --acento-claro: #9ae6ff;
+  --flor: #7f9dff;
+  --amanece: linear-gradient(#bdeaff, #fff0cf 70%, #ffdca6);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -35,7 +38,7 @@
   --color-piedra: var(--piedra);
   --color-linea: var(--linea);
   --color-linea-fuerte: var(--linea-fuerte);
-  --color-lapacho: var(--lapacho);
+  --color-acento: var(--acento);
   --color-ladrillo: var(--ladrillo);
   --color-ladrillo-oscuro: var(--ladrillo-oscuro);
 
@@ -151,18 +154,18 @@ body {
     transform: translateY(1px);
   }
   .boton--primario {
-    background: var(--lapacho);
+    background: var(--acento);
     color: var(--tinta);
   }
   .boton--primario:hover {
-    background: var(--lapacho-claro);
+    background: var(--acento-claro);
   }
-  .fondo-lapacho .boton--primario,
+  .fondo-acento .boton--primario,
   .amanecer .boton--primario {
     background: var(--tinta);
     color: #fff;
   }
-  .fondo-lapacho .boton--primario:hover,
+  .fondo-acento .boton--primario:hover,
   .amanecer .boton--primario:hover {
     background: var(--grafito-oscuro);
   }

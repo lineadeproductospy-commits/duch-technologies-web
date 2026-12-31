@@ -229,8 +229,17 @@ export function crearEscena(o: Opciones): Escena {
     });
   });
 
-  // Lapacho en flor, con pétalos que caen
-  const copa = new T.InstancedMesh(new T.IcosahedronGeometry(0.42, 1), new T.MeshStandardMaterial({ color: "#ff7eb0", emissive: "#f0509a", emissiveIntensity: 0.42, flatShading: true, roughness: 0.8 }), 120);
+  // Árboles en flor, con pétalos que caen
+  const mFlor = new T.MeshStandardMaterial({ emissiveIntensity: 0.42, flatShading: true, roughness: 0.8 });
+  const mPetalo = new T.MeshBasicMaterial({ side: T.DoubleSide });
+  function pintarFlores() {
+    const c = getComputedStyle(o.caja).getPropertyValue("--flor").trim() || "#7f9dff";
+    mFlor.color.set(c);
+    mFlor.emissive.set(c).multiplyScalar(0.7);
+    mPetalo.color.set(c).lerp(new T.Color("#ffffff"), 0.3);
+  }
+  pintarFlores();
+  const copa = new T.InstancedMesh(new T.IcosahedronGeometry(0.42, 1), mFlor, 120);
   const m4 = new T.Matrix4();
   const arboles = [4.5 * PASO, 8.5 * PASO];
   let semilla = 7;
@@ -249,7 +258,7 @@ export function crearEscena(o: Opciones): Escena {
     escena.add(tronco);
   });
   const NP = 70;
-  const petalos = new T.InstancedMesh(new T.PlaneGeometry(0.09, 0.07), new T.MeshBasicMaterial({ color: "#ff9cc4", side: T.DoubleSide }), NP);
+  const petalos = new T.InstancedMesh(new T.PlaneGeometry(0.09, 0.07), mPetalo, NP);
   petalos.frustumCulled = copa.frustumCulled = false;
   const pt = Array.from({ length: NP }, (_, k) => ({ x: arboles[k % 2] + (rnd() - 0.5) * 3.4, z: 0.4 + rnd() * 2.6, f: rnd() * 7, v: 0.45 + rnd() * 0.4 }));
   escena.add(petalos);

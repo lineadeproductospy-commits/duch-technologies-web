@@ -240,7 +240,7 @@ export function crearObjeto(tipo: Objeto): { grupo: T.Group; mover: (t: number, 
       g.rotation.z = Math.sin(t * 9) * 0.012;
     };
   } else {
-    const m = mat("#ff7eb0", 0.75);
+    const m = mat("#35d0c0", 0.75);
     const cruz = new T.Group();
     cruz.add(pieza(new T.BoxGeometry(1.1, 0.3, 0.3), m), pieza(new T.BoxGeometry(0.3, 1.1, 0.3), m));
     cruz.position.y = 0.85;

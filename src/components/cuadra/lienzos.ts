@@ -139,7 +139,7 @@ export function interior(l: Local, i: number) {
     let px = 48;
     while (px < 660) {
       const w = 14 + r() * 34, h = 22 + r() * 36;
-      x.fillStyle = [l.zocalo, l.luz, "#ffffff", "#2450e8", "#ff7eb0", l.pared][Math.floor(r() * 6)];
+      x.fillStyle = [l.zocalo, l.luz, "#ffffff", "#2450e8", "#ffd166", l.pared][Math.floor(r() * 6)];
       if (r() > 0.16) x.fillRect(px, y - h, w, h);
       px += w + 6;
     }
@@ -175,7 +175,7 @@ export function paginaLibre(familia: string) {
   const [c, x] = lienzo(1024, 640);
   x.fillStyle = "#2450e8";
   x.fillRect(0, 0, 1024, 640);
-  x.fillStyle = "#ff7eb0";
+  x.fillStyle = "#0b1330";
   x.beginPath();
   x.arc(840, 560, 250, 0, 7);
   x.fill();

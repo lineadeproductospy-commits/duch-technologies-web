@@ -31,7 +31,7 @@ export function Proceso() {
   }, []);
 
   return (
-    <section id="proceso" className="fondo-lapacho seccion">
+    <section id="proceso" className="fondo-acento seccion">
       <div className="contenedor proceso">
         <div>
           <h2 className="titulo text-grande">De la charla a la apertura.</h2>

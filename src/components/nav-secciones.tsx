@@ -36,7 +36,7 @@ export function NavSecciones() {
             <Link
               href={`/#${s.id}`}
               aria-current={activa === s.id ? "location" : undefined}
-              className="relative py-1 text-papel/80 transition-colors duration-150 hover:text-papel aria-[current=location]:text-papel after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-lapacho after:transition-transform after:duration-300 aria-[current=location]:after:scale-x-100"
+              className="relative py-1 text-papel/80 transition-colors duration-150 hover:text-papel aria-[current=location]:text-papel after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-acento after:transition-transform after:duration-300 aria-[current=location]:after:scale-x-100"
             >
               {s.texto}
             </Link>
